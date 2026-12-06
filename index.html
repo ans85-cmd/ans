@@ -4,28 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>J]L[M - Willkommen</title>
-    
-<!-- PWA Manifest & App-Icons für Mobiltelefone -->
-    <link rel="manifest" href='data:application/manifest+json,{
-        "name": "J]L[M",
-        "short_name": "J]L[M",
-        "start_url": "LE_index.html",
-        "display": "standalone",
-        "background_color": "#f1f5f9",
-        "theme_color": "#1e3a8a",
-        "icons": [{
-            "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%231e3a8a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fbbf24%27 stroke-width=%272%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fbbf24%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E",
-            "sizes": "192x192 512x512",
-            "type": "image/svg+xml"
-        }]
-    }'>
-    
-    <!-- Meta-Tags für iOS & Android App-Feeling -->
+
+    <!-- PWA & Mobile App Meta-Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="J]M[L">
+    <meta name="apple-mobile-web-app-title" content="J]L[M">
     <meta name="theme-color" content="#1e3a8a">
-    
+
+    <!-- Manifest & Apple Touch Icon werden dynamisch mit echten PNG-Daten befüllt -->
+    <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22J%5DL%5BM%22%2C%22short_name%22%3A%22J%5DL%5BM%22%2C%22start_url%22%3A%22LE_index.html%22%2C%22display%22%3A%22standalone%22%7D">
+    <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="">
+
     <!-- Favicon für Browser-Tabs -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%231e3a8a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fbbf24%27 stroke-width=%272%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fbbf24%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E">
 
@@ -34,17 +24,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Apple Web App Meta Tags -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="J]L[M">
-    <meta name="theme-color" content="#1e3a8a">
-
-    <!-- Schriften -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-    
     <style>
         :root {
             --bg-color: #f1f5f9;
@@ -65,7 +44,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Volle Ausnutzung des Handy-Displays (Fluid & Responsive, 0 Rand auf Smartphones) */
         body {
             background-color: var(--bg-color);
             color: var(--text-dark);
@@ -75,7 +53,7 @@
             justify-content: center;
             align-items: center;
             padding: 0;
-            background-image: 
+            background-image:
                 radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.05) 0px, transparent 50%),
                 radial-gradient(at 100% 100%, rgba(180, 83, 9, 0.04) 0px, transparent 50%);
             background-attachment: fixed;
@@ -108,7 +86,6 @@
             }
         }
 
-        /* Logo Animation */
         .logo-wrapper {
             display: flex;
             justify-content: center;
@@ -142,7 +119,6 @@
             margin-bottom: 30px;
         }
 
-        /* Ladebalken */
         .loader-container {
             width: 100%;
             max-width: 320px;
@@ -171,9 +147,38 @@
             letter-spacing: 0.5px;
         }
 
+        .install-btn {
+            display: none;
+            margin-top: 20px;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary-blue);
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .install-btn:hover {
+            background: var(--primary-blue-hover);
+        }
+
+        .install-btn:active {
+            transform: scale(0.98);
+        }
+
+        .install-btn.visible {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
         .manual-link {
             display: inline-block;
-            margin-top: 25px;
+            margin-top: 20px;
             font-size: 0.85rem;
             color: var(--primary-blue);
             text-decoration: none;
@@ -225,16 +230,19 @@
 
         <h1>J]L[M Lernplattform</h1>
         <div class="subtitle">Gesundheitspsychologie &amp; Kommunikation</div>
-        
+
         <p class="welcome-text">
             Willkommen zurück! Deine Lerninhalte werden geladen...
         </p>
 
-        <!-- Ladebalken -->
         <div class="loader-container">
             <div class="loader-fill" id="loaderFill"></div>
         </div>
         <div class="loader-status" id="loaderStatus">Lade Module (0%)</div>
+
+        <button type="button" class="install-btn" id="installAppBtn">
+            📲 Als App installieren
+        </button>
 
         <div>
             <a href="LE_index.html" class="manual-link">Direkt zur Startseite wechseln &rarr;</a>
@@ -242,53 +250,95 @@
     </div>
 
     <script>
-        // Dynamisches Generieren des Apple Touch Icons via JavaScript (Umgeht iOS Data-URI Bugs)
-        (function() {
+        function createAppIconDataUrl(size) {
             const canvas = document.createElement('canvas');
-            canvas.width = 180;
-            canvas.height = 180;
+            canvas.width = size;
+            canvas.height = size;
             const ctx = canvas.getContext('2d');
-            
-            // Hintergrund-Kreis (Dunkelblau)
+
+            const scale = size / 180;
+
+            // Dunkelblauer Kreis-Hintergrund
             ctx.fillStyle = '#1e3a8a';
             ctx.beginPath();
-            ctx.arc(90, 90, 86, 0, Math.PI * 2);
+            ctx.arc(90 * scale, 90 * scale, 86 * scale, 0, Math.PI * 2);
             ctx.fill();
-            
+
             // Goldener Rand
             ctx.strokeStyle = '#fbbf24';
-            ctx.lineWidth = 4;
+            ctx.lineWidth = Math.max(2, 4 * scale);
             ctx.beginPath();
-            ctx.arc(90, 90, 80, 0, Math.PI * 2);
+            ctx.arc(90 * scale, 90 * scale, 80 * scale, 0, Math.PI * 2);
             ctx.stroke();
-            
-            // Buchstabe J in Gold/serif
+
+            // Goldener Buchstabe "J"
             ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 90px Georgia, serif';
+            ctx.font = `bold ${Math.round(90 * scale)}px Georgia, serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('J', 90, 95);
+            ctx.fillText('J', 90 * scale, 95 * scale);
 
-            // Als Apple Touch Icon verlinken
-            const link = document.createElement('link');
-            link.rel = 'apple-touch-icon';
-            link.href = canvas.toDataURL('image/png');
-            document.head.appendChild(link);
+            return canvas.toDataURL('image/png');
+        }
+
+        // Apple Touch Icon + dynamisches Manifest mit echten PNG-Icons einrichten
+        (function setupPwaAssets() {
+            const icon180 = createAppIconDataUrl(180);
+            const icon192 = createAppIconDataUrl(192);
+            const icon512 = createAppIconDataUrl(512);
+
+            const appleLink = document.getElementById('appleTouchIconLink');
+            if (appleLink) {
+                appleLink.href = icon180;
+            }
+
+            const manifestObj = {
+                name: 'J]L[M Lernplattform',
+                short_name: 'J]L[M',
+                start_url: 'LE_index.html',
+                display: 'standalone',
+                background_color: '#f1f5f9',
+                theme_color: '#1e3a8a',
+                icons: [
+                    {
+                        src: icon192,
+                        sizes: '192x192',
+                        type: 'image/png',
+                        purpose: 'any'
+                    },
+                    {
+                        src: icon512,
+                        sizes: '512x512',
+                        type: 'image/png',
+                        purpose: 'any maskable'
+                    }
+                ]
+            };
+
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            const manifestLink = document.getElementById('pwaManifestLink');
+            if (manifestLink) {
+                manifestLink.href = manifestUrl;
+            }
         })();
 
         // Automatischer Ladebalken mit Weiterleitung
-        const duration = 1600; 
+        const duration = 1600;
         const intervalTime = 30;
         const steps = duration / intervalTime;
         let currentStep = 0;
+        let redirectPaused = false;
 
         const loaderFill = document.getElementById('loaderFill');
         const loaderStatus = document.getElementById('loaderStatus');
 
         const timer = setInterval(() => {
+            if (redirectPaused) return;
+
             currentStep++;
             const percent = Math.min(Math.round((currentStep / steps) * 100), 100);
-            
+
             loaderFill.style.width = percent + '%';
             loaderStatus.innerText = `Lade Module (${percent}%)`;
 
@@ -297,6 +347,41 @@
                 window.location.href = 'LE_index.html';
             }
         }, intervalTime);
+
+        // Installieren-Button für Chrome / Edge / Android
+        let deferredInstallPrompt = null;
+        const installBtn = document.getElementById('installAppBtn');
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+            installBtn.classList.add('visible');
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) return;
+
+            redirectPaused = true;
+            loaderStatus.innerText = 'Installationsdialog geöffnet...';
+
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+
+            deferredInstallPrompt = null;
+            installBtn.classList.remove('visible');
+
+            if (outcome === 'accepted') {
+                loaderStatus.innerText = 'App wird installiert...';
+            } else {
+                redirectPaused = false;
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            installBtn.classList.remove('visible');
+            loaderStatus.innerText = 'App erfolgreich hinzugefügt!';
+        });
     </script>
 
 </body>
