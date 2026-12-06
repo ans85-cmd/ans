@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J]L[M - Zusammenfassung</title>
+    
+    <!-- PWA Manifest & App-Icons für Mobiltelefone -->
+    <link rel="manifest" href='data:application/manifest+json,{
+        "name": "J]L[M",
+        "short_name": "J]L[M",
+        "start_url": "LE_index.html",
+        "display": "standalone",
+        "background_color": "#f1f5f9",
+        "theme_color": "#1e3a8a",
+        "icons": [{
+            "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%231e3a8a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fbbf24%27 stroke-width=%272%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fbbf24%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E",
+            "sizes": "192x192 512x512",
+            "type": "image/svg+xml"
+        }]
+    }'>
+    
+    <!-- Meta-Tags für iOS & Android App-Feeling -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Jennys Moodle">
+    <meta name="theme-color" content="#1e3a8a">
+    
+    <!-- Favicon für Browser-Tabs -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%231e3a8a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fbbf24%27 stroke-width=%272%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fbbf24%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E">
+
+    <!-- Modernes Schriftduo: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f1f5f9;
+            --panel-bg: #ffffff;
+            --primary-blue: #1e3a8a;
+            --primary-blue-hover: #1e40af;
+            --accent-gold: #b45309;
+            --border-color: #cbd5e1;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(180, 83, 9, 0.04) 0px, transparent 50%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            position: relative;
+        }
+
+        /* --- Moodle Header & Burger Menü --- */
+        .moodle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .brand-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Burger Menu Button */
+        .burger-btn {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .burger-btn:hover {
+            border-color: var(--primary-blue);
+            background: #eff6ff;
+        }
+
+        .burger-line {
+            width: 18px;
+            height: 2px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* --- Fullscreen Overlay Burger Menu (Fixed & Versteckt) --- */
+        .drawer-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            justify-content: flex-end;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .drawer-menu.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-content {
+            width: 100%;
+            max-width: 320px;
+            height: 100%;
+            background: #ffffff;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .drawer-menu.open .drawer-content {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+
+        .close-drawer {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .drawer-link {
+            padding: 12px 16px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .drawer-link:hover {
+            background: #eff6ff;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* --- Inhalt der Zusammenfassung --- */
+        .content-body {
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            color: var(--primary-blue);
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        /* PDF Link Styling */
+        .pdf-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 6px 0 14px 0;
+            transition: 0.2s;
+        }
+
+        .pdf-link:hover {
+            background: var(--primary-blue);
+            color: #fff;
+        }
+
+        /* Tabellen-Styling */
+        .summary-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 12px 0 16px 0;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: #fff;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .summary-table th,
+        .summary-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            color: var(--text-muted);
+            vertical-align: top;
+        }
+
+        .summary-table th {
+            background: #eff6ff;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .summary-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Klausur-Fallen & Highlight-Boxen */
+        .callout-box {
+            background: #fefce8;
+            border-left: 4px solid var(--accent-gold);
+            padding: 14px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 15px 0;
+        }
+
+        .callout-box p {
+            color: #78350f;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .callout-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .conclusion-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            margin-top: 25px;
+        }
+
+        .conclusion-box h3 {
+            color: var(--primary-blue);
+            font-size: 1rem;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .conclusion-box p {
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .conclusion-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide-out Burger Menü (Overlay) -->
+    <div class="drawer-menu" id="drawerMenu" onclick="closeMenuOnOverlay(event)">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <span style="font-family: 'Playfair Display', serif; font-weight: 700; color: var(--primary-blue);">Navigation</span>
+                <button class="close-drawer" onclick="toggleMenu()">✕</button>
+            </div>
+            <div class="drawer-links">
+                <a href="LE9_index.html" class="drawer-link">Zurück zu LE9</a>
+                <a href="LE9_Zusammenfassung.html" class="drawer-link" style="background: #eff6ff; color: var(--primary-blue); border-color: var(--primary-blue);">📖 Zusammenfassung lesen</a>
+                <a href="LE9_Quiz1.html" class="drawer-link">📝 Quiz 1 starten</a>
+                <a href="#" class="drawer-link" onclick="toggleMenu()">⚙️ Einstellungen</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Moodle Header -->
+        <div class="moodle-header">
+            <a href="LE1_index_3.html" class="brand-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="36" height="36">
+                    <defs>
+                        <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1e3a8a" />
+                            <stop offset="100%" stop-color="#0f172a" />
+                        </linearGradient>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fbbf24" />
+                            <stop offset="100%" stop-color="#b45309" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="86" fill="url(#blueGrad)" />
+                    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+                    <text x="100" y="118" font-family="'Playfair Display', Georgia, serif" font-size="52" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle">J</text>
+                </svg>
+                <div>
+                    <div class="brand-title">J]L[M</div>
+                    <div class="brand-subtitle">Lernplattform</div>
+                </div>
+            </a>
+            <button class="burger-btn" onclick="toggleMenu()" aria-label="Menü öffnen">
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+            </button>
+        </div>
+
+        <!-- Inhalt der Zusammenfassung (1 zu 1 aus LE9_Zusammenfassung_SB1K7.docx übernommen) -->
+        <div class="content-body">
+            <h1>LE9 – Stress und Stressbewältigung</h1>
+
+            <h2>1. Drei zentrale Perspektiven auf Stress – sehr AK-relevant</h2>
+            <p>„Stress“ kann in der Psychologie aus drei Perspektiven betrachtet werden:</p>
+            <div class="summary-table-wrap">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Perspektive</th>
+                            <th>Stress wird verstanden als …</th>
+                            <th>Fokus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>situationsbezogen</td>
+                            <td>externer Reiz / Anforderung</td>
+                            <td>Stressor</td>
+                        </tr>
+                        <tr>
+                            <td>reaktionsbezogen</td>
+                            <td>Reaktion des Organismus</td>
+                            <td>körperliche/psychische Stressreaktion</td>
+                        </tr>
+                        <tr>
+                            <td>relational</td>
+                            <td>Wechselwirkung zwischen Person und Umwelt</td>
+                            <td>subjektive Bewertung</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>SB1_K7-Stress.pdf</p>
+
+            <p><strong>Situationsbezogene Stresskonzeption</strong><br>
+            Stress = Input, also äußere Anforderungen bzw. Umweltbedingungen.<br>
+            Im Mittelpunkt stehen Stressoren (Stressauslöser).<br>
+            Typische Merkmale besonders belastender Stressoren:</p>
+            <ul>
+                <li>hohe Intensität</li>
+                <li>lange Dauer</li>
+                <li>Neuartigkeit</li>
+                <li>Unvorhersehbarkeit</li>
+                <li>Unkontrollierbarkeit</li>
+                <li>Mehrdeutigkeit.</li>
+            </ul>
+            <p>Inhaltlich können Stressoren z. B. physikalisch, sozial, ökologisch, ökonomisch oder leistungsbezogen sein.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <p>Stressoren lassen sich außerdem nach drei Dimensionen einteilen:<br>
+            Zeit: akut ↔ chronisch<br>
+            Intensität: Mikro- ↔ Makrostressor<br>
+            Betroffenheit: individuell ↔ kollektiv.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <div class="callout-box">
+                <p><strong>AK-Falle</strong><br>
+                „Situationsbezogene Stresskonzeption = unmittelbare Anpassungsreaktion auf Gefahr.“<br>
+                → Falsch. Das wäre reaktionsbezogen.</p>
+            </div>
+
+            <h2>2. Traumata, kritische Lebensereignisse und Alltagsbelastungen</h2>
+            <p><strong>Traumatische Ereignisse</strong><br>
+            Bedrohen Leben oder Unversehrtheit und überfordern die betroffene Person.<br>
+            Beispiele: Krieg, Terror, schwere Unfälle, Naturkatastrophen, Gewalterfahrungen.</p>
+
+            <p><strong>Kritische Lebensereignisse</strong><br>
+            Führen zu bedeutenden Veränderungen und verlangen psychosoziale Anpassungs- und Bewältigungsleistungen.<br>
+            Sie können auch positiv sein, z. B. Heirat, oder aus dem Ausbleiben eines erwarteten Ereignisses bestehen.<br>
+            Unterteilung:</p>
+            <ul>
+                <li>normativ = alters-/entwicklungstypisch, z. B. Berufseinstieg</li>
+                <li>non-normativ = selten, unerwartet, z. B. schwere Erkrankung</li>
+                <li>zeitbezogen = geschichtlich/gesellschaftlich, z. B. Krieg oder Migration.</li>
+            </ul>
+            <p>Wichtig:<br>
+            Jedes traumatische Ereignis ist non-normativ, aber nicht jedes non-normative Ereignis ist traumatisch.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <p><strong>Alltagsbelastungen – Daily Hassles</strong><br>
+            Kleine alltägliche Belastungen wie:</p>
+            <ul>
+                <li>Stau</li>
+                <li>verlorener Schlüssel</li>
+                <li>Streit mit Nachbarn</li>
+                <li>Geldprobleme.</li>
+            </ul>
+            <p>Überraschend wichtig:<br>
+            Alltagsbelastungen zeigen teilweise stärkere Zusammenhänge mit psychischer und körperlicher Gesundheit als große kritische Lebensereignisse.<br>
+            Dabei ist nicht nur die Häufigkeit entscheidend, sondern besonders die subjektive Bewertung.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <h2>3. Reaktionsbezogene Stresskonzeption</h2>
+            <p>Hier gilt:<br>
+            Stress = Output, also die körperliche bzw. psychische Reaktion auf einen Stressor.</p>
+            <p><strong>Cannon: Fight-or-Flight</strong><br>
+            Eine Gefahr führt zu einer unmittelbaren Anpassungsreaktion:<br>
+            Fight = Kampf oder Flight = Flucht.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <h2>4. GAS (General Adaptation Syndrome – Allgemeines Anpassungssyndrom)</h2>
+            <p>Selye beschreibt eine universelle körperliche Stressreaktion in drei Phasen:</p>
+            <ol>
+                <li>Alarmphase → Stressor tritt auf → Kräfte/Energie werden mobilisiert<br>
+                ↓</li>
+                <li>Widerstandsphase → Organismus hält der erhöhten Belastung stand<br>
+                ↓</li>
+                <li>Erschöpfungsphase → bei anhaltender Belastung werden Ressourcen aufgebraucht → Widerstandskraft fällt unter das Ausgangsniveau → Erkrankungsrisiko steigt.<br>
+                SB1_K7-Stress.pdf</li>
+            </ol>
+            <div class="callout-box">
+                <p><strong>AK</strong><br>
+                Diese Reihenfolge wurde bereits direkt geprüft:<br>
+                Alarm → Widerstand → Erschöpfung ✅</p>
+            </div>
+
+            <h2>5. Physiologische Stressreaktion – zwei Achsen</h2>
+            <p>Der Körper aktiviert Funktionen, die für Kampf oder Flucht gebraucht werden:</p>
+            <ul>
+                <li>Herz-Kreislauf</li>
+                <li>Atmung</li>
+                <li>Stoffwechsel</li>
+                <li>Muskulatur.</li>
+            </ul>
+            <p>Gleichzeitig werden weniger akut wichtige Funktionen gedrosselt, z. B. Verdauung und Fortpflanzung.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <p><strong>SAM-Achse</strong><br>
+            SAM (Sympathetic-Adrenal-Medullary Axis – Sympathikus-Nebennierenmark-Achse)<br>
+            Stressor → Hypothalamus → Sympathikus → Nebennierenmark → Adrenalin + Noradrenalin<br>
+            Folgen:</p>
+            <ul>
+                <li>Herzfrequenz ↑</li>
+                <li>Blutdruck ↑</li>
+                <li>Atmung ↑</li>
+                <li>Glukosebereitstellung ↑</li>
+                <li>Verdauung ↓.</li>
+            </ul>
+            <p>Wichtig: Diese Reaktion ist sehr schnell, weil sie über das autonome Nervensystem vermittelt wird.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <p><strong>HPA-Achse</strong><br>
+            HPA (Hypothalamic-Pituitary-Adrenal Axis – Hypothalamus-Hypophysen-Nebennierenrinden-Achse)<br>
+            Stressor → Hypothalamus → CRH (Corticotropin-Releasing-Hormon) → Hypophyse → ACTH (adrenocorticotropes Hormon) → Nebennierenrinde → Cortisol<br>
+            Cortisol mobilisiert besonders Glukose für erhöhten Energiebedarf.<br>
+            Cortisol hemmt wiederum CRH und ACTH:<br>
+            → negative Feedbackschleife (Rückkopplung, die die Reaktion wieder abbremst).<br>
+            Die HPA-Reaktion ist langsamer als die SAM-Reaktion.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <div class="callout-box">
+                <p>Merker:<br>
+                SAM = schnell → Adrenalin/Noradrenalin<br>
+                HPA = langsamer → Cortisol</p>
+            </div>
+
+            <h2>6. Transaktionales Stressmodell nach Lazarus – EXTREM AK-relevant</h2>
+            <p>Hier kommt die relationale Stresskonzeption ins Spiel.<br>
+            Lazarus sagt:<br>
+            Nicht die Situation selbst entscheidet, ob Stress entsteht, sondern wie die Person sie bewertet.<br>
+            Stress entsteht, wenn eine Person ein Ungleichgewicht zwischen Anforderungen und eigenen Bewältigungsmöglichkeiten wahrnimmt.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <p><strong>Primäre Bewertung – Primary Appraisal</strong><br>
+            Frage:<br>
+            „Was bedeutet diese Situation für mich?“<br>
+            Die Situation wird bewertet als:</p>
+            <ul>
+                <li>irrelevant</li>
+                <li>oder positiv</li>
+                <li>oder stressbezogen</li>
+            </ul>
+            <p>Stressbezogen wiederum:</p>
+            <ul>
+                <li><strong>Schaden/Verlust</strong><br>
+                Schädigung ist bereits eingetreten.</li>
+                <li><strong>Bedrohung</strong><br>
+                Schädigung ist noch nicht eingetreten, wird aber erwartet.</li>
+                <li><strong>Herausforderung</strong><br>
+                Schwierige Situation enthält auch Chancen auf:<br>
+                Erfolg,<br>
+                Kompetenzgewinn,<br>
+                Anerkennung.</li>
+            </ul>
+            <p>SB1_K7-Stress.pdf</p>
+
+            <p><strong>Sekundäre Bewertung – Secondary Appraisal</strong><br>
+            Frage:<br>
+            „Kann ich damit umgehen?“<br>
+            Bewertet werden:</p>
+            <ul>
+                <li>eigene Fähigkeiten,</li>
+                <li>Kompetenzen,</li>
+                <li>Ressourcen.</li>
+            </ul>
+            <p>Ressourcen können sein:<br>
+            intern: Gesundheit, Fähigkeiten<br>
+            extern: Geld, soziale Unterstützung.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <div class="callout-box">
+                <p><strong>Ganz große AK-Falle</strong><br>
+                Primäre Bewertung = Situation einschätzen.<br>
+                Sekundäre Bewertung = Bewältigungsmöglichkeiten/Ressourcen einschätzen.<br>
+                Nicht umgekehrt!<br>
+                Und:<br>
+                Primäre und sekundäre Bewertung laufen nicht einfach zeitlich nacheinander ab.<br>
+                Sie beeinflussen sich gegenseitig.<br>
+                SB1_K7-Stress.pdf</p>
+            </div>
+
+            <p><strong>Reappraisal – Neubewertung</strong><br>
+            Neue Informationen oder Erfahrungen mit einem Bewältigungsversuch können zu einer Neubewertung führen.<br>
+            Beispiel:<br>
+            „Ich habe die Situation doch geschafft.“<br>
+            ↓<br>
+            „Meine Ressourcen sind offenbar größer als gedacht.“<br>
+            ↓<br>
+            Stress sinkt.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <div class="callout-box">
+                <p><strong>AK-Kernsatz</strong><br>
+                Stress = subjektiv wahrgenommenes Ungleichgewicht zwischen Anforderungen und verfügbaren Bewältigungsressourcen.<br>
+                Das wurde bereits direkt als wahr geprüft.</p>
+            </div>
+
+            <h2>7. COR (Conservation of Resources Model – Modell der Ressourcenerhaltung) nach Hobfoll</h2>
+            <p>Hobfoll kritisierte Lazarus’ transaktionales Modell als:</p>
+            <ul>
+                <li>tautologisch (Erklärung dreht sich teilweise im Kreis),</li>
+                <li>zu komplex,</li>
+                <li>schwer bzw. nicht ausreichend empirisch testbar.</li>
+            </ul>
+            <p>Die fehlende empirische Testbarkeit war bereits eine direkte AK-Aussage → wahr.<br>
+            Hobfoll wollte deshalb ein sparsameres und empirisch besser prüfbares Modell entwickeln.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <p><strong>Wann entsteht Stress?</strong><br>
+            Stress entsteht, wenn:</p>
+            <ol>
+                <li>Ressourcenverlust droht</li>
+                <li>oder Ressourcen tatsächlich verloren gehen</li>
+                <li>oder nach einer Ressourceninvestition kein ausreichender Ressourcengewinn entsteht.<br>
+                SB1_K7-Stress.pdf</li>
+            </ol>
+
+            <p><strong>Vier Arten von Ressourcen</strong></p>
+            <ul>
+                <li><strong>Objektressourcen</strong><br>
+                z. B. Haus, Auto, Kleidung.</li>
+                <li><strong>Persönliche Ressourcen</strong><br>
+                z. B.<br>
+                Selbstwirksamkeit,<br>
+                Optimismus,<br>
+                soziale Fähigkeiten.</li>
+                <li><strong>Bedingungsressourcen</strong><br>
+                z. B.<br>
+                Arbeitsplatzsicherheit,<br>
+                Familienstand,<br>
+                Autonomie.</li>
+                <li><strong>Energieressourcen</strong><br>
+                z. B.<br>
+                Zeit,<br>
+                Geld,<br>
+                Wissen.<br>
+                SB1_K7-Stress.pdf</li>
+            </ul>
+
+            <div class="callout-box">
+                <p><strong>AK-Falle</strong><br>
+                Hobfoll betrachtet persönliche Ressourcen als grundsätzlich wichtiger als alle anderen Ressourcen.<br>
+                → Falsch.<br>
+                Das Modell hebt nicht einfach eine Ressourcenart über alle anderen.</p>
+            </div>
+
+            <h2>8. Verlust- und Gewinnspiralen nach Hobfoll</h2>
+            <p>Ganz wichtig:<br>
+            Ressourcenverluste wirken stärker als gleich große Ressourcengewinne.</p>
+            <p>Person mit wenig Ressourcen<br>
+            ↓<br>
+            Verlust<br>
+            ↓<br>
+            noch weniger Möglichkeiten, neue Ressourcen aufzubauen<br>
+            ↓<br>
+            höhere Vulnerabilität für weitere Verluste<br>
+            ↓<br>
+            Verlustspirale</p>
+            <p>Person mit vielen Ressourcen<br>
+            ↓<br>
+            kann Ressourcen investieren<br>
+            ↓<br>
+            weitere Ressourcen gewinnen<br>
+            ↓<br>
+            Gewinnspirale<br>
+            SB1_K7-Stress.pdf</p>
+
+            <div class="callout-box">
+                <p><strong>AK-Falle</strong><br>
+                „Menschen mit vielen Ressourcen sind besonders gefährdet für eine Verlustspirale.“<br>
+                → Falsch.<br>
+                Besonders gefährdet sind Personen mit wenigen Ressourcen.</p>
+            </div>
+
+            <h2>9. Lazarus vs. Hobfoll – das musst du auseinanderhalten</h2>
+            <div class="summary-table-wrap">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Lazarus</th>
+                            <th>Hobfoll</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>subjektive Bewertung zentral</td>
+                            <td>Ressourcen zentral</td>
+                        </tr>
+                        <tr>
+                            <td>primäre + sekundäre Bewertung</td>
+                            <td>Ressourcengewinn/-verlust</td>
+                        </tr>
+                        <tr>
+                            <td>Stress = Anforderungen &gt; wahrgenommene Bewältigung</td>
+                            <td>Stress = Ressourcenverlust/-drohung/fehlender Gewinn</td>
+                        </tr>
+                        <tr>
+                            <td>Reappraisal möglich</td>
+                            <td>Verlust- und Gewinnspiralen</td>
+                        </tr>
+                        <tr>
+                            <td>Kritik: komplex/schwer testbar</td>
+                            <td>sollte empirisch sparsamer/testbarer sein</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>AK: Hobfoll wollte situationsbezogene und kognitive Sichtweisen verbinden. Das wurde bereits als wahr geprüft.</p>
+
+            <h2>10. Stress experimentell auslösen – AK-relevant</h2>
+            <p><strong>Stroop-Interferenz-Test</strong><br>
+            Person sieht z. B. das Wort:<br>
+            ROT<br>
+            aber in grüner Schrift.<br>
+            Aufgabe: Farbe der Schrift benennen, nicht das Wort lesen.<br>
+            Inkongruenz (Wort und Farbe passen nicht zusammen) → Verarbeitungskonflikt → Reaktionszeit ↑ → Fehler ↑ → Stresserleben ↑.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <div class="callout-box">
+                <p><strong>AK-Fallen</strong><br>
+                Stroop = kein primäres Feldverfahren ❌<br>
+                Stroop erzeugt mentale Verarbeitungskonflikte ✅</p>
+            </div>
+
+            <p><strong>TSST (Trier Social Stress Test – Trierer Sozialer Stresstest)</strong><br>
+            Ein psychosozialer Stresstest.<br>
+            Drei jeweils fünfminütige Phasen:</p>
+            <ol>
+                <li>Vorbereitung auf eine Art Bewerbungsgespräch<br>
+                ↓</li>
+                <li>Präsentation vor einem neutral reagierenden Gremium<br>
+                ↓</li>
+                <li>Kopfrechnen: von 1022 in 13er-Schritten rückwärts; Fehler → wieder von vorne.</li>
+            </ol>
+            <p>Der Test führt bei vielen Personen zu psychischer Anspannung und einem Anstieg von Stresshormonen wie Cortisol.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <div class="callout-box">
+                <p><strong>AK-Fallen</strong><br>
+                TSST = psychosozialer Stress ✅<br>
+                mentaler Verarbeitungskonflikt = Stroop, nicht TSST.<br>
+                Farben/Farbwörter = Stroop, nicht TSST.<br>
+                Beide können subjektives Stresserleben auslösen.</p>
+            </div>
+
+            <h2>11. Stress und Immunsystem</h2>
+            <p>Eine sehr wichtige Falle:<br>
+            Stress ist nicht automatisch immer immunsuppressiv (schwächt das Immunsystem).<br>
+            Meta-Analyse von Segerstrom &amp; Miller:</p>
+            <ul>
+                <li>kurzer Stress unter ca. 100 Minuten → kann manche Immunfunktionen verbessern</li>
+                <li>chronischer Stress → verschlechtert die Immunabwehr und kann Krankheitsrisiken erhöhen.<br>
+                SB1_K7-Stress.pdf</li>
+            </ul>
+            <div class="callout-box">
+                <p><strong>AK</strong><br>
+                „Stress wirkt sich unabhängig von seiner Dauer immer negativ auf das Immunsystem aus.“<br>
+                → Falsch.</p>
+            </div>
+
+            <h2>12. Stress und Gesundheit</h2>
+            <p>Stress kann:</p>
+            <ul>
+                <li>körperliche,</li>
+                <li>emotionale,</li>
+                <li>behaviorale,</li>
+                <li>kognitive</li>
+            </ul>
+            <p>Folgen haben.<br>
+            Dabei gibt es kurz-, mittel- und langfristige Folgen.<br>
+            SB1_K7-Stress.pdf<br>
+            Eine Studie zeigte beispielsweise einen Zusammenhang zwischen schwerer PTBS nach traumatischen Ereignissen und einem erhöhten späteren Risiko für Herz-Kreislauf-Erkrankungen.</p>
+
+            <p><strong>Indirekter Weg</strong><br>
+            Stress → mehr Risikoverhalten / weniger Gesundheitsverhalten → Gesundheit verschlechtert sich.<br>
+            Beispiele:</p>
+            <ul>
+                <li>mehr Nikotin/Drogen/Tabletten,</li>
+                <li>weniger Bewegung,</li>
+                <li>mehr Fast Food,</li>
+                <li>Arztbesuche aufschieben,</li>
+                <li>Medikamente vergessen.<br>
+                SB1_K7-Stress.pdf</li>
+            </ul>
+            <div class="callout-box">
+                <p><strong>AK</strong><br>
+                Bereits geprüft:<br>
+                traumatische Ereignisse können Risikofaktor für Herz-Kreislauf-Erkrankungen sein ✅<br>
+                soziale Isolation kann Folge und zusätzlicher Auslöser von Stress sein ✅<br>
+                Stress kann über Gesundheits- bzw. Risikoverhalten indirekt die Gesundheit beeinflussen ✅</p>
+            </div>
+
+            <h2>13. Coping – Stressbewältigung</h2>
+            <p>Coping = Stressbewältigung.<br>
+            Nach Lazarus und Folkman:<br>
+            kognitive und verhaltensbezogene Anstrengungen, mit Anforderungen umzugehen, die die eigenen Ressourcen beanspruchen oder übersteigen.<br>
+            Wichtig:<br>
+            Coping ist absichtsvoll.<br>
+            Deshalb sind z. B.<br>
+            Schwitzen,<br>
+            Herzrasen<br>
+            Stressreaktionen, aber keine Copingstrategien.<br>
+            Und:<br>
+            Eine Strategie muss nicht erfolgreich sein, um als Coping zu gelten.<br>
+            Auch Vermeiden, Verleugnen oder Aushalten können Coping sein.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <h2>14. Problemorientiertes vs. emotionsorientiertes Coping</h2>
+            <p><strong>Problemorientiert</strong><br>
+            Ziel:<br>
+            Problem bzw. stressauslösende Situation verändern.<br>
+            Beispiele:</p>
+            <ul>
+                <li>aktives Problemlösen,</li>
+                <li>Informationssuche,</li>
+                <li>Planung,</li>
+                <li>instrumentelle Unterstützung.</li>
+            </ul>
+
+            <p><strong>Emotionsorientiert</strong><br>
+            Ziel:<br>
+            Emotionale Reaktion verändern bzw. regulieren.<br>
+            Beispiele:</p>
+            <ul>
+                <li>positive Umdeutung,</li>
+                <li>Entspannung,</li>
+                <li>emotionale Unterstützung,</li>
+                <li>Emotionsausdruck.<br>
+                SB1_K7-Stress.pdf</li>
+            </ul>
+
+            <div class="callout-box">
+                <p><strong>Sehr wichtige Falle</strong><br>
+                Problemorientiert ≠ automatisch aktives Verhalten.<br>
+                Emotionsorientiert ≠ automatisch nur innerpsychisch.<br>
+                Beispiel:<br>
+                Spazierengehen, um sich emotional zu beruhigen → Verhalten ist aktiv → trotzdem emotionsorientiertes Coping.<br>
+                Planung → findet im Kopf statt → kann trotzdem problemorientiert sein.</p>
+            </div>
+
+            <h2>15. Annäherndes vs. vermeidendes Coping</h2>
+            <p>Diese zweite Einteilung ist unabhängig von problem- vs. emotionsorientiert.<br>
+            <strong>Annähernd</strong><br>
+            Person setzt sich mit Belastung oder Emotion auseinander.<br>
+            <strong>Vermeidend</strong><br>
+            Person wendet sich davon ab, lenkt sich ab oder vermeidet die Konfrontation.</p>
+            <p>Daraus entstehen vier Kombinationen:</p>
+            <div class="summary-table-wrap">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Problemorientiert</th>
+                            <th>Emotionsorientiert</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>annähernd</strong></td>
+                            <td>Problemlösen, Planung, Informationssuche, instrumentelle Unterstützung</td>
+                            <td>positive Umdeutung, Sinnfindung, Emotionsausdruck, emotionale Unterstützung</td>
+                        </tr>
+                        <tr>
+                            <td><strong>vermeidend</strong></td>
+                            <td>Problemvermeidung, Flucht, Disengagement</td>
+                            <td>Verleugnung, sozialer Rückzug, Wunschdenken</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>SB1_K7-Stress.pdf</p>
+
+            <div class="callout-box">
+                <p><strong>EXTREM AK-relevant</strong><br>
+                Im WiSe 25/26 wurde direkt gefragt:<br>
+                Emotionsorientiert + vermeidend:<br>
+                Verleugnung ✅<br>
+                sozialer Rückzug ✅<br>
+                Wunschdenken ✅<br>
+                Problemvermeidung ❌ → problemorientiert-vermeidend<br>
+                positive Umdeutung ❌ → emotionsorientiert-annähernd<br>
+                Das würde ich wirklich auswendig können.</p>
+            </div>
+
+            <h2>16. Passungshypothese – sehr wichtig</h2>
+            <p>Die Passungshypothese (Goodness-of-Fit-Hypothesis) sagt:<br>
+            Nicht eine bestimmte Copingstrategie ist immer gut – sie muss zur Kontrollierbarkeit der Situation passen.</p>
+            <p>Situation kontrollierbar<br>
+            → annäherndes problemorientiertes Coping<br>
+            Beispiel:<br>
+            Prüfung steht bevor → lernen, planen, Informationen suchen.</p>
+            <p>Situation nicht kontrollierbar<br>
+            → eher annäherndes emotionsorientiertes Coping<br>
+            Beispiel:<br>
+            Prüfung bereits endgültig nicht bestanden → Akzeptanz, emotionale Verarbeitung.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <div class="callout-box">
+                <p><strong>AK-Falle aus SoSe 2026</strong><br>
+                Hanna kann aktuell nichts daran ändern, dass Nina nicht ans Telefon geht.<br>
+                „Jetzt wäre problemorientiertes Coping besonders effektiv.“<br>
+                → Falsch.<br>
+                Die Situation ist gerade nicht kontrollierbar.</p>
+            </div>
+
+            <h2>17. Coping-Fall aus der AK</h2>
+            <p>Hanna und Nina streiten.<br>
+            Hanna ruft Nina an, um das Problem zu klären → problemorientiert ✅ → außerdem annähernd.<br>
+            Nina nimmt nicht ab, weil sie Kontakt vermeiden möchte → vermeidend ✅<br>
+            Hanna geht mit dem Hund spazieren, damit sie sich emotional besser fühlt → emotionsorientiert ✅<br>
+            Nina vermeidet die Konfrontation → kann sich kurzfristig positiv auf ihr emotionales Wohlbefinden auswirken ✅<br>
+            Aber:<br>
+            Langfristig sind vermeidende Strategien meist weniger günstig.<br>
+            Genau diese Kombination wurde SoSe 2026 geprüft.</p>
+
+            <h2>18. Welche Copingstrategien funktionieren langfristig?</h2>
+            <p><strong>Kontrollierbare Situationen</strong><br>
+            Besonders günstig:<br>
+            annähernd + problemorientiert<br>
+            z. B. planvolles Problemlösen.</p>
+
+            <p><strong>Unkontrollierbare Situationen</strong><br>
+            Oft günstig:<br>
+            annähernd + emotionsorientiert<br>
+            z. B.<br>
+            Akzeptanz,<br>
+            positive Neubewertung,<br>
+            Sinnfindung.</p>
+
+            <p><strong>Häufig ungünstig</strong><br>
+            Selbstbeschuldigung,<br>
+            Rumination (Grübeln),<br>
+            dauerhafte Vermeidung,<br>
+            Distanzierung.<br>
+            Vermeidung kann zwar kurzfristig Erleichterung bringen, ist langfristig aber meist mit schlechterem psychischen und körperlichen Wohlbefinden verbunden.<br>
+            Eine wichtige Ausnahme:<br>
+            Ein unerreichbares Ziel aufgeben und sich neuen erreichbaren Zielen zuwenden kann funktional sein.<br>
+            SB1_K7-Stress.pdf</p>
+
+            <h2>Was die 3 AKs besonders betonen</h2>
+            <p><strong>SoSe 2025</strong><br>
+            Schwerpunkte:<br>
+            Stresskonzeptionen<br>
+            situationsbezogen vs. reaktionsbezogen vs. relational<br>
+            GAS (General Adaptation Syndrome)<br>
+            Lazarus<br>
+            Hobfoll<br>
+            Stress und Gesundheit<br>
+            akuter vs. chronischer Stress<br>
+            Immunsystem<br>
+            Trauma und Herz-Kreislauf<br>
+            indirekter Weg über Verhalten.</p>
+
+            <p><strong>WiSe 2025/26</strong><br>
+            Schwerpunkte:<br>
+            Experimentelle Stressinduktion<br>
+            Stroop vs. TSST (Trier Social Stress Test)<br>
+            Coping-Klassifikation<br>
+            besonders emotionsorientiert-vermeidend.</p>
+
+            <p><strong>SoSe 2026</strong><br>
+            Schwerpunkte:<br>
+            Lazarus vs. Hobfoll<br>
+            primäre/sekundäre Bewertung<br>
+            subjektives Ungleichgewicht<br>
+            Ressourcentypen<br>
+            Verlustspirale<br>
+            Coping + Passungshypothese<br>
+            problemorientiert<br>
+            emotionsorientiert<br>
+            annähernd<br>
+            vermeidend<br>
+            kontrollierbar vs. unkontrollierbar.</p>
+
+            <h2>Die größten AK-Fallen</h2>
+            <ul>
+                <li>Situationsbezogen = Stressor/Input<br>
+                Reaktionsbezogen = Reaktion/Output<br>
+                Relational = Person × Umwelt/Bewertung</li>
+                <li>GAS: Alarm → Widerstand → Erschöpfung.</li>
+                <li>Lazarus:<br>
+                Primär = Situation bewerten.<br>
+                Sekundär = Ressourcen/Bewältigung bewerten.<br>
+                Sie laufen nicht einfach nacheinander.</li>
+                <li>Hobfoll/COR:<br>
+                Stress bei Ressourcenverlust/-drohung oder fehlendem Gewinn nach Investition.<br>
+                Wenig Ressourcen → Verlustspirale gefährlicher.</li>
+                <li>SAM: schnell → Adrenalin/Noradrenalin.<br>
+                HPA: langsamer → Cortisol.</li>
+                <li>Stroop: Verarbeitungskonflikt.<br>
+                TSST: psychosozialer Stress.</li>
+                <li>Akuter Stress: nicht automatisch schlecht fürs Immunsystem.<br>
+                Chronischer Stress: eher immunschwächend.</li>
+                <li>Problemorientiert vs. emotionsorientiert: → fragt was reguliert wird.</li>
+                <li>Annähernd vs. vermeidend: → fragt wie sehr man sich der Belastung zuwendet.</li>
+                <li>Emotionsorientiert-vermeidend: → Verleugnung + sozialer Rückzug + Wunschdenken.</li>
+                <li>Passungshypothese:<br>
+                kontrollierbar → eher problemorientiert<br>
+                unkontrollierbar → eher emotionsorientiert.</li>
+            </ul>
+
+            <div class="conclusion-box">
+                <h3>In ganz einfach</h3>
+                <p>Stress ist nicht einfach „viel Belastung“. Je nach Theorie kann Stress der Auslöser, die Reaktion darauf oder das Ergebnis der Bewertung von Person und Situation sein. Bei Lazarus entsteht Stress vor allem dann, wenn ich denke: „Die Anforderungen sind größer als meine Möglichkeiten, damit umzugehen.“ Hobfoll schaut stattdessen besonders darauf, ob mir wichtige Ressourcen verloren gehen oder ich keine neuen aufbauen kann. Beim Coping gibt es deshalb auch nicht die eine perfekte Strategie: Wenn ich etwas verändern kann, sollte ich eher das Problem angehen; wenn ich es nicht verändern kann, ist es oft sinnvoller, meine emotionale Reaktion darauf zu regulieren.</p>
+            </div>
+        </div>
+
+        <footer>
+            J]L[M &bull; WiSe26
+        </footer>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const drawer = document.getElementById('drawerMenu');
+            drawer.classList.toggle('open');
+        }
+
+        // Schließt das Menü, wenn man auf den dunklen Hintergrund klickt
+        function closeMenuOnOverlay(e) {
+            if (e.target.id === 'drawerMenu') {
+                toggleMenu();
+            }
+        }
+    </script>
+</body>
+</html>

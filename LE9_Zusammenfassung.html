@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J]L[M - Zusammenfassung</title>
+    
+    <!-- PWA Manifest & App-Icons für Mobiltelefone -->
+    <link rel="manifest" href='data:application/manifest+json,{
+        "name": "J]L[M",
+        "short_name": "J]L[M",
+        "start_url": "LE_index.html",
+        "display": "standalone",
+        "background_color": "#f1f5f9",
+        "theme_color": "#1e3a8a",
+        "icons": [{
+            "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%231e3a8a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fbbf24%27 stroke-width=%272%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fbbf24%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E",
+            "sizes": "192x192 512x512",
+            "type": "image/svg+xml"
+        }]
+    }'>
+    
+    <!-- Meta-Tags für iOS & Android App-Feeling -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Jennys Moodle">
+    <meta name="theme-color" content="#1e3a8a">
+    
+    <!-- Favicon für Browser-Tabs -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%231e3a8a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fbbf24%27 stroke-width=%272%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fbbf24%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E">
+
+    <!-- Modernes Schriftduo: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f1f5f9;
+            --panel-bg: #ffffff;
+            --primary-blue: #1e3a8a;
+            --primary-blue-hover: #1e40af;
+            --accent-gold: #b45309;
+            --border-color: #cbd5e1;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(180, 83, 9, 0.04) 0px, transparent 50%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            position: relative;
+        }
+
+        /* --- Moodle Header & Burger Menü --- */
+        .moodle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .brand-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Burger Menu Button */
+        .burger-btn {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .burger-btn:hover {
+            border-color: var(--primary-blue);
+            background: #eff6ff;
+        }
+
+        .burger-line {
+            width: 18px;
+            height: 2px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* --- Fullscreen Overlay Burger Menu (Fixed & Versteckt) --- */
+        .drawer-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            justify-content: flex-end;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .drawer-menu.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-content {
+            width: 100%;
+            max-width: 320px;
+            height: 100%;
+            background: #ffffff;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .drawer-menu.open .drawer-content {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+
+        .close-drawer {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .drawer-link {
+            padding: 12px 16px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .drawer-link:hover {
+            background: #eff6ff;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* --- Inhalt der Zusammenfassung --- */
+        .content-body {
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            color: var(--primary-blue);
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        /* PDF Link Styling */
+        .pdf-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 6px 0 14px 0;
+            transition: 0.2s;
+        }
+
+        .pdf-link:hover {
+            background: var(--primary-blue);
+            color: #fff;
+        }
+
+        /* Tabellen-Styling */
+        .summary-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 12px 0 16px 0;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: #fff;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .summary-table th,
+        .summary-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            color: var(--text-muted);
+            vertical-align: top;
+        }
+
+        .summary-table th {
+            background: #eff6ff;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .summary-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Klausur-Fallen & Highlight-Boxen */
+        .callout-box {
+            background: #fefce8;
+            border-left: 4px solid var(--accent-gold);
+            padding: 14px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 15px 0;
+        }
+
+        .callout-box p {
+            color: #78350f;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .callout-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .conclusion-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            margin-top: 25px;
+        }
+
+        .conclusion-box h3 {
+            color: var(--primary-blue);
+            font-size: 1rem;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .conclusion-box p {
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .conclusion-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide-out Burger Menü (Overlay) -->
+    <div class="drawer-menu" id="drawerMenu" onclick="closeMenuOnOverlay(event)">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <span style="font-family: 'Playfair Display', serif; font-weight: 700; color: var(--primary-blue);">Navigation</span>
+                <button class="close-drawer" onclick="toggleMenu()">✕</button>
+            </div>
+            <div class="drawer-links">
+                <a href="LE9_index.html" class="drawer-link">Zurück zu LE9</a>
+                <a href="LE9_Zusammenfassung.html" class="drawer-link" style="background: #eff6ff; color: var(--primary-blue); border-color: var(--primary-blue);">📖 Zusammenfassung lesen</a>
+                <a href="LE9_Quiz1.html" class="drawer-link">📝 Quiz 1 starten</a>
+                <a href="#" class="drawer-link" onclick="toggleMenu()">⚙️ Einstellungen</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Moodle Header -->
+        <div class="moodle-header">
+            <a href="LE1_index_3.html" class="brand-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="36" height="36">
+                    <defs>
+                        <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1e3a8a" />
+                            <stop offset="100%" stop-color="#0f172a" />
+                        </linearGradient>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fbbf24" />
+                            <stop offset="100%" stop-color="#b45309" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="86" fill="url(#blueGrad)" />
+                    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+                    <text x="100" y="118" font-family="'Playfair Display', Georgia, serif" font-size="52" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle">J</text>
+                </svg>
+                <div>
+                    <div class="brand-title">J]L[M</div>
+                    <div class="brand-subtitle">Lernplattform</div>
+                </div>
+            </a>
+            <button class="burger-btn" onclick="toggleMenu()" aria-label="Menü öffnen">
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+            </button>
+        </div>
+
+        <!-- Inhalt der Zusammenfassung (1 zu 1 aus LE9_Zusammenfassung.docx übernommen) -->
+        <div class="content-body">
+            <h1>Amanvermez et al. (2020) – AK-Zusammenfassung</h1>
+
+            <p><strong>Thema:</strong> Stress Management Interventions for College Students: A Systematic Review and Meta-Analysis.<br>
+            Die Autor:innen untersuchten, ob Stressmanagementprogramme bei Studierenden Stress bzw. psychische Belastung, Angst und Depression reduzieren können. Dafür wurden zwei getrennte Meta-Analysen durchgeführt: eine für Studierende mit bereits erhöhtem Stressniveau und eine für eine unselektierte Studierendenpopulation. Insgesamt zeigten sich in beiden Gruppen moderate positive Interventionseffekte.<br>
+            AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</p>
+
+            <h2>1. Welche Studien wurden eingeschlossen?</h2>
+            <p>Eingeschlossen wurden ausschließlich:</p>
+            <ul>
+                <li>Studierende (Bachelor oder Master/Graduate),</li>
+                <li>RCTs (Randomized Controlled Trials – randomisierte kontrollierte Studien),</li>
+                <li>Stressmanagementintervention vs. Kontrollbedingung,</li>
+                <li>englischsprachige Studien,</li>
+                <li>angeleitete Interventionen.</li>
+            </ul>
+            <p>Nicht einbezogen wurden z. B. rein unguided (nicht angeleitete) Interventionen oder Programme, deren Hauptziel Schlaf oder Ernährungsverhalten statt Stress war.<br>
+            AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</p>
+
+            <p>Es wurden zwei Gruppen getrennt analysiert:</p>
+            <ul>
+                <li>Studierende mit hohem Stress: → 8 Studien</li>
+                <li>unselektierte Studierende: → 46 Studien</li>
+            </ul>
+            <p>Das ist wichtig, weil die Autor:innen davon ausgingen, dass Personen mit bereits hoher Ausgangsbelastung möglicherweise stärker profitieren.<br>
+            AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</p>
+
+            <h2>2. Welche Outcomes wurden untersucht? – SoSe-2026-AK!</h2>
+            <p>Outcome = Ergebnisvariable, also das Merkmal, bei dem geprüft wird, ob sich durch die Intervention etwas verändert.</p>
+            <p>Eingeschlossen wurden:</p>
+            <ul>
+                <li>Stress / psychological distress ✅</li>
+                <li>Anxiety (Ängstlichkeit) ✅</li>
+                <li>Depression ✅</li>
+            </ul>
+            <p>Nicht zu den eingeschlossenen Hauptoutcomes gehörten:</p>
+            <ul>
+                <li>Well-being (Wohlbefinden) ❌</li>
+                <li>Academic performance (akademische Leistung) ❌<br>
+                AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</li>
+            </ul>
+            <div class="callout-box">
+                <p>Genau so kam es SoSe 2026:<br>
+                Stress ✅<br>
+                Angst ✅<br>
+                Wohlbefinden ❌<br>
+                Depression ✅<br>
+                akademische Leistung ❌</p>
+                <p><strong>AK-Merker</strong><br>
+                SAD<br>
+                Stress<br>
+                Anxiety<br>
+                Depression<br>
+                → diese drei Outcomes.</p>
+            </div>
+
+            <h2>3. Vier Arten von Stressmanagementprogrammen – WiSe 25/26 AK!</h2>
+            <p>Die Interventionen wurden nach ihrem theoretischen Hintergrund in vier Kategorien eingeteilt:</p>
+            <p><strong>1. CBT</strong><br>
+            CBT (Cognitive Behavioral Therapy – kognitive Verhaltenstherapie)<br>
+            Dazu gehörten z. B.:</p>
+            <ul>
+                <li>kognitive Umstrukturierung,</li>
+                <li>Stressinokulation (Training zur Vorbereitung auf Stresssituationen).</li>
+            </ul>
+            <p><strong>2. Third-Wave-Ansätze</strong><br>
+            TW (Third Wave – Dritte Welle der Verhaltenstherapie)<br>
+            Dazu gehörten z. B.:</p>
+            <ul>
+                <li>Akzeptanz,</li>
+                <li>Defusion (Gedanken mit Abstand betrachten),</li>
+                <li>Wertearbeit,</li>
+                <li>Mindfulness (Achtsamkeit).</li>
+            </ul>
+            <p><strong>3. Mind-Body-Interventionen</strong><br>
+            Verfahren, die Körper und psychische Regulation verbinden, z. B.:</p>
+            <ul>
+                <li>Meditation,</li>
+                <li>progressive bzw. muskuläre Entspannung,</li>
+                <li>Atemübungen,</li>
+                <li>guided imagery (geleitete Vorstellung),</li>
+                <li>Biofeedback.</li>
+            </ul>
+            <p><strong>4. Skills Training</strong><br>
+            Skills = Fertigkeiten.<br>
+            Training von z. B.:</p>
+            <ul>
+                <li>sozialen Kompetenzen,</li>
+                <li>akademischen Fähigkeiten,</li>
+                <li>Copingfähigkeiten.<br>
+                AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</li>
+            </ul>
+            <div class="callout-box">
+                <p><strong>WiSe-25/26-AK</strong><br>
+                Richtig waren:<br>
+                CBT ✅<br>
+                Third Wave ✅<br>
+                Mind-Body ✅<br>
+                Skills Training ✅<br>
+                psychodynamische Programme ❌<br>
+                Das würde ich wirklich auswendig können.</p>
+            </div>
+
+            <h2>4. Wie wurde ausgewertet?</h2>
+            <p>Die Autor:innen führten eine Meta-Analyse (statistische Zusammenfassung mehrerer Studien) durch.<br>
+            Als Effektstärke wurde Hedges’ g verwendet.<br>
+            Grobe Interpretation:</p>
+            <ul>
+                <li>g = 0,2 → kleiner Effekt</li>
+                <li>g = 0,5 → mittlerer Effekt</li>
+                <li>g = 0,8 → großer Effekt.</li>
+            </ul>
+            <p>Die Heterogenität (Unterschiedlichkeit der Studienergebnisse) wurde mit I² untersucht.</p>
+            <ul>
+                <li>0 % → keine beobachtete Heterogenität</li>
+                <li>ca. 25 % → gering</li>
+                <li>ca. 50 % → mittel</li>
+                <li>ca. 75 % → hoch.<br>
+                AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</li>
+            </ul>
+            <div class="callout-box">
+                <p><strong>SoSe-25-AK</strong><br>
+                „Zur Einordnung der Studienergebnisse wurde das Heterogenitätsmaß I² erfasst.“<br>
+                → WAHR ✅<br>
+                Falle: I² ist kein Effektstärkemaß.<br>
+                Hedges’ g = Effektstärke<br>
+                I² = Unterschiedlichkeit/Heterogenität zwischen Studien.</p>
+            </div>
+
+            <h2>5. Hauptergebnis</h2>
+            <p>Die wichtigste Botschaft:<br>
+            Stressmanagementprogramme funktionieren insgesamt.<br>
+            Es zeigten sich signifikante, insgesamt etwa moderate Effekte bei Studierenden mit hohem Stress und bei unselektierten Studierenden.<br>
+            AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</p>
+
+            <p><strong>Studierende mit hohem Stress</strong><br>
+            Gesamteffekt:<br>
+            g = 0,54 → moderater Effekt<br>
+            Einzelne Outcomes:</p>
+            <ul>
+                <li>Stress: g = 0,61</li>
+                <li>Angst: g = 0,52</li>
+                <li>Depression: g = 0,46<br>
+                AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</li>
+            </ul>
+            <p>Also:<br>
+            Stress &gt; Angst &gt; Depression</p>
+
+            <h2>6. Unselektierte Studierende</h2>
+            <p>Gesamteffekt:<br>
+            g = 0,56 → moderater Effekt<br>
+            Nach Entfernung von Ausreißern:<br>
+            g = 0,44 → kleiner bis mittlerer Effekt<br>
+            Einzelne Outcomes:</p>
+            <ul>
+                <li>Stress: g = 0,58</li>
+                <li>Angst: g = 0,52</li>
+                <li>Depression: g = 0,36<br>
+                AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</li>
+            </ul>
+            <p>Wieder:<br>
+            Stress &gt; Angst &gt; Depression</p>
+
+            <div class="callout-box">
+                <p><strong>Große AK-Falle aus SoSe 25</strong><br>
+                „In beiden Gruppen zeigten sich die größten Effekte bei Depression.“<br>
+                → FALSCH ❌<br>
+                Die größten Effekte zeigten sich bei Stress, nicht Depression.<br>
+                Merker: Das Programm heißt Stressmanagement — und genau Stress reagierte am stärksten.</p>
+            </div>
+
+            <h2>7. Welche Interventionen waren besonders wirksam?</h2>
+            <p>Hier musst du die beiden Stichproben auseinanderhalten.</p>
+            <p><strong>Bei Studierenden mit hohem Stress</strong><br>
+            In den Subgruppenanalysen zeigten sich Unterschiede nach:</p>
+            <ul>
+                <li>theoretischem Hintergrund,</li>
+                <li>Art der Kontrollgruppe,</li>
+                <li>Interventionsdauer.</li>
+            </ul>
+            <p>Besonders:<br>
+            CBT-basierte Interventionen zeigten stärkere Effekte als die anderen zusammengefassten Ansätze.<br>
+            Außerdem:</p>
+            <ul>
+                <li>inaktive Kontrollgruppe → größere Effekte als aktive Kontrollgruppe.</li>
+                <li>mittellange Interventionen (5–8 Wochen) → stärkere Effekte als kurze Interventionen (1–4 Wochen).<br>
+                AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</li>
+            </ul>
+            <div class="callout-box">
+                <p><strong>AK-Falle aus SoSe 25</strong><br>
+                „Für stark gestresste Studierende waren Mind-Body-Programme besonders wirkungsvoll.“<br>
+                → FALSCH ❌<br>
+                Der relevante Befund war hier vielmehr CBT.</p>
+            </div>
+
+            <h2>8. Bei unselektierten Studierenden</h2>
+            <p>Hier unterschieden sich die vier Interventionsarten ebenfalls.<br>
+            Effekte ungefähr:</p>
+            <ul>
+                <li>Third Wave: g = 0,66</li>
+                <li>Mind-Body: g = 0,60</li>
+                <li>CBT: g = 0,56</li>
+                <li>Skills Training: g = 0,28</li>
+            </ul>
+            <p>Skills Training war damit deutlich schwächer als die anderen Ansätze.<br>
+            AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf<br>
+            Die Autor:innen betonen:<br>
+            CBT, Third Wave und Mind-Body &gt; Skills Training.<br>
+            Aber:<br>
+            Zwischen CBT und Third Wave bestand kein signifikanter Unterschied. Mind-Body zeigte ebenfalls ähnliche Effekte wie CBT.<br>
+            AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</p>
+
+            <div class="callout-box">
+                <p><strong>AK-Falle aus SoSe 25</strong><br>
+                „CBT zeigte über alle Versuchspersonen hinweg die geringste Wirksamkeit.“<br>
+                → FALSCH ❌<br>
+                Wenn überhaupt fiel Skills Training mit den kleineren Effekten auf.</p>
+            </div>
+
+            <h2>9. Kontrollgruppe und Dauer – Gruppen nicht vermischen!</h2>
+            <p>Das ist eine gute potenzielle neue AK-Falle.</p>
+            <p><strong>Hoher Stress</strong><br>
+            Es gab signifikante Unterschiede:</p>
+            <ul>
+                <li>inaktive Kontrolle &gt; aktive Kontrolle hinsichtlich beobachteter Effektgröße.</li>
+                <li>5–8 Wochen &gt; 1–4 Wochen.</li>
+            </ul>
+            <p><strong>Unselektierte Population</strong><br>
+            Hier waren Unterschiede nach:</p>
+            <ul>
+                <li>Kontrollbedingung,</li>
+                <li>Interventionsdauer,</li>
+                <li>Studienqualität</li>
+            </ul>
+            <p>nicht signifikant.<br>
+            Der theoretische Hintergrund spielte aber eine Rolle.<br>
+            AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</p>
+            <div class="callout-box">
+                <p>Merker:<br>
+                Hoher Stress → mehrere Moderatorunterschiede.<br>
+                Unselektiert → vor allem Interventionsart.</p>
+            </div>
+
+            <h2>10. Cortisol – ebenfalls AK!</h2>
+            <p>Stress wurde nicht ausschließlich über Fragebögen erfasst.<br>
+            Die Autor:innen beschreiben, dass Stress auch über physiologische Maße, etwa Cortisol oder kardiovaskuläre Reaktionen, erfasst werden kann.<br>
+            AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf<br>
+            In mehreren eingeschlossenen Studien wurde tatsächlich Cortisol gemessen.<br>
+            Bei der unselektierten Population ergab sich für Cortisol zunächst ein großer Effekt:<br>
+            g = 1,50<br>
+            nach Entfernung eines Ausreißers:<br>
+            g = 0,98.<br>
+            Aber: Es gab nur wenige Studien und unterschiedliche Cortisolmaße, weshalb die Autor:innen vor starken Schlussfolgerungen warnen.<br>
+            AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf</p>
+            <div class="callout-box">
+                <p><strong>SoSe-25-AK</strong><br>
+                „In einigen Studien wurde das Stresslevel mittels Cortisolmessungen bestimmt.“<br>
+                → WAHR ✅</p>
+            </div>
+
+            <h2>11. Follow-up – halten die Effekte an?</h2>
+            <p>Follow-up = Nachuntersuchung nach Abschluss der Intervention.<br>
+            Bei Studierenden mit hohem Stress zeigten sich Effekte noch bis zu 12 Monate später.<br>
+            Auch für die unselektierte Gruppe wurden längerfristige Effekte gefunden, allerdings waren die Befunde je nach Follow-up-Zeitraum uneinheitlicher.<br>
+            AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. &amp; Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf<br>
+            Für die Klausur reicht:<br>
+            Die Interventionseffekte verschwanden nicht automatisch direkt nach Programmende.</p>
+
+            <h2>12. Wichtige Einschränkungen der Studie</h2>
+            <p>Nicht alles überinterpretieren.<br>
+            Die Autor:innen nennen unter anderem:</p>
+            <ul>
+                <li>hohe Heterogenität zwischen Studien,</li>
+                <li>unterschiedliche Definitionen und Messungen von Stress,</li>
+                <li>viele Studien mit erhöhtem Risk of Bias (Verzerrungsrisiko),</li>
+                <li>überwiegend weibliche Teilnehmende,</li>
+                <li>begrenzte Übertragbarkeit auf andere Populationen/Kulturen,</li>
+                <li>wenige Cortisolstudien,</li>
+                <li>wenige Follow-up-Untersuchungen.</li>
+            </ul>
+            <p>Deshalb:<br>
+            Stressmanagement scheint wirksam, aber die genaue Überlegenheit einzelner Interventionstypen lässt sich nicht endgültig kausal feststellen.<br>
+            Gerade Subgruppenanalysen beweisen keine Kausalität.</p>
+
+            <h2>Was die 3 AKs tatsächlich wollten</h2>
+            <p><strong>SoSe 25 – Methodik &amp; Befunde</strong><br>
+            Du musstest wissen:</p>
+            <ul>
+                <li>I² als Heterogenitätsmaß → ✅</li>
+                <li>CBT geringste Wirksamkeit → ❌</li>
+                <li>Mind-Body bei Hochstress besonders wirksam → ❌</li>
+                <li>größte Effekte auf Depression → ❌</li>
+                <li>Cortisol wurde teilweise zur Stressmessung genutzt → ✅</li>
+            </ul>
+            <p><strong>WiSe 25/26 – Interventionsarten</strong><br>
+            Du musstest die vier Kategorien erkennen:</p>
+            <ul>
+                <li>CBT ✅</li>
+                <li>Third Wave ✅</li>
+                <li>Mind-Body ✅</li>
+                <li>Skills Training ✅</li>
+                <li>psychodynamisch ❌</li>
+            </ul>
+            <p><strong>SoSe 26 – Outcomes</strong><br>
+            Eingeschlossen waren:</p>
+            <ul>
+                <li>Stress / psychological distress ✅</li>
+                <li>Anxiety ✅</li>
+                <li>Depression ✅</li>
+            </ul>
+            <p>Nicht:</p>
+            <ul>
+                <li>Well-being ❌</li>
+                <li>Academic performance ❌<br>
+                AFG_AK2026SoSe.pdf</li>
+            </ul>
+
+            <h2>Die AK-Fallen in 30 Sekunden</h2>
+            <ul>
+                <li>Outcomes: → Stress + Angst + Depression<br>
+                Nicht: Wohlbefinden, akademische Leistung.</li>
+                <li>Interventionen: → CBT + Third Wave + Mind-Body + Skills Training<br>
+                Nicht: psychodynamisch.</li>
+                <li>Effekte: → Stressmanagement wirkt insgesamt moderat.</li>
+                <li>Größter Outcome-Effekt: → Stress, nicht Depression.</li>
+                <li>Unselektierte Studierende: → Skills Training eher schwächer als CBT / Third Wave / Mind-Body.</li>
+                <li>Hoher Stress: → CBT schnitt besonders gut ab.</li>
+                <li>I²: → Heterogenität, nicht Effektstärke.</li>
+                <li>Hedges’ g: → Effektstärke.</li>
+                <li>Cortisol: → wurde in einigen Studien verwendet ✅</li>
+            </ul>
+
+            <div class="conclusion-box">
+                <h3>Ultra-Merksatz</h3>
+                <p>Amanvermez = „SAD + 4 Programme“<br>
+                SAD:<br>
+                Stress<br>
+                Anxiety<br>
+                Depression<br>
+                4 Programme:<br>
+                CBT – Third Wave – Mind-Body – Skills Training</p>
+                <p>Und wenn die AK nach Ergebnissen fragt: Stressmanagement wirkt, Stress zeigt die größten Effekte, Skills Training ist eher schwächer, und I² misst die Heterogenität.</p>
+            </div>
+        </div>
+
+        <footer>
+            J]L[M &bull; WiSe26
+        </footer>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const drawer = document.getElementById('drawerMenu');
+            drawer.classList.toggle('open');
+        }
+
+        // Schließt das Menü, wenn man auf den dunklen Hintergrund klickt
+        function closeMenuOnOverlay(e) {
+            if (e.target.id === 'drawerMenu') {
+                toggleMenu();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J]L[M - Zusammenfassung</title>
+    
+    <!-- PWA Manifest & App-Icons für Mobiltelefone -->
+    <link rel="manifest" href='data:application/manifest+json,{
+        "name": "J]L[M",
+        "short_name": "J]L[M",
+        "start_url": "LE_index.html",
+        "display": "standalone",
+        "background_color": "#f1f5f9",
+        "theme_color": "#1e3a8a",
+        "icons": [{
+            "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%231e3a8a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fbbf24%27 stroke-width=%272%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fbbf24%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E",
+            "sizes": "192x192 512x512",
+            "type": "image/svg+xml"
+        }]
+    }'>
+    
+    <!-- Meta-Tags für iOS & Android App-Feeling -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Jennys Moodle">
+    <meta name="theme-color" content="#1e3a8a">
+    
+    <!-- Favicon für Browser-Tabs -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%231e3a8a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fbbf24%27 stroke-width=%272%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fbbf24%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E">
+
+    <!-- Modernes Schriftduo: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f1f5f9;
+            --panel-bg: #ffffff;
+            --primary-blue: #1e3a8a;
+            --primary-blue-hover: #1e40af;
+            --accent-gold: #b45309;
+            --border-color: #cbd5e1;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(180, 83, 9, 0.04) 0px, transparent 50%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            position: relative;
+        }
+
+        /* --- Moodle Header & Burger Menü --- */
+        .moodle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .brand-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Burger Menu Button */
+        .burger-btn {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .burger-btn:hover {
+            border-color: var(--primary-blue);
+            background: #eff6ff;
+        }
+
+        .burger-line {
+            width: 18px;
+            height: 2px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* --- Fullscreen Overlay Burger Menu (Fixed & Versteckt) --- */
+        .drawer-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            justify-content: flex-end;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .drawer-menu.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-content {
+            width: 100%;
+            max-width: 320px;
+            height: 100%;
+            background: #ffffff;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .drawer-menu.open .drawer-content {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+
+        .close-drawer {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .drawer-link {
+            padding: 12px 16px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .drawer-link:hover {
+            background: #eff6ff;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* --- Inhalt der Zusammenfassung --- */
+        .content-body {
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            color: var(--primary-blue);
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        /* PDF Link Styling */
+        .pdf-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 6px 0 14px 0;
+            transition: 0.2s;
+        }
+
+        .pdf-link:hover {
+            background: var(--primary-blue);
+            color: #fff;
+        }
+
+        /* Tabellen-Styling */
+        .summary-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 12px 0 16px 0;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: #fff;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .summary-table th,
+        .summary-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            color: var(--text-muted);
+            vertical-align: top;
+        }
+
+        .summary-table th {
+            background: #eff6ff;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .summary-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Klausur-Fallen & Highlight-Boxen */
+        .callout-box {
+            background: #fefce8;
+            border-left: 4px solid var(--accent-gold);
+            padding: 14px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 15px 0;
+        }
+
+        .callout-box p {
+            color: #78350f;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .callout-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .conclusion-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            margin-top: 25px;
+        }
+
+        .conclusion-box h3 {
+            color: var(--primary-blue);
+            font-size: 1rem;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .conclusion-box p {
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .conclusion-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide-out Burger Menü (Overlay) -->
+    <div class="drawer-menu" id="drawerMenu" onclick="closeMenuOnOverlay(event)">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <span style="font-family: 'Playfair Display', serif; font-weight: 700; color: var(--primary-blue);">Navigation</span>
+                <button class="close-drawer" onclick="toggleMenu()">✕</button>
+            </div>
+            <div class="drawer-links">
+                <a href="LE7_index.html" class="drawer-link">Zurück zu LE7</a>
+                <a href="LE7_Zusammenfassung.html" class="drawer-link" style="background: #eff6ff; color: var(--primary-blue); border-color: var(--primary-blue);">📖 Zusammenfassung lesen</a>
+                <a href="LE7_Quiz1.html" class="drawer-link">📝 Quiz 1 starten</a>
+                <a href="#" class="drawer-link" onclick="toggleMenu()">⚙️ Einstellungen</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Moodle Header -->
+        <div class="moodle-header">
+            <a href="LE1_index_3.html" class="brand-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="36" height="36">
+                    <defs>
+                        <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1e3a8a" />
+                            <stop offset="100%" stop-color="#0f172a" />
+                        </linearGradient>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fbbf24" />
+                            <stop offset="100%" stop-color="#b45309" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="86" fill="url(#blueGrad)" />
+                    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+                    <text x="100" y="118" font-family="'Playfair Display', Georgia, serif" font-size="52" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle">J</text>
+                </svg>
+                <div>
+                    <div class="brand-title">J]L[M</div>
+                    <div class="brand-subtitle">Lernplattform</div>
+                </div>
+            </a>
+            <button class="burger-btn" onclick="toggleMenu()" aria-label="Menü öffnen">
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+            </button>
+        </div>
+
+        <!-- Inhalt der Zusammenfassung (1 zu 1 aus LE7_Zusammenfassung_SB2K5.docx übernommen) -->
+        <div class="content-body">
+            <h1>LE7 – SB2/K5 Evaluation gesundheitspsychologischer Maßnahmen</h1>
+
+            <h2>1. Was ist Evaluation?</h2>
+            <p>Evaluation = systematische, wissenschaftliche und datenbasierte Untersuchung von Konzepten, Bedingungen, Prozessen und Wirkungen einer Maßnahme mit dem Ziel, diese zu bewerten und ggf. zu verändern. Sie dient als Planungs- und Entscheidungshilfe.<br>
+            SB2_K5-Evaluation.pdf</p>
+            <p>Unterschied zur Alltagsbewertung: Wissenschaftliche Evaluation erfolgt durch qualifizierte Personen, in einem objektiven Verfahren und anhand klar definierter, begründeter Kriterien.<br>
+            SB2_K5-Evaluation.pdf</p>
+            <p><strong>Warum evaluieren?</strong></p>
+            <ul>
+                <li>überprüfen, ob eine Intervention wie angenommen wirkt,</li>
+                <li>erklären, warum sie erfolgreich oder erfolglos war,</li>
+                <li>Wiederholung bzw. Übertragung auf andere Bereiche ermöglichen.<br>
+                SB2_K5-Evaluation.pdf</li>
+            </ul>
+            <p>Qualitätssicherung umfasst die Messung und Verbesserung von Qualität; sie überschneidet sich mit Evaluation.<br>
+            SB2_K5-Evaluation.pdf</p>
+
+            <h2>2. Was kann evaluiert werden?</h2>
+            <p>Evaluationsobjekte können sein:<br>
+            Personen, Produkte, Zielvorgaben, Systeme, Umgebungsfaktoren, Methoden, Programme und Forschungsergebnisse.</p>
+            <p>In der Gesundheitspsychologie besonders wichtig: Programmevaluationen – z. B. Interventionen, Trainings oder Kampagnen.</p>
+
+            <h2>3. Formative vs. summative Evaluation</h2>
+            <p><strong>Formative Evaluation</strong></p>
+            <ul>
+                <li>begleitet Entwicklung/Durchführung,</li>
+                <li>Ziel = Verbesserung und Optimierung,</li>
+                <li>meist enger Kontakt zwischen Evaluationsteam und Beteiligten,</li>
+                <li>qualitative und quantitative Daten möglich.</li>
+            </ul>
+            <p><strong>Summative Evaluation</strong></p>
+            <ul>
+                <li>bewertet eher das fertige bzw. abgeschlossene Programm,</li>
+                <li>Ziel = zusammenfassende Nutzenbewertung,</li>
+                <li>meist quantitative Daten.<br>
+                SB2_K5-Evaluation.pdf</li>
+            </ul>
+            <div class="callout-box">
+                <p>Merker:<br>
+                formativ = formen/verbessern<br>
+                summativ = zusammenfassend bewerten</p>
+            </div>
+
+            <h2>4. Evaluation entlang der Zeitachse</h2>
+            <p>Die Evaluation kann zu unterschiedlichen Zeitpunkten stattfinden:<br>
+            SB2_K5-Evaluation.pdf</p>
+            <ul>
+                <li>vor Programmbeginn: Evaluation der Konzeption, antizipatorisch/prospektiv (vorausschauend)</li>
+                <li>während der Erprobung: formative Evaluation</li>
+                <li>während der Durchführung: Implementationsforschung und Prozessevaluation</li>
+                <li>bei der Wirkungsprüfung: Prozess-, Ergebnis- und Erfolgsevaluation</li>
+                <li>nach Durchführung: Programmeffizienz, z. B. Kosten-Nutzen- oder Kosten-Effektivitätsanalyse</li>
+            </ul>
+            <p>Je später die Evaluation, desto stärker kann auch das Verhältnis von Kosten und Nutzen beurteilt werden.</p>
+
+            <h2>5. Vier Qualitätskriterien – sehr wichtig</h2>
+            <p><strong>Nützlichkeit</strong><br>
+            Die Evaluation muss Informationen liefern, die die Nutzenden wirklich brauchen. Ziele und relevante Beteiligte müssen klar sein, Ergebnisse rechtzeitig, verständlich und transparent vorliegen.</p>
+            <p><strong>Durchführbarkeit</strong><br>
+            Evaluationen finden meist als Feldstudien (Untersuchungen unter realen Bedingungen) statt. Zeit, Geld, Material, Stichprobengröße und Studiendauer müssen realistisch und ökonomisch geplant sein.</p>
+            <p><strong>Fairness</strong><br>
+            Schutz der Rechte der Beteiligten: Datenschutz, ethisches Vorgehen, wertschätzender Umgang, Transparenz und Offenlegung möglicher Interessenkonflikte.</p>
+            <p><strong>Genauigkeit</strong><br>
+            Die Evaluation muss gültige und möglichst genaue Informationen liefern. Dafür braucht es klare Beschreibung, sorgfältige Kontextanalyse, passende Methoden und gute Dokumentation.</p>
+            <div class="callout-box">
+                <p>Merker: nützlich – durchführbar – fair – genau</p>
+            </div>
+
+            <h2>6. Evaluationsperspektiven</h2>
+            <p><strong>Selbst- vs. Fremdevaluation</strong><br>
+            Selbstevaluation: Mitglieder der eigenen Institution evaluieren → gute Kenntnis interner Abläufe, besonders passend bei formativer Evaluation.<br>
+            Fremdevaluation: externe Fachleute evaluieren → meist neutraler und objektiver, häufiger bei summativer Evaluation.<br>
+            SB2_K5-Evaluation.pdf</p>
+            <p><strong>Intern vs. extern</strong><br>
+            Interne Evaluation: Institution hat sich die zu prüfenden Ziele selbst gesetzt.<br>
+            Externe Evaluation: Ziele werden von einer übergeordneten Stelle vorgegeben, z. B. Ministerium.<br>
+            SB2_K5-Evaluation.pdf</p>
+            <div class="callout-box">
+                <p>Klausurfalle:<br>
+                Selbst/Fremd = Wer evaluiert?<br>
+                Intern/Extern = Wer gibt die Ziele vor?</p>
+            </div>
+
+            <h2>7. Stakeholder</h2>
+            <p>Stakeholder = alle beteiligten oder betroffenen Personen und Interessengruppen, z. B. Teilnehmende, Fachpersonal, Politik, Krankenkassen oder Versicherungen.<br>
+            Ihre Interessen können unterschiedlich oder sogar widersprüchlich sein. Werden diese nicht ausreichend berücksichtigt, kann die Akzeptanz und damit das Evaluationsprojekt gefährdet werden.<br>
+            SB2_K5-Evaluation.pdf</p>
+
+            <h2>8. Evaluationsprozess – 5 Phasen</h2>
+            <p>1. Initiierung → 2. Konzeption → 3. Planung → 4. Realisierung → 5. Abschluss<br>
+            SB2_K5-Evaluation.pdf<br>
+            Dabei müssen wissenschaftliche Qualität und praktisches Projektmanagement miteinander vereinbart werden.</p>
+
+            <p><strong>1. Initiierungsphase</strong><br>
+            Projekt, Finanzierung und Ziele werden geklärt.<br>
+            Wichtig:<br>
+            Interventionsziel = Was soll die Intervention erreichen?<br>
+            Evaluationsziel = Was soll die Evaluation bewerten?<br>
+            SB2_K5-Evaluation.pdf</p>
+            <p><strong>Fünf Evaluationsziele</strong></p>
+            <ul>
+                <li>Erkenntnisziel: wissenschaftliche Erkenntnisse über Intervention und Wirkung</li>
+                <li>Optimierungsziel: Stärken ausbauen, Schwächen reduzieren</li>
+                <li>Kontrollziel: korrekte Umsetzung, Wirkung und Kosten-Nutzen-Verhältnis überprüfen</li>
+                <li>Entscheidungsziel: Grundlage für Fortführung, Vergleich oder Ausweitung</li>
+                <li>Legitimationsziel: Maßnahme gegenüber Dritten rechtfertigen, z. B. Finanzierung</li>
+            </ul>
+            <div class="callout-box">
+                <p>Merker: Erkennen – Optimieren – Kontrollieren – Entscheiden – Legitimieren<br>
+                SB2_K5-Evaluation.pdf</p>
+            </div>
+            <p>Evaluationsziele müssen klar und messbar sein. Grobziele werden in Feinziele übersetzt.<br>
+            Operationalisierung = festlegen, wie ein theoretisches Merkmal konkret gemessen wird.<br>
+            SB2_K5-Evaluation.pdf</p>
+
+            <p><strong>2. Konzeptionsphase</strong><br>
+            Hier werden Evaluationsbedingungen, Gegenstand, Stakeholder und Datenerhebungsmöglichkeiten geklärt und ein Evaluationskonzept erstellt.<br>
+            Dieses umfasst u. a.:</p>
+            <ul>
+                <li>Ziele,</li>
+                <li>Forschungsfragen/Hypothesen,</li>
+                <li>Untersuchungsplanung,</li>
+                <li>Projektmanagement,</li>
+                <li>Datenerhebung/-analyse,</li>
+                <li>Berichte und Nutzung der Ergebnisse.<br>
+                SB2_K5-Evaluation.pdf</li>
+            </ul>
+            <div class="callout-box">
+                <p>Magisches Dreieck<br>
+                Zeit – Kosten – Qualität<br>
+                Wird ein Faktor verändert, beeinflusst das meist die anderen beiden.<br>
+                SB2_K5-Evaluation.pdf</p>
+            </div>
+
+            <p><strong>3. Planungsphase</strong><br>
+            Jetzt werden konkret festgelegt:</p>
+            <ul>
+                <li>Evaluationsfragen oder Hypothesen,</li>
+                <li>Untersuchungsdesign,</li>
+                <li>Stichprobe,</li>
+                <li>Messinstrumente,</li>
+                <li>detaillierte Projektplanung.<br>
+                SB2_K5-Evaluation.pdf</li>
+            </ul>
+
+            <p><strong>4. Realisierungsphase</strong><br>
+            Die Daten werden erhoben, ausgewertet und interpretiert.<br>
+            Da Evaluation meist im realen Umfeld stattfindet, können Störfaktoren auftreten.</p>
+            <p><strong>Wirkfaktorverdeckung</strong><br>
+            Eine eigentlich wirksame Intervention wird durch andere Einflüsse überlagert.<br>
+            Beispiel: Ernährungskampagne im Betrieb, aber gleichzeitig hauptsächlich ungesundes Kantinenangebot.<br>
+            SB2_K5-Evaluation.pdf<br>
+            Am Ende soll ein möglichst konsistentes Gesamtergebnis entstehen, aus dem praktische Empfehlungen abgeleitet werden können.<br>
+            SB2_K5-Evaluation.pdf</p>
+            <p><strong>Projektcontrolling</strong><br>
+            Fortlaufender Soll-Ist-Abgleich während des Projekts, damit Probleme früh erkannt und korrigiert werden.<br>
+            SB2_K5-Evaluation.pdf</p>
+
+            <p><strong>5. Abschlussphase</strong><br>
+            Ergebnisse werden zielgruppengerecht kommuniziert und praktische Entscheidungen bzw. Handlungsempfehlungen abgeleitet.<br>
+            Dabei bleiben Nützlichkeit, Genauigkeit, Fairness und Datenschutz wichtig.<br>
+            SB2_K5-Evaluation.pdf</p>
+            <p><strong>Metaevaluation</strong><br>
+            Metaevaluation = vergleichende Bewertung von Evaluationen mit ähnlichen Komponenten, um tragfähigere übergeordnete Erkenntnisse zu gewinnen.<br>
+            SB2_K5-Evaluation.pdf</p>
+            <div class="callout-box">
+                <p>Merker:<br>
+                Evaluation bewertet eine Maßnahme.<br>
+                Metaevaluation bewertet bzw. vergleicht Evaluationen.</p>
+            </div>
+
+            <h2>Klausur-Kern</h2>
+            <p>Das würde ich wirklich sicher können:</p>
+            <ul>
+                <li>Formativ = verbessern<br>
+                Summativ = abschließend bewerten</li>
+                <li>4 Qualitätskriterien:<br>
+                Nützlichkeit – Durchführbarkeit – Fairness – Genauigkeit</li>
+                <li>Selbst/Fremd: Wer evaluiert?<br>
+                Intern/Extern: Wer gibt die Ziele vor?</li>
+                <li>5 Evaluationsziele:<br>
+                Erkenntnis – Optimierung – Kontrolle – Entscheidung – Legitimation</li>
+                <li>5 Phasen:<br>
+                Initiierung → Konzeption → Planung → Realisierung → Abschluss</li>
+                <li>Zeit – Kosten – Qualität = magisches Dreieck</li>
+                <li>Wirkfaktorverdeckung = äußerer Einfluss überlagert die Wirkung</li>
+                <li>Projektcontrolling = fortlaufender Soll-Ist-Abgleich</li>
+                <li>Metaevaluation = Evaluationen werden miteinander verglichen</li>
+            </ul>
+
+            <div class="conclusion-box">
+                <h3>Kurz gesagt</h3>
+                <p>So ist es deutlich kompakter, aber inhaltlich ist praktisch nichts Klausurrelevantes verloren gegangen.</p>
+            </div>
+        </div>
+
+        <footer>
+            J]L[M &bull; WiSe26
+        </footer>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const drawer = document.getElementById('drawerMenu');
+            drawer.classList.toggle('open');
+        }
+
+        // Schließt das Menü, wenn man auf den dunklen Hintergrund klickt
+        function closeMenuOnOverlay(e) {
+            if (e.target.id === 'drawerMenu') {
+                toggleMenu();
+            }
+        }
+    </script>
+</body>
+</html>

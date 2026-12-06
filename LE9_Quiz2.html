@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J]L[M • Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pink-light: #fff0f7;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --barbie-hot: #ec4899;
+            --barbie-deep: #be185d;
+            --barbie-neon: #ff2a9d;
+            --accent-gold: #d97706;
+            --gold-shine: #fde047;
+            --border-pink: rgba(236, 72, 153, 0.28);
+            --text-dark: #3b0724;
+            --text-muted: #703b58;
+
+            --correct-bg: #ecfdf5;
+            --correct-border: #10b981;
+            --correct-text: #065f46;
+
+            --wrong-bg: #fff1f2;
+            --wrong-border: #f43f5e;
+            --wrong-text: #9f1239;
+
+            --radius-lg: 24px;
+            --radius-md: 14px;
+            --shadow-barbie:
+                0 20px 45px -12px rgba(219, 39, 119, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.85) inset,
+                0 8px 20px -6px rgba(244, 114, 182, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-pink-light);
+            color: var(--text-dark);
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 64px 14px 20px;
+            position: relative;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(255, 42, 157, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 18%, rgba(253, 224, 71, 0.25) 0%, transparent 42%),
+                radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.24) 0%, transparent 50%),
+                linear-gradient(160deg, #fff5fa 0%, #ffe0f0 50%, #f9e2ff 100%);
+            background-attachment: fixed;
+        }
+
+        /* Animierte Glitzer-Schimmer Schicht im Hintergrund */
+        .glitter-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(2px 2px at 15% 25%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2.5px 2.5px at 38% 12%, rgba(253, 224, 71, 0.9), transparent),
+                radial-gradient(2px 2px at 72% 28%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(3px 3px at 84% 62%, rgba(255, 105, 180, 0.7), transparent),
+                radial-gradient(2px 2px at 22% 74%, rgba(253, 224, 71, 0.85), transparent),
+                radial-gradient(2.5px 2.5px at 61% 85%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2px 2px at 90% 88%, rgba(255, 255, 255, 0.85), transparent);
+            background-size: 260px 260px;
+            animation: sparkleDrift 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparkleDrift {
+            0% {
+                opacity: 0.55;
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.65;
+                transform: translateY(-10px) scale(1.03);
+            }
+        }
+
+        /* Tap-Sparkle Effekt bei Berührung */
+        .tap-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.15rem;
+            transform: translate(-50%, -50%) scale(0.4);
+            animation: popSparkle 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            text-shadow: 0 0 10px rgba(255, 42, 157, 0.7);
+        }
+
+        @keyframes popSparkle {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            60% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 26px)) scale(1.25) rotate(25deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 42px)) scale(0.6) rotate(45deg);
+            }
+        }
+
+        /* Fixer Zurück-Button im Barbie-Style */
+        .fixed-back-btn {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(236, 72, 153, 0.35);
+            color: var(--barbie-deep);
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.18);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000;
+        }
+
+        .fixed-back-btn:hover, .fixed-back-btn:active {
+            background: linear-gradient(135deg, #ff4da6, #db2777);
+            border-color: transparent;
+            color: #ffffff;
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 540px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            box-shadow: var(--shadow-barbie);
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Glänzende Barbie-Top-Leiste */
+        .app-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff2a9d, #fde047, #ec4899, #f472b6, #fde047, #ff2a9d);
+            background-size: 200% 100%;
+            animation: rainbowBar 5s linear infinite;
+        }
+
+        @keyframes rainbowBar {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 22px;
+            border-bottom: 1.5px solid rgba(236, 72, 153, 0.18);
+            padding-bottom: 18px;
+            position: relative;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 8px;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.45);
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 14px rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 0 24px rgba(253, 224, 71, 0.75), 0 0 14px rgba(255, 42, 157, 0.6); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            background: linear-gradient(135deg, #be185d 0%, #ff2a9d 55%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ffe4f2;
+            border-radius: 999px;
+            margin-top: 16px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(190, 24, 93, 0.15);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff2a9d, #ec4899, #facc15);
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .question-meta {
+            font-size: 0.74rem;
+            color: var(--barbie-hot);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .question-text {
+            font-size: 1.04rem;
+            margin-bottom: 20px;
+            line-height: 1.55;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 22px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #fff4f9 100%);
+            border: 1.5px solid rgba(236, 72, 153, 0.26);
+            color: var(--text-dark);
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            text-align: left;
+            font-size: 0.92rem;
+            font-weight: 500;
+            line-height: 1.5;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.08);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--barbie-neon);
+            background: #fff0f7;
+            transform: translateY(-1px) scale(1.005);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #ffe4f2 0%, #ffd1e8 100%);
+            border-color: var(--barbie-neon);
+            box-shadow: 0 0 0 2px rgba(255, 42, 157, 0.25), 0 6px 14px rgba(236, 72, 153, 0.18);
+            color: var(--barbie-deep);
+            font-weight: 700;
+        }
+
+        .option-btn.correct-ans {
+            background: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: var(--correct-text) !important;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+        }
+
+        .option-btn.wrong-ans {
+            background: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+            color: var(--wrong-text) !important;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.18);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .cyber-btn {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 50px;
+            background: linear-gradient(135deg, #ff4da6 0%, #db2777 60%, #be185d 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            box-shadow: 0 10px 22px -6px rgba(219, 39, 119, 0.45);
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .cyber-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.55s ease;
+        }
+
+        .cyber-btn:hover::after, .cyber-btn:active::after {
+            left: 140%;
+        }
+
+        .cyber-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 14px 26px -6px rgba(219, 39, 119, 0.55);
+        }
+
+        .cyber-btn:active {
+            transform: scale(0.97);
+        }
+
+        .explanation {
+            font-size: 0.88rem;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            color: #78350f;
+            font-weight: 500;
+            line-height: 1.55;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.1);
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .result-score {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 3.5rem;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #be185d, #ff2a9d, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .result-status {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .passed {
+            color: #059669;
+        }
+
+        .failed {
+            color: #e11d48;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Glitzer-Hintergrund -->
+<div class="glitter-layer" aria-hidden="true"></div>
+
+<a href="LE_index.html" class="fixed-back-btn">
+    <span>←</span> J]L[M - HOME
+</a>
+
+<div class="app-container">
+    <header>
+        <div style="display: flex; justify-content: center; margin-bottom: 6px;">
+            <div class="logo-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="66" height="66">
+                  <defs>
+                    <linearGradient id="barbieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ff4da6" />
+                      <stop offset="55%" stop-color="#db2777" />
+                      <stop offset="100%" stop-color="#9d174d" />
+                    </linearGradient>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fef08a" />
+                      <stop offset="100%" stop-color="#f59e0b" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="100" cy="100" r="88" fill="url(#barbieGrad)" />
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+                  <g transform="translate(100, 105)">
+                    <path d="M -55 -25 C -35 -30, -10 -20, 0 -10 L 0 35 C -10 25, -35 15, -55 20 Z" fill="#fff5fa" opacity="0.92"/>
+                    <path d="M 55 -25 C 35 -30, 10 -20, 0 -10 L 0 35 C 10 25, 35 15, 55 20 Z" fill="#fff5fa" opacity="0.92"/>
+                    <line x1="0" y1="-10" x2="0" y2="35" stroke="#f9a8d4" stroke-width="2"/>
+                  </g>
+                  <circle cx="70" cy="65" r="3" fill="#fef08a" opacity="0.85"/>
+                  <circle cx="100" cy="55" r="3.5" fill="#fef08a"/>
+                  <circle cx="130" cy="65" r="3" fill="#fef08a" opacity="0.85"/>
+                  <line x1="70" y1="65" x2="100" y2="55" stroke="#fef08a" stroke-width="1.5" opacity="0.55"/>
+                  <line x1="100" y1="55" x2="130" y2="65" stroke="#fef08a" stroke-width="1.5" opacity="0.55"/>
+                  <text x="100" y="118" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-size="52" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle">J</text>
+                </svg>
+            </div>
+        </div>
+        <h1>✨ Quiz ✨</h1>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <div id="startScreen" class="screen active">
+        <div class="question-text" style="text-align: center; margin-top: 10px;">
+            Bereit für deine Lernsession?<br><span style="color: var(--barbie-deep); font-weight: 800;">Lerneinheit</span>
+        </div>
+        <p style="font-size: 0.88rem; text-align: center; margin-bottom: 26px; color: var(--text-muted); line-height: 1.55;">
+            Bestanden ab 75% korrekten Antworten.
+        </p>
+        <button class="cyber-btn" onclick="startQuiz()">Lernen starten</button>
+    </div>
+
+    <div id="quizScreen" class="screen">
+        <div class="question-meta" id="questionCounter">Frage 1 / 30</div>
+        <div class="question-text" id="questionText">Lade Frage...</div>
+        <div class="options-list" id="optionsList"></div>
+        <div class="explanation" id="explanationBox"></div>
+        <button class="cyber-btn" id="actionBtn" onclick="handleAction()">Antworten prüfen</button>
+    </div>
+
+    <div id="resultScreen" class="screen">
+        <div class="result-box">
+            <h2 style="color: var(--text-dark); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.65rem; font-weight: 800;">Auswertung</h2>
+            <div class="result-score" id="resultScore">0%</div>
+            <div class="result-status" id="resultStatus">Status</div>
+            <p id="resultDetails" style="font-size: 0.92rem; margin-bottom: 25px; color: var(--text-muted); line-height: 1.55;"></p>
+            <button class="cyber-btn" onclick="restartQuiz()">Nochmal lernen</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+  {
+    "frage": "Was war das zentrale Ziel von Amanvermez et al. (2020)?",
+    "a": "Die Ursachen von Prüfungsangst bei Schüler:innen zu untersuchen",
+    "b": "Die Wirksamkeit von Stressmanagementinterventionen bei Studierenden zu untersuchen",
+    "c": "Stress ausschließlich anhand physiologischer Parameter zu erklären",
+    "d": "Psychotherapie bei schweren depressiven Störungen zu vergleichen",
+    "richtig": "b",
+    "begruendung": "Die systematische Übersichtsarbeit und Meta-Analyse untersuchte, ob Stressmanagementprogramme Stress bzw. psychische Belastung, Angst und Depression bei Studierenden reduzieren. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Warum führten die Autor:innen zwei getrennte Meta-Analysen durch?",
+    "a": "Um Männer und Frauen getrennt zu untersuchen",
+    "b": "Um Bachelor- und Masterstudierende zu vergleichen",
+    "c": "Um CBT und Mind-Body getrennt auszuwerten",
+    "d": "Um Studierende mit bereits hohem Stressniveau von unselektierten Studierenden getrennt zu betrachten",
+    "richtig": "d",
+    "begruendung": "Die Effekte könnten davon abhängen, wie stark die Studierenden schon vor der Intervention belastet waren. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche Studien wurden in die Meta-Analysen eingeschlossen?",
+    "a": "Randomisierte kontrollierte Studien mit angeleiteten Stressmanagementinterventionen und Kontrollbedingung",
+    "b": "Ausschließlich qualitative Interviewstudien",
+    "c": "Nur Studien ohne Kontrollgruppe",
+    "d": "Nur Beobachtungsstudien",
+    "richtig": "a",
+    "begruendung": "Eingeschlossen wurden RCTs (Randomized Controlled Trials – randomisierte kontrollierte Studien). Unguided Interventionen wurden ausgeschlossen. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Wie viele Studien wurden ungefähr für die beiden Gruppen berücksichtigt?",
+    "a": "46 Hochstress- und 8 unselektierte Studien",
+    "b": "8 Studien insgesamt",
+    "c": "8 bei Studierenden mit hohem Stress und 46 bei unselektierten Studierenden",
+    "d": "jeweils 46 Studien",
+    "richtig": "c",
+    "begruendung": "Die Autor:innen analysierten 8 Studien mit hoch belasteten Studierenden und 46 Studien mit einer unselektierten Studierendenpopulation. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche drei Outcomes mussten die eingeschlossenen Studien untersuchen können?",
+    "a": "Stress, Wohlbefinden und Studienleistung",
+    "b": "Stress/psychological distress, Angst und Depression",
+    "c": "Stress, Schlaf und Ernährung",
+    "d": "Depression, Studienleistung und Lebenszufriedenheit",
+    "richtig": "b",
+    "begruendung": "Eingeschlossen wurden Studien mit Stress/psychological distress, anxiety oder depression als Outcome. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf AK-Merker: SAD = Stress – Anxiety – Depression."
+  },
+  {
+    "frage": "Welches Outcome gehörte nicht zu den eingeschlossenen Outcomes?",
+    "a": "Wohlbefinden",
+    "b": "Stress",
+    "c": "Angst",
+    "d": "Depression",
+    "richtig": "a",
+    "begruendung": "Well-being (Wohlbefinden) gehörte nicht zu den definierten Einschluss-Outcomes. Genau das wurde SoSe 2026 geprüft. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Welches weitere Outcome gehörte nicht zu den Einschlusskriterien?",
+    "a": "Stress",
+    "b": "Angst",
+    "c": "Depression",
+    "d": "akademische Leistung",
+    "richtig": "d",
+    "begruendung": "Academic performance war kein eingeschlossenes Outcome. AFG_AK2026SoSe.pdf AK-Falle: Nur weil Stress die akademische Leistung beeinflussen kann, bedeutet das nicht, dass akademische Leistung in dieser Meta-Analyse ein Outcome war."
+  },
+  {
+    "frage": "Welche vier Interventionskategorien unterschieden Amanvermez et al.?",
+    "a": "CBT – Psychodynamik – Medikamente – Sport",
+    "b": "Mind-Body – Psychoanalyse – Coaching – CBT",
+    "c": "CBT – Third Wave – Mind-Body – Skills Training",
+    "d": "Verhaltenstherapie – Pharmakotherapie – Psychoedukation – Biofeedback",
+    "richtig": "c",
+    "begruendung": "Genau diese vier Kategorien wurden verwendet. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche Interventionsform gehörte nicht zu den vier Kategorien?",
+    "a": "CBT",
+    "b": "psychodynamisch orientierte Programme",
+    "c": "Third Wave",
+    "d": "Mind-Body",
+    "richtig": "b",
+    "begruendung": "Psychodynamische Programme waren keine der vier Kategorien. AK: Genau das war im WiSe 25/26 die falsche Antwortoption."
+  },
+  {
+    "frage": "Welche Maßnahme passt besonders zu Mind-Body-Interventionen?",
+    "a": "kognitive Umstrukturierung",
+    "b": "Training akademischer Fertigkeiten",
+    "c": "Wertearbeit",
+    "d": "Meditation, Atem- oder Entspannungsverfahren",
+    "richtig": "d",
+    "begruendung": "Mind-Body-Programme umfassten z. B. Meditation, Entspannung, Atemtechniken, guided imagery und Biofeedback."
+  },
+  {
+    "frage": "Welche Inhalte passen am ehesten zu Skills Training (Kompetenztraining)?",
+    "a": "Training sozialer, akademischer oder Coping-Fertigkeiten",
+    "b": "ausschließlich Meditation",
+    "c": "ausschließlich Akzeptanz und Defusion",
+    "d": "ausschließlich kognitive Umstrukturierung",
+    "richtig": "a",
+    "begruendung": "Skills Training zielte auf konkrete Fertigkeiten, z. B. soziale, akademische oder Bewältigungskompetenzen."
+  },
+  {
+    "frage": "Wofür wurde Hedges’ g verwendet?",
+    "a": "zur Bestimmung des Verzerrungsrisikos",
+    "b": "zur Anzahl eingeschlossener Studien",
+    "c": "als Maß für die Effektstärke",
+    "d": "zur Messung von Heterogenität",
+    "richtig": "c",
+    "begruendung": "Hedges’ g beschreibt die Stärke des Interventionseffekts und korrigiert dabei u. a. für kleine Stichproben. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Was beschreibt I²?",
+    "a": "die Effektstärke einer Intervention",
+    "b": "die Heterogenität, also Unterschiedlichkeit der Studienergebnisse",
+    "c": "die Wahrscheinlichkeit eines Publikationsbias",
+    "d": "die Zahl behandelter Personen",
+    "richtig": "b",
+    "begruendung": "I² ist ein Heterogenitätsmaß. AK-Falle: Hedges’ g = Effektstärke; I² = Heterogenität. Genau I² wurde SoSe 25 abgefragt."
+  },
+  {
+    "frage": "Wie groß war der Gesamteffekt bei Studierenden mit hohem Stressniveau ungefähr?",
+    "a": "g = 0,54 – moderater Effekt",
+    "b": "g = 0,05 – praktisch kein Effekt",
+    "c": "g = 1,50 – sehr großer Effekt",
+    "d": "g = −0,54 – negativer Effekt",
+    "richtig": "a",
+    "begruendung": "Der Gesamteffekt betrug g = 0,54 und wurde als moderat eingeordnet. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Wie war der Gesamteffekt in der unselektierten Studierendenpopulation?",
+    "a": "praktisch null",
+    "b": "deutlich negativ",
+    "c": "ausschließlich bei Depression vorhanden",
+    "d": "insgesamt moderat; nach Entfernung von Ausreißern kleiner bis moderat",
+    "richtig": "d",
+    "begruendung": "Zunächst lag der Effekt bei g = 0,56, nach Entfernung von Ausreißern bei g = 0,44. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Bei welchem psychischen Outcome waren die Effekte bei hoch gestressten Studierenden am größten?",
+    "a": "Depression",
+    "b": "Angst",
+    "c": "Stress",
+    "d": "Wohlbefinden",
+    "richtig": "c",
+    "begruendung": "Die Effekte lagen ungefähr bei Stress g = 0,61, Angst g = 0,52 und Depression g = 0,46. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf AK-Falle: Depression hatte nicht den größten Effekt."
+  },
+  {
+    "frage": "Welche Reihenfolge gilt auch für die unselektierte Population?",
+    "a": "Stress > Angst > Depression",
+    "b": "Depression > Angst > Stress",
+    "c": "Angst > Depression > Stress",
+    "d": "alle exakt gleich",
+    "richtig": "a",
+    "begruendung": "Auch hier war Stress mit etwa g = 0,58 am stärksten, gefolgt von Angst g = 0,52 und Depression g = 0,36. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche Intervention zeigte bei Studierenden mit hohem Stressniveau besonders günstige Effekte?",
+    "a": "Skills Training",
+    "b": "CBT (Cognitive Behavioral Therapy – kognitive Verhaltenstherapeutische Interventionen)",
+    "c": "ausschließlich Mind-Body",
+    "d": "psychodynamische Therapie",
+    "richtig": "b",
+    "begruendung": "Die Subgruppenanalyse zeigte bei der Hochstressgruppe stärkere Effekte zugunsten CBT-basierter Interventionen gegenüber den anderen theoretischen Ansätzen. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche Kombination war bei der Hochstressgruppe mit größeren beobachteten Effekten verbunden?",
+    "a": "aktive Kontrollgruppen + sehr kurze Interventionen",
+    "b": "Skills Training + aktive Kontrollgruppe",
+    "c": "lange Interventionen über 20 Wochen",
+    "d": "inaktive Kontrollgruppen und Interventionen von etwa 5–8 Wochen",
+    "richtig": "d",
+    "begruendung": "Bei Hochstressstudierenden waren inaktive Kontrollbedingungen und mittellange Interventionen mit größeren Effekten verbunden. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche Aussage gilt für die unselektierte Population?",
+    "a": "Kontrollgruppentyp war der wichtigste Moderator.",
+    "b": "Interventionsdauer war eindeutig entscheidend.",
+    "c": "Unterschiede zeigten sich vor allem hinsichtlich des theoretischen Interventionsansatzes; Kontrollbedingung und Dauer unterschieden sich nicht signifikant.",
+    "d": "Keine Interventionsart zeigte Wirkung.",
+    "richtig": "c",
+    "begruendung": "Bei der unselektierten Gruppe blieb vor allem der theoretische Hintergrund als bedeutsamer Unterschied bestehen. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche Interventionskategorie zeigte bei der unselektierten Population die kleinsten Effekte?",
+    "a": "Third Wave",
+    "b": "Skills Training",
+    "c": "Mind-Body",
+    "d": "CBT",
+    "richtig": "b",
+    "begruendung": "Skills Training lag ungefähr bei g = 0,28, während CBT, Third Wave und Mind-Body deutlich höhere Effekte zeigten. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf AK-Falle: Nicht CBT war am schwächsten — Skills Training war deutlich schwächer."
+  },
+  {
+    "frage": "Welche Aussage zu Cortisolmessungen ist korrekt?",
+    "a": "In einigen eingeschlossenen Studien wurde Cortisol als physiologisches Stressmaß verwendet.",
+    "b": "Cortisol wurde in keiner Studie erfasst.",
+    "c": "Cortisol war das einzige Outcome aller Studien.",
+    "d": "Nur die Hochstressgruppe wurde mit Cortisol untersucht.",
+    "richtig": "a",
+    "begruendung": "Mehrere Studien verwendeten Speichel- oder Blut-Cortisolwerte. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf AK: Genau diese Aussage war SoSe 25 wahr."
+  },
+  {
+    "frage": "Warum sollten die großen Cortisoleffekte vorsichtig interpretiert werden?",
+    "a": "Cortisol hat nichts mit Stress zu tun.",
+    "b": "Alle Studien verwendeten identische Messverfahren.",
+    "c": "Cortisolwerte waren ausschließlich Selbstberichte.",
+    "d": "Es gab nur wenige Studien, unterschiedliche Cortisolmaße und teilweise hohe Heterogenität bzw. einen Ausreißer.",
+    "richtig": "d",
+    "begruendung": "Die Datenbasis war klein und heterogen; nach Entfernung eines Ausreißers änderten sich die Heterogenitätswerte deutlich. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche Aussage zu längerfristigen Effekten ist korrekt?",
+    "a": "Alle Effekte verschwanden unmittelbar nach Interventionsende.",
+    "b": "Es wurden überhaupt keine Follow-ups durchgeführt.",
+    "c": "Effekte konnten auch nach Interventionsende noch nachgewiesen werden.",
+    "d": "Follow-up-Effekte wurden ausschließlich bei Depression untersucht.",
+    "richtig": "c",
+    "begruendung": "Bei Hochstressstudierenden blieben Effekte bis zu 12 Monate nachweisbar; auch in der unselektierten Population wurden längerfristige Effekte berichtet. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche Aussage zur Qualität der eingeschlossenen Studien ist korrekt?",
+    "a": "In vielen Studien bestand ein relevantes Risk of Bias (Verzerrungsrisiko).",
+    "b": "Alle Studien erfüllten sämtliche Qualitätskriterien.",
+    "c": "Keine Studie verwendete Selbstberichte.",
+    "d": "Alle Teilnehmenden konnten vollständig verblindet werden.",
+    "richtig": "a",
+    "begruendung": "Das Verzerrungsrisiko war in vielen Studien beträchtlich; insbesondere bei psychologischen Interventionen ist eine Verblindung der Teilnehmenden häufig kaum möglich. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche Aussage aus der SoSe-25-AK ist korrekt?",
+    "a": "CBT zeigte über alle Studierenden die geringste Wirksamkeit.",
+    "b": "I² wurde zur Einschätzung der Heterogenität verwendet.",
+    "c": "Depression zeigte in beiden Gruppen den stärksten Interventionseffekt.",
+    "d": "Bei hoch gestressten Studierenden waren Mind-Body-Programme eindeutig am wirksamsten.",
+    "richtig": "b",
+    "begruendung": "Nur die Aussage zu I² stimmt. CBT war nicht am schwächsten, Depression hatte nicht den größten Effekt und in der Hochstressgruppe schnitt CBT besonders günstig ab. AK-Falle: Vier plausibel klingende Aussagen — aber nur I² stimmt hier. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche Aussage entspricht ebenfalls einem korrekten Befund aus der SoSe-25-AK?",
+    "a": "Cortisol wurde grundsätzlich nicht gemessen.",
+    "b": "Depression zeigte stärkere Effekte als Stress.",
+    "c": "Skills Training war immer die wirksamste Intervention.",
+    "d": "In einigen Studien wurde das Stressniveau auch mittels Cortisolmessungen untersucht.",
+    "richtig": "d",
+    "begruendung": "Diese Aussage war in der Original-AK wahr. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Welche Gruppe enthält nur Programmkategorien, die Amanvermez et al. unterschieden?",
+    "a": "CBT – Psychodynamik – Mind-Body – Skills Training",
+    "b": "CBT – Pharmakotherapie – Third Wave – Skills Training",
+    "c": "CBT – Third Wave – Mind-Body – Skills Training",
+    "d": "Third Wave – Psychoanalyse – Skills Training – Sporttherapie",
+    "richtig": "c",
+    "begruendung": "Genau diese vier Kategorien wurden in der WiSe-25/26-AK abgefragt. Psychodynamische Programme gehörten ausdrücklich nicht dazu."
+  },
+  {
+    "frage": "Welche Kombination enthält ausschließlich Outcomes, die nach den Einschlusskriterien berücksichtigt wurden?",
+    "a": "Stress – Angst – Depression",
+    "b": "Stress – Wohlbefinden – Depression",
+    "c": "Angst – akademische Leistung – Stress",
+    "d": "Wohlbefinden – Depression – akademische Leistung",
+    "richtig": "a",
+    "begruendung": "Die SoSe-2026-AK prüfte exakt diese Abgrenzung: Stress, anxiety, depression ja; well-being und academic performance nein. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Welche Aussage wäre nach allen drei AKs falsch?",
+    "a": "I² beschreibt die Heterogenität.",
+    "b": "Akademische Leistung gehörte zu den eingeschlossenen Outcomes.",
+    "c": "CBT, Third Wave, Mind-Body und Skills Training waren Interventionskategorien.",
+    "d": "Cortisol wurde in einigen Studien gemessen.",
+    "richtig": "b",
+    "begruendung": "Akademische Leistung war kein definiertes Outcome der Meta-Analyse. Die drei anderen Aussagen wurden in den AKs als korrekt geprüft."
+  },
+  {
+    "frage": "Welche Studie hätte die Einschlusskriterien von Amanvermez et al. am ehesten erfüllt?",
+    "a": "Eine unkontrollierte Studie zu Schlaftraining bei Berufstätigen",
+    "b": "Eine englischsprachige RCT zu einem angeleiteten Stressmanagementprogramm für Studierende mit Kontrollgruppe",
+    "c": "Eine qualitative Interviewstudie zu Prüfungsstress",
+    "d": "Eine RCT mit Studierenden und Universitätsmitarbeitenden in einer gemeinsamen Stichprobe",
+    "richtig": "b",
+    "begruendung": "Eingeschlossen wurden englischsprachige RCTs (randomisierte kontrollierte Studien) zu Stressmanagement bei Studierenden mit Kontrollbedingung. Unguided Programme und gemischte Populationen wurden ausgeschlossen. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf Falle: „Studierende kommen auch vor“ reicht nicht – gemischte Populationen waren ausgeschlossen."
+  },
+  {
+    "frage": "Welche Intervention wäre nach den Kriterien ausgeschlossen worden?",
+    "a": "Ein vollständig unguided (nicht angeleitetes) Stress-Selbsthilfeprogramm",
+    "b": "Ein angeleitetes CBT-Stressprogramm",
+    "c": "Ein angeleitetes Mind-Body-Programm",
+    "d": "Ein angeleitetes Third-Wave-Programm",
+    "richtig": "a",
+    "begruendung": "Die Autor:innen beschränkten sich ausdrücklich auf guided (angeleitete) Stressmanagementprogramme. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Wie wurde „hoher Stress“ in der Meta-Analyse grundsätzlich definiert?",
+    "a": "Ausschließlich durch eine psychiatrische Diagnose",
+    "b": "Ausschließlich durch erhöhte Cortisolwerte",
+    "c": "Durch einen erhöhten Wert auf einem verwendeten Stress-/Belastungsmaß",
+    "d": "Durch das Vorliegen einer Depression",
+    "richtig": "c",
+    "begruendung": "Hoher Stress konnte anhand geeigneter Stressmaße festgestellt werden; Stress konnte dabei über Stressereignisse, subjektive Bewertungsmaße oder physiologische Reaktionen erfasst werden. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf Falle: „High Stress“ bedeutete hier nicht automatisch klinische Diagnose."
+  },
+  {
+    "frage": "Welche Zuordnung zur Interpretation von Hedges’ g ist korrekt?",
+    "a": "0,2 = groß; 0,5 = mittel; 0,8 = klein",
+    "b": "0,2 = mittel; 0,5 = groß; 0,8 = sehr groß",
+    "c": "0,2 = klein; 0,5 = klein; 0,8 = mittel",
+    "d": "0,2 = klein; 0,5 = mittel; 0,8 = groß",
+    "richtig": "d",
+    "begruendung": "Genau diese üblichen Richtwerte verwendeten die Autor:innen zur Einordnung der Effektstärken. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf Merker: 2 – 5 – 8 = klein – mittel – groß."
+  },
+  {
+    "frage": "Wie wurden die Interventionsdauern in den Subgruppenanalysen eingeteilt?",
+    "a": "kurz = 1–4 Wochen; mittel = 5–8 Wochen; lang = mindestens 9 Wochen",
+    "b": "kurz = 1 Woche; mittel = 2–4 Wochen; lang = mindestens 5 Wochen",
+    "c": "kurz = bis 8 Wochen; mittel = 9–12 Wochen; lang = mindestens 13 Wochen",
+    "d": "nur in kurz und lang",
+    "richtig": "a",
+    "begruendung": "Diese drei Dauergruppen wurden für die Subgruppenanalysen verwendet. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf"
+  },
+  {
+    "frage": "Bei welchen Merkmalen zeigten sich bei Studierenden mit hohem Stress signifikante Unterschiede zwischen den Subgruppen?",
+    "a": "ausschließlich Studienqualität",
+    "b": "Geschlecht, Alter und Universitätsart",
+    "c": "theoretischer Hintergrund, Art der Kontrollbedingung und Interventionsdauer",
+    "d": "ausschließlich Interventionsdauer",
+    "richtig": "c",
+    "begruendung": "In der Hochstressgruppe unterschieden sich die Effekte nach Interventionsart, Kontrollgruppe und Dauer. Die Unterschiede nach Studienqualität waren dagegen nicht signifikant. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf AK-Falle: Diese Moderatorbefunde gelten nicht einfach genauso für die unselektierte Population."
+  },
+  {
+    "frage": "Welche Aussage gilt für die unselektierte Studierendenpopulation?",
+    "a": "Kontrollbedingung und Dauer zeigten eindeutig signifikante Unterschiede.",
+    "b": "Nur die Studienqualität war relevant.",
+    "c": "Es gab keinerlei Unterschiede zwischen Interventionsarten.",
+    "d": "Der theoretische Hintergrund spielte eine Rolle; für Dauer, Kontrollbedingung und Risk of Bias zeigten sich keine signifikanten Unterschiede.",
+    "richtig": "d",
+    "begruendung": "Das ist der entscheidende Unterschied zur Hochstressgruppe. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf Merker: High Stress → mehrere Moderatoren. Unselektiert → vor allem Interventionsart."
+  },
+  {
+    "frage": "Welche Schlussfolgerung darf man aus den Subgruppenanalysen nicht ziehen?",
+    "a": "Bestimmte Interventionsarten zeigten unterschiedlich große Effektstärken.",
+    "b": "Skills Training zeigte in der unselektierten Gruppe kleinere Effekte.",
+    "c": "Die Subgruppenanalysen beweisen, dass der Interventionstyp kausal für die Unterschiede verantwortlich ist.",
+    "d": "CBT zeigte bei der Hochstressgruppe günstige Effekte.",
+    "richtig": "c",
+    "begruendung": "Die Autor:innen weisen ausdrücklich darauf hin, dass Subgruppenanalysen keine Kausalität beweisen. Für sichere Aussagen über die Überlegenheit einzelner Therapieformen braucht es weitere Evidenz. AFG (K1:K7) Amanvermez, Y., Rahmadiana, M., Karyotaki, E., de Wit, L., Ebert, D. D., Kessler, R. C. & Cuijpers, P. (2020). Stress management interventions for college students. A systematic review and meta-analysis. Clinical Psychology.pdf Sehr gute neue AK-Falle: „größere Effektstärke“ ≠ automatisch kausal überlegen."
+  },
+  {
+    "frage": "Welche Aussage zu den Follow-up-Befunden ist am treffendsten?",
+    "a": "Es lagen für praktisch alle Studien Langzeitdaten vor.",
+    "b": "Langzeiteffekte wurden grundsätzlich nicht untersucht.",
+    "c": "Alle Interventionseffekte verschwanden nach wenigen Wochen.",
+    "d": "Es gab Hinweise auf anhaltende Effekte, aber nur relativ wenige Studien berichteten Follow-up-Daten.",
+    "richtig": "d",
+    "begruendung": "Längerfristige Wirkungen wurden gefunden, die Autor:innen betonen aber die begrenzte Zahl entsprechender Studien als Einschränkung. Falle: „Es gab Follow-up-Effekte“ bedeutet nicht, dass die Langzeitwirksamkeit schon hervorragend abgesichert ist."
+  },
+  {
+    "frage": "Welche Aussage beschreibt eine wichtige Limitation (Einschränkung) der Meta-Analyse?",
+    "a": "Viele Teilnehmende waren weiblich und die Studien stammten überwiegend aus wohlhabenderen Ländern, wodurch die Generalisierbarkeit eingeschränkt ist.",
+    "b": "Es wurden ausschließlich männliche Studierende untersucht.",
+    "c": "Alle Studien hatten ein sehr niedriges Verzerrungsrisiko.",
+    "d": "Alle Interventionen waren vollkommen identisch aufgebaut.",
+    "richtig": "a",
+    "begruendung": "Die Stichproben und Studienkontexte waren nicht uneingeschränkt auf andere Geschlechter, Populationen und kulturelle Kontexte übertragbar."
+  }
+];
+
+    let currentQuestionIndex = 0;
+    let score = 0; 
+    let totalPossiblePoints = 0; 
+    let userAnswers = {};
+
+    function startQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        totalPossiblePoints = 0;
+        userAnswers = {};
+
+        questions.forEach((q, index) => {
+            const correctArr = q.richtig.split(',').map(s => s.trim().toLowerCase());
+            totalPossiblePoints += correctArr.length;
+        });
+
+        document.getElementById('startScreen').classList.remove('active');
+        document.getElementById('quizScreen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        const q = questions[currentQuestionIndex];
+        
+        document.getElementById('questionCounter').innerText = `Frage ${currentQuestionIndex + 1} / ${questions.length}`;
+        document.getElementById('questionText').innerText = q.frage;
+
+        const optionsList = document.getElementById('optionsList');
+        const optionsKeys = ['a', 'b', 'c', 'd', 'e'];
+
+        optionsKeys.forEach(key => {
+            if (q[key]) {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = `${key.toUpperCase()}) ${q[key]}`;
+                btn.dataset.key = key;
+                btn.onclick = () => toggleOption(btn);
+                optionsList.appendChild(btn);
+            }
+        });
+
+        updateProgress();
+    }
+
+    function toggleOption(btn) {
+        if (btn.disabled) return;
+        btn.classList.toggle('selected');
+    }
+
+    function resetState() {
+        const optionsList = document.getElementById('optionsList');
+        optionsList.innerHTML = '';
+        const explanationBox = document.getElementById('explanationBox');
+        explanationBox.classList.remove('show');
+        explanationBox.innerText = '';
+        const actionBtn = document.getElementById('actionBtn');
+        actionBtn.innerText = 'Antworten prüfen';
+        actionBtn.onclick = handleAction;
+    }
+
+    function handleAction() {
+        const actionBtn = document.getElementById('actionBtn');
+        const q = questions[currentQuestionIndex];
+        const selectedButtons = document.querySelectorAll('.option-btn.selected');
+        
+        if (selectedButtons.length === 0) {
+            alert('Bitte wähle mindestens eine Option aus.');
+            return;
+        }
+
+        const correctArr = q.richtig.split(',').map(s => s.trim().toLowerCase());
+        const optionButtons = document.querySelectorAll('.option-btn');
+
+        optionButtons.forEach(btn => {
+            btn.disabled = true;
+            const key = btn.dataset.key;
+            const isSelected = btn.classList.contains('selected');
+            const isCorrect = correctArr.includes(key);
+
+            if (isCorrect) {
+                btn.classList.add('correct-ans');
+                if (isSelected) {
+                    score += 1;
+                }
+            } else {
+                if (isSelected) {
+                    btn.classList.add('wrong-ans');
+                }
+            }
+        });
+
+        const explanationBox = document.getElementById('explanationBox');
+        explanationBox.innerText = "Begründung: " + q.begruendung;
+        explanationBox.classList.add('show');
+
+        actionBtn.innerText = 'Nächste Frage';
+        actionBtn.onclick = nextQuestion;
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function updateProgress() {
+        const progressPercent = ((currentQuestionIndex) / questions.length) * 100;
+        document.getElementById('progressFill').style.width = `${progressPercent}%`;
+    }
+
+    function showResults() {
+        document.getElementById('quizScreen').classList.remove('active');
+        document.getElementById('resultScreen').classList.add('active');
+        document.getElementById('progressFill').style.width = '100%';
+
+        const percentage = totalPossiblePoints > 0 ? Math.round((score / totalPossiblePoints) * 100) : 0;
+
+        document.getElementById('resultScore').innerText = `${percentage}%`;
+
+        const statusEl = document.getElementById('resultStatus');
+        const detailsEl = document.getElementById('resultDetails');
+
+        if (percentage >= 75) {
+            statusEl.innerText = "Bestanden!";
+            statusEl.className = "result-status passed";
+        } else {
+            statusEl.innerText = "Nicht bestanden";
+            statusEl.className = "result-status failed";
+        }
+
+        detailsEl.innerText = `Du hast ${score} von ${totalPossiblePoints} möglichen Antwort-Punkten richtig erreicht.`;
+    }
+
+    function restartQuiz() {
+        document.getElementById('resultScreen').classList.remove('active');
+        document.getElementById('startScreen').classList.add('active');
+    }
+
+    // Glitzer-Sparkle-Effekt beim Tippen
+    const sparkles = ['✨', '💖', '✦', '🌸', '⭐'];
+    document.addEventListener('pointerdown', (e) => {
+        const el = document.createElement('span');
+        el.className = 'tap-sparkle';
+        el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+        el.style.left = e.clientX + 'px';
+        el.style.top = e.clientY + 'px';
+        const dx = (Math.random() - 0.5) * 44;
+        el.style.setProperty('--dx', dx + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 760);
+    }, { passive: true });
+</script>
+
+</body>
+</html>

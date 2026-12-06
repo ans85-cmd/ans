@@ -268,7 +268,7 @@
         }
 
         .summary-content.open {
-            max-height: 4500px;
+            max-height: 5500px;
             padding: 16px;
             overflow-y: auto;
             border-top: 1px solid #e2e8f0;
@@ -420,19 +420,20 @@
                 <a href="https://ans85-cmd.github.io/ans/jmoodle.html" class="drawer-link">📚 PDF-Sammlung</a>
                 <a href="LE7_Zusammenfassung.html" class="drawer-link" style="background: #eff6ff; color: var(--primary-blue); border-color: var(--primary-blue);">📖 Zusammenfassung lesen</a>
                 <a href="LE7_Quiz1.html" class="drawer-link">📝 Quiz 1 starten</a>
+                <a href="LE7_Quiz2.html" class="drawer-link">📝 Quiz 2 starten</a>
             </div>
         </div>
 
         <!-- Zusammenfassung als aufklappbare Karte (Inhalt 1 zu 1 aus LE7_UltraKurz.docx übernommen) -->
         <div class="summary-card">
-            <div class="summary-header" onclick="toggleSummary()">
+            <div class="summary-header" onclick="toggleSummary(1)">
                 <div class="summary-title-wrapper">
                     <span class="summary-tag">📚 Übersicht & Inhalte</span>
                     <span class="summary-main-title">LE7 SB1/K5 – Regulation gesundheitsbezogenen Verhaltens</span>
                 </div>
-                <span class="summary-toggle-icon" id="toggleIcon">▼</span>
+                <span class="summary-toggle-icon" id="toggleIcon1">▼</span>
             </div>
-            <div class="summary-content" id="summaryContent">
+            <div class="summary-content" id="summaryContent1">
 
                 <h3>LE7 – Regulation gesundheitsbezogenen Verhaltens</h3>
                 <p>Selbstregulation = der gesamte Prozess, mit dem man Gedanken, Gefühle und Verhalten auf persönliche Ziele ausrichtet.Selbstkontrolle = die Fähigkeit, Impulsen, Wünschen oder Gewohnheiten zu widerstehen.</p>
@@ -517,6 +518,162 @@
             <a href="LE7_Quiz1.html" class="nav-btn"><span>LE7 SB1/K5 Quiz 1</span> <span class="nav-arrow">→</span></a>
         </div>
 
+        <!-- 2. Zusammenfassung als aufklappbare Karte (Inhalt 1 zu 1 aus LE7_UltraKurz_2.docx übernehmen) -->
+        <div class="summary-card">
+            <div class="summary-header" onclick="toggleSummary(2)">
+                <div class="summary-title-wrapper">
+                    <span class="summary-tag">📚 Übersicht & Inhalte</span>
+                    <span class="summary-main-title">LE7 SB2/K5 – Evaluation: Kurzzusammenfassung</span>
+                </div>
+                <span class="summary-toggle-icon" id="toggleIcon2">▼</span>
+            </div>
+            <div class="summary-content" id="summaryContent2">
+
+                <h3>1. Was ist Evaluation?</h3>
+                <p>Evaluation = systematische, wissenschaftliche und datenbasierte Bewertung einer Maßnahme.<br>
+                Sie dient dazu,</p>
+                <ul>
+                    <li>Wirkungen zu prüfen,</li>
+                    <li>Erfolg oder Misserfolg zu erklären,</li>
+                    <li>Entscheidungen zu unterstützen,</li>
+                    <li>Maßnahmen zu verbessern oder zu replizieren (wiederholen/übertragen).</li>
+                </ul>
+                <div class="callout-box">
+                    <p>AK: Evaluation dient ausdrücklich als Planungs- und Entscheidungshilfe und kann eine Replikation ermöglichen.<br>
+                    AFG_AK2026SoSe.pdf</p>
+                </div>
+
+                <h3>2. Formativ vs. summativ</h3>
+                <p><strong>Formative Evaluation</strong></p>
+                <ul>
+                    <li>während Entwicklung/Durchführung,</li>
+                    <li>Ziel = Verbesserung und Optimierung,</li>
+                    <li>qualitative und quantitative Daten möglich.</li>
+                </ul>
+                <p><strong>Summative Evaluation</strong></p>
+                <ul>
+                    <li>eher nach Abschluss,</li>
+                    <li>Ziel = globale zusammenfassende Bewertung / Nutzenbewertung,</li>
+                    <li>meist quantitative Daten.<br>
+                    SB2_K5-Evaluation.pdf</li>
+                </ul>
+                <div class="callout-box">
+                    <p>AK-Falle: „Formativ = globale zusammenfassende Bewertung“ → falsch. Das ist summativ.<br>
+                    AFG_AK2026SoSe.pdf</p>
+                    <p>Merker: formativ = formen / summativ = zusammenfassen</p>
+                </div>
+
+                <h3>3. Die 4 Qualitätskriterien – extrem wichtig</h3>
+                <p>Die 25 DeGEval-Standards werden vier Kategorien zugeordnet:</p>
+                <ul>
+                    <li>Nützlichkeit → bringt die Evaluation den Nutzenden relevante Informationen?</li>
+                    <li>Durchführbarkeit → ist sie mit Zeit, Geld und Ressourcen realistisch umsetzbar?</li>
+                    <li>Fairness → Rechte, Datenschutz, Ethik, Transparenz</li>
+                    <li>Genauigkeit → liefert sie gültige und präzise Ergebnisse?<br>
+                    SB2_K5-Evaluation.pdf</li>
+                </ul>
+                <div class="callout-box">
+                    <p>Direkt aus der AK:<br>
+                    Nützlichkeit ✅<br>
+                    Fairness ✅<br>
+                    Durchführbarkeit ✅<br>
+                    Transparenz ❌ keine eigene Oberkategorie<br>
+                    Objektivität ❌ keine eigene Oberkategorie<br>
+                    Es fehlt in der AK-Auswahlliste zwar, gehört aber natürlich ebenfalls dazu: Genauigkeit.<br>
+                    AFG_AK2026SoSe.pdf</p>
+                </div>
+
+                <h3>4. Evaluationsperspektiven</h3>
+                <p><strong>Selbst- vs. Fremdevaluation</strong><br>
+                Selbst = Mitglieder der eigenen Institution evaluieren. → oft gut für formative Evaluation.<br>
+                Fremd = externe Fachleute evaluieren. → neutraler/objektiver, häufig bei summativer Evaluation.<br>
+                SB2_K5-Evaluation.pdf</p>
+                <p><strong>Intern vs. extern</strong><br>
+                Intern = Institution setzt sich selbst die Evaluationsziele. Extern = Ziele werden von einer übergeordneten Stelle vorgegeben.</p>
+                <div class="callout-box">
+                    <p>Merker:<br>
+                    Selbst/Fremd = WER evaluiert?<br>
+                    Intern/Extern = WER gibt die Ziele vor?</p>
+                </div>
+
+                <h3>5. Stakeholder</h3>
+                <p>Stakeholder = alle beteiligten oder betroffenen Interessengruppen, z. B. Teilnehmende, Fachpersonal, Politik oder Krankenkassen.<br>
+                Sie können unterschiedliche oder gegensätzliche Interessen haben. Werden diese nicht berücksichtigt, kann das Evaluationsprojekt gefährdet werden.<br>
+                SB2_K5-Evaluation.pdf</p>
+
+                <h3>6. Fünf Evaluationsziele</h3>
+                <ul>
+                    <li>Erkenntnisziel → wissenschaftliche Erkenntnisse gewinnen</li>
+                    <li>Optimierungsziel → Stärken ausbauen, Schwächen reduzieren</li>
+                    <li>Kontrollziel → korrekte Umsetzung, Wirkung, Kosten-Nutzen prüfen</li>
+                    <li>Entscheidungsziel → z. B. Fortführung oder Auswahl einer Maßnahme</li>
+                    <li>Legitimationsziel → Maßnahme gegenüber Dritten rechtfertigen, z. B. Finanzierung</li>
+                </ul>
+                <div class="callout-box">
+                    <p>Merker: Erkennen – Optimieren – Kontrollieren – Entscheiden – Legitimieren.<br>
+                    SB2_K5-Evaluation.pdf</p>
+                </div>
+
+                <h3>7. Evaluationsprozess – 5 Phasen</h3>
+                <ol style="padding-left: 18px; margin-bottom: 10px; font-size: 0.84rem; color: var(--text-muted); line-height: 1.5;">
+                    <li>Initiierung → Projekt, Finanzierung und Ziele klären</li>
+                    <li>Konzeption → Evaluationsbedingungen, Stakeholder, Evaluationskonzept</li>
+                    <li>Planung → Fragen/Hypothesen, Design, Stichprobe, Messinstrumente</li>
+                    <li>Realisierung → Daten erheben, auswerten und interpretieren</li>
+                    <li>Abschluss → Ergebnisse kommunizieren und Handlungsempfehlungen ableiten</li>
+                </ol>
+                <div class="callout-box">
+                    <p>AK-Falle: Das Phasenmodell hat 5 Phasen, nicht 3.<br>
+                    AFG_AK2026SoSe.pdf</p>
+                </div>
+
+                <h3>8. Wissenschaftlichkeit vs. Ressourcen</h3>
+                <p>Eine Evaluation soll wissenschaftlich sauber sein, muss aber gleichzeitig mit begrenzter:</p>
+                <ul>
+                    <li>Zeit,</li>
+                    <li>Geld,</li>
+                    <li>Personal</li>
+                </ul>
+                <p>realistisch durchführbar bleiben.<br>
+                Es geht also um eine Balance, nicht darum, wissenschaftliche Perfektion immer über Ressourcen zu stellen.</p>
+                <div class="callout-box">
+                    <p>AK: „Optimale wissenschaftliche Vorgehensweise wird stärker priorisiert als Ressourcen“ → falsch.<br>
+                    AFG_AK2026SoSe.pdf</p>
+                </div>
+
+                <h3>9. Weitere wichtige Begriffe</h3>
+                <p>Operationalisierung = festlegen, wie ein Merkmal konkret gemessen wird.<br>
+                Wirkfaktorverdeckung = ein anderer Einfluss überlagert die eigentliche Wirkung einer Intervention.<br>
+                Projektcontrolling = laufender Soll-Ist-Abgleich während des Projekts.<br>
+                Metaevaluation = Evaluation bzw. Vergleich von Evaluationen.</p>
+
+                <h3>AK-Fallen – wirklich merken</h3>
+                <ul>
+                    <li>Formativ = verbessern, nicht abschließend bewerten.</li>
+                    <li>Summativ = zusammenfassende Nutzenbewertung.</li>
+                    <li>DeGEval-Kategorien: Nützlichkeit – Durchführbarkeit – Fairness – Genauigkeit.</li>
+                    <li>Transparenz und Objektivität sind keine eigenen vier Oberkategorien.</li>
+                    <li>Evaluation dient als Planungs- und Entscheidungshilfe.</li>
+                    <li>Evaluation kann Replikation ermöglichen.</li>
+                    <li>Phasenmodell = 5 Phasen, nicht 3.</li>
+                    <li>Wissenschaftlichkeit und Ressourcen müssen ausbalanciert werden.</li>
+                </ul>
+
+                <h3>Ultrakurz</h3>
+                <p>Evaluation = wissenschaftlich prüfen, ob eine Maßnahme funktioniert und was daraus folgen soll. Formativ verbessert, summativ bewertet abschließend. Eine gute Evaluation ist nützlich, durchführbar, fair und genau. Der Prozess läuft über Initiierung – Konzeption – Planung – Realisierung – Abschluss. Genau diese Abgrenzungen sind in den verfügbaren AKs der klare Schwerpunkt.<br>
+                AFG_AK2026SoSe.pdf</p>
+
+            </div>
+        </div>
+
+        <!-- Kursbereich -->
+        <div class="section-title">Inhalte:</div>
+        <div class="menu-list">
+            <a href="LE7_Zusammenfassung_SB2K5.html" class="nav-btn"><span>LE7 SB2/K5 Zusammenfassung</span> <span class="nav-arrow">→</span></a>
+            <a href="inarbeit.html" class="nav-btn"><span>LE7 SB2/K5 Video</span> <span class="nav-arrow">→</span></a>
+            <a href="LE7_Quiz2.html" class="nav-btn"><span>LE7 SB2/K5 Quiz 1</span> <span class="nav-arrow">→</span></a>
+        </div>
+
         <footer>
             ans85-cmd &bull; WiSe26
         </footer>
@@ -529,10 +686,10 @@
             drawer.classList.toggle('open');
         }
 
-        // Aufklapp-Funktion für die Zusammenfassung
-        function toggleSummary() {
-            const content = document.getElementById('summaryContent');
-            const icon = document.getElementById('toggleIcon');
+        // Aufklapp-Funktion für die Zusammenfassungen
+        function toggleSummary(cardNumber = 1) {
+            const content = document.getElementById('summaryContent' + cardNumber);
+            const icon = document.getElementById('toggleIcon' + cardNumber);
             content.classList.toggle('open');
             if (content.classList.contains('open')) {
                 icon.style.transform = 'rotate(180deg)';

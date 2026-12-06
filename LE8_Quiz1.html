@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J]L[M • Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pink-light: #fff0f7;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --barbie-hot: #ec4899;
+            --barbie-deep: #be185d;
+            --barbie-neon: #ff2a9d;
+            --accent-gold: #d97706;
+            --gold-shine: #fde047;
+            --border-pink: rgba(236, 72, 153, 0.28);
+            --text-dark: #3b0724;
+            --text-muted: #703b58;
+
+            --correct-bg: #ecfdf5;
+            --correct-border: #10b981;
+            --correct-text: #065f46;
+
+            --wrong-bg: #fff1f2;
+            --wrong-border: #f43f5e;
+            --wrong-text: #9f1239;
+
+            --radius-lg: 24px;
+            --radius-md: 14px;
+            --shadow-barbie:
+                0 20px 45px -12px rgba(219, 39, 119, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.85) inset,
+                0 8px 20px -6px rgba(244, 114, 182, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-pink-light);
+            color: var(--text-dark);
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 64px 14px 20px;
+            position: relative;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(255, 42, 157, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 18%, rgba(253, 224, 71, 0.25) 0%, transparent 42%),
+                radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.24) 0%, transparent 50%),
+                linear-gradient(160deg, #fff5fa 0%, #ffe0f0 50%, #f9e2ff 100%);
+            background-attachment: fixed;
+        }
+
+        /* Animierte Glitzer-Schimmer Schicht im Hintergrund */
+        .glitter-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(2px 2px at 15% 25%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2.5px 2.5px at 38% 12%, rgba(253, 224, 71, 0.9), transparent),
+                radial-gradient(2px 2px at 72% 28%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(3px 3px at 84% 62%, rgba(255, 105, 180, 0.7), transparent),
+                radial-gradient(2px 2px at 22% 74%, rgba(253, 224, 71, 0.85), transparent),
+                radial-gradient(2.5px 2.5px at 61% 85%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2px 2px at 90% 88%, rgba(255, 255, 255, 0.85), transparent);
+            background-size: 260px 260px;
+            animation: sparkleDrift 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparkleDrift {
+            0% {
+                opacity: 0.55;
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.65;
+                transform: translateY(-10px) scale(1.03);
+            }
+        }
+
+        /* Tap-Sparkle Effekt bei Berührung */
+        .tap-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.15rem;
+            transform: translate(-50%, -50%) scale(0.4);
+            animation: popSparkle 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            text-shadow: 0 0 10px rgba(255, 42, 157, 0.7);
+        }
+
+        @keyframes popSparkle {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            60% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 26px)) scale(1.25) rotate(25deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 42px)) scale(0.6) rotate(45deg);
+            }
+        }
+
+        /* Fixer Zurück-Button im Barbie-Style */
+        .fixed-back-btn {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(236, 72, 153, 0.35);
+            color: var(--barbie-deep);
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.18);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000;
+        }
+
+        .fixed-back-btn:hover, .fixed-back-btn:active {
+            background: linear-gradient(135deg, #ff4da6, #db2777);
+            border-color: transparent;
+            color: #ffffff;
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 540px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            box-shadow: var(--shadow-barbie);
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Glänzende Barbie-Top-Leiste */
+        .app-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff2a9d, #fde047, #ec4899, #f472b6, #fde047, #ff2a9d);
+            background-size: 200% 100%;
+            animation: rainbowBar 5s linear infinite;
+        }
+
+        @keyframes rainbowBar {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 22px;
+            border-bottom: 1.5px solid rgba(236, 72, 153, 0.18);
+            padding-bottom: 18px;
+            position: relative;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 8px;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.45);
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 14px rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 0 24px rgba(253, 224, 71, 0.75), 0 0 14px rgba(255, 42, 157, 0.6); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            background: linear-gradient(135deg, #be185d 0%, #ff2a9d 55%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ffe4f2;
+            border-radius: 999px;
+            margin-top: 16px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(190, 24, 93, 0.15);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff2a9d, #ec4899, #facc15);
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .question-meta {
+            font-size: 0.74rem;
+            color: var(--barbie-hot);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .question-text {
+            font-size: 1.04rem;
+            margin-bottom: 20px;
+            line-height: 1.55;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 22px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #fff4f9 100%);
+            border: 1.5px solid rgba(236, 72, 153, 0.26);
+            color: var(--text-dark);
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            text-align: left;
+            font-size: 0.92rem;
+            font-weight: 500;
+            line-height: 1.5;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.08);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--barbie-neon);
+            background: #fff0f7;
+            transform: translateY(-1px) scale(1.005);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #ffe4f2 0%, #ffd1e8 100%);
+            border-color: var(--barbie-neon);
+            box-shadow: 0 0 0 2px rgba(255, 42, 157, 0.25), 0 6px 14px rgba(236, 72, 153, 0.18);
+            color: var(--barbie-deep);
+            font-weight: 700;
+        }
+
+        .option-btn.correct-ans {
+            background: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: var(--correct-text) !important;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+        }
+
+        .option-btn.wrong-ans {
+            background: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+            color: var(--wrong-text) !important;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.18);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .cyber-btn {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 50px;
+            background: linear-gradient(135deg, #ff4da6 0%, #db2777 60%, #be185d 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            box-shadow: 0 10px 22px -6px rgba(219, 39, 119, 0.45);
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .cyber-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.55s ease;
+        }
+
+        .cyber-btn:hover::after, .cyber-btn:active::after {
+            left: 140%;
+        }
+
+        .cyber-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 14px 26px -6px rgba(219, 39, 119, 0.55);
+        }
+
+        .cyber-btn:active {
+            transform: scale(0.97);
+        }
+
+        .explanation {
+            font-size: 0.88rem;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            color: #78350f;
+            font-weight: 500;
+            line-height: 1.55;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.1);
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .result-score {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 3.5rem;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #be185d, #ff2a9d, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .result-status {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .passed {
+            color: #059669;
+        }
+
+        .failed {
+            color: #e11d48;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Glitzer-Hintergrund -->
+<div class="glitter-layer" aria-hidden="true"></div>
+
+<a href="LE_index.html" class="fixed-back-btn">
+    <span>←</span> J]L[M - HOME
+</a>
+
+<div class="app-container">
+    <header>
+        <div style="display: flex; justify-content: center; margin-bottom: 6px;">
+            <div class="logo-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="66" height="66">
+                  <defs>
+                    <linearGradient id="barbieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ff4da6" />
+                      <stop offset="55%" stop-color="#db2777" />
+                      <stop offset="100%" stop-color="#9d174d" />
+                    </linearGradient>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fef08a" />
+                      <stop offset="100%" stop-color="#f59e0b" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="100" cy="100" r="88" fill="url(#barbieGrad)" />
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+                  <g transform="translate(100, 105)">
+                    <path d="M -55 -25 C -35 -30, -10 -20, 0 -10 L 0 35 C -10 25, -35 15, -55 20 Z" fill="#fff5fa" opacity="0.92"/>
+                    <path d="M 55 -25 C 35 -30, 10 -20, 0 -10 L 0 35 C 10 25, 35 15, 55 20 Z" fill="#fff5fa" opacity="0.92"/>
+                    <line x1="0" y1="-10" x2="0" y2="35" stroke="#f9a8d4" stroke-width="2"/>
+                  </g>
+                  <circle cx="70" cy="65" r="3" fill="#fef08a" opacity="0.85"/>
+                  <circle cx="100" cy="55" r="3.5" fill="#fef08a"/>
+                  <circle cx="130" cy="65" r="3" fill="#fef08a" opacity="0.85"/>
+                  <line x1="70" y1="65" x2="100" y2="55" stroke="#fef08a" stroke-width="1.5" opacity="0.55"/>
+                  <line x1="100" y1="55" x2="130" y2="65" stroke="#fef08a" stroke-width="1.5" opacity="0.55"/>
+                  <text x="100" y="118" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-size="52" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle">J</text>
+                </svg>
+            </div>
+        </div>
+        <h1>✨ Quiz ✨</h1>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <div id="startScreen" class="screen active">
+        <div class="question-text" style="text-align: center; margin-top: 10px;">
+            Bereit für deine Lernsession?<br><span style="color: var(--barbie-deep); font-weight: 800;">Lerneinheit</span>
+        </div>
+        <p style="font-size: 0.88rem; text-align: center; margin-bottom: 26px; color: var(--text-muted); line-height: 1.55;">
+            Bestanden ab 75% korrekten Antworten.
+        </p>
+        <button class="cyber-btn" onclick="startQuiz()">Lernen starten</button>
+    </div>
+
+    <div id="quizScreen" class="screen">
+        <div class="question-meta" id="questionCounter">Frage 1 / 30</div>
+        <div class="question-text" id="questionText">Lade Frage...</div>
+        <div class="options-list" id="optionsList"></div>
+        <div class="explanation" id="explanationBox"></div>
+        <button class="cyber-btn" id="actionBtn" onclick="handleAction()">Antworten prüfen</button>
+    </div>
+
+    <div id="resultScreen" class="screen">
+        <div class="result-box">
+            <h2 style="color: var(--text-dark); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.65rem; font-weight: 800;">Auswertung</h2>
+            <div class="result-score" id="resultScore">0%</div>
+            <div class="result-status" id="resultStatus">Status</div>
+            <p id="resultDetails" style="font-size: 0.92rem; margin-bottom: 25px; color: var(--text-muted); line-height: 1.55;"></p>
+            <button class="cyber-btn" onclick="restartQuiz()">Nochmal lernen</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+  {
+    "frage": "Welche Aussage zu kontinuierlichen Prädiktionsmodellen ist korrekt?",
+    "a": "Sie ordnen Personen immer genau einer Veränderungsstufe zu.",
+    "b": "Sie untersuchen Faktoren, deren Ausprägung die Wahrscheinlichkeit von Intention oder Verhalten vorhersagt.",
+    "c": "Sie setzen ausschließlich nach der Intentionsbildung an.",
+    "d": "Sie beruhen grundsätzlich auf maßgeschneiderten Interventionen.",
+    "richtig": "b",
+    "begruendung": "Kontinuierliche Modelle arbeiten mit unterschiedlich stark ausgeprägten Prädiktoren (Vorhersagefaktoren). SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Welche Aussage beschreibt dynamische Stufenmodelle korrekt?",
+    "a": "Jede Person durchläuft alle Stufen zwingend nur einmal.",
+    "b": "Personen können gleichzeitig mehreren Stufen angehören.",
+    "c": "Verhaltensänderung wird als lineares Kontinuum betrachtet.",
+    "d": "Personen können sich zwischen qualitativ unterschiedlichen Stufen vor- und zurückbewegen.",
+    "richtig": "d",
+    "begruendung": "AK-Falle: Stufenmodell ≠ linear."
+  },
+  {
+    "frage": "Welche Intervention passt besonders zu einem Stufenmodell?",
+    "a": "Eine Intervention, die je nach aktueller Veränderungsstufe unterschiedlich gestaltet wird.",
+    "b": "Eine identische Intervention für alle Personen.",
+    "c": "Eine Intervention ausschließlich zur Risikowahrnehmung.",
+    "d": "Eine Maßnahme nur nach bereits erfolgtem Verhalten.",
+    "richtig": "a",
+    "begruendung": "Merker: tailored intervention = maßgeschneiderte Intervention = Stufenmodell."
+  },
+  {
+    "frage": "Was bezeichnet Volition?",
+    "a": "Die Wahrnehmung eines Gesundheitsrisikos",
+    "b": "Die Bildung einer subjektiven Norm",
+    "c": "Die Umsetzung einer vorhandenen Absicht in tatsächliches Handeln",
+    "d": "Die Abwägung von Nutzen und Kosten",
+    "richtig": "c",
+    "begruendung": "Volition bezeichnet den Prozess der Handlungsplanung, -steuerung und -umsetzung, nachdem eine Intention gebildet wurde."
+  },
+  {
+    "frage": "Welche Aussage ist richtig?",
+    "a": "Volition findet vor jeder Motivation statt.",
+    "b": "Motivationale Modelle beschäftigen sich eher mit der Entstehung einer Intention, volitionale Modelle mit deren Umsetzung.",
+    "c": "Motivation und Volition sind identisch.",
+    "d": "Volition beschreibt ausschließlich Rückfälle.",
+    "richtig": "b",
+    "begruendung": "AK-Falle: Volitional = nach der Intention. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Woraus entsteht im HBM (Health Belief Model – Modell gesundheitlicher Überzeugungen) die wahrgenommene Bedrohung?",
+    "a": "Vulnerabilität + Schweregrad",
+    "b": "Nutzen + Selbstwirksamkeit",
+    "c": "Norm + Kosten",
+    "d": "Intention + Planung",
+    "richtig": "a",
+    "begruendung": "Im HBM ergibt sich die wahrgenommene Bedrohung aus wahrgenommener Vulnerabilität (Anfälligkeit) und wahrgenommenem Schweregrad."
+  },
+  {
+    "frage": "Welche Aussage gehört zum HBM (Health Belief Model – Modell gesundheitlicher Überzeugungen)?",
+    "a": "Es besitzt sieben Veränderungsstufen.",
+    "b": "Selbstwirksamkeit ist seine zentrale ursprüngliche Komponente.",
+    "c": "Es trennt Motivation und Volition ausdrücklich.",
+    "d": "Nutzen und Kosten eines Gesundheitsverhaltens bestimmen dessen erwartete Effektivität.",
+    "richtig": "d",
+    "begruendung": "Die Abwägung von wahrgenommenem Nutzen und wahrgenommenen Kosten/Barrieren bestimmt die erwartete Effektivität bzw. den Nettonutzen des Verhaltens."
+  },
+  {
+    "frage": "Welche Komponente gehört nicht zu den ursprünglichen zentralen Bestandteilen des HBM?",
+    "a": "Vulnerabilität",
+    "b": "Schweregrad",
+    "c": "Selbstwirksamkeitserwartung",
+    "d": "subjektiver Nutzen",
+    "richtig": "c",
+    "begruendung": "AK-Falle: HBM nicht mit PMT vermischen. Die fehlende Selbstwirksamkeit ist sogar ein Kritikpunkt am HBM. SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Welche Kritik am HBM ist korrekt?",
+    "a": "Es berücksichtigt zu viele soziale Faktoren.",
+    "b": "Es bildet Planung und Aufrechterhaltung von Verhaltensänderungen nur unzureichend ab.",
+    "c": "Es enthält keine Risikowahrnehmung.",
+    "d": "Es ist ein zu komplexes Stufenmodell.",
+    "richtig": "b",
+    "begruendung": "Als kontinuierliches Modell fokussiert das HBM vor allem auf Überzeugungen und nicht auf konkrete Handlungsplanung oder langfristige Aufrechterhaltung."
+  },
+  {
+    "frage": "Welche beiden Bewertungsprozesse unterscheidet die PMT (Protection Motivation Theory – Schutzmotivationstheorie)?",
+    "a": "Intention und Handlung",
+    "b": "Motivation und Volition",
+    "c": "Einstellung und subjektive Norm",
+    "d": "Bedrohungseinschätzung und Bewältigungseinschätzung",
+    "richtig": "d",
+    "begruendung": "Die PMT unterscheidet die Bedrohungseinschätzung (threat appraisal) und die Bewältigungseinschätzung (coping appraisal)."
+  },
+  {
+    "frage": "Was gehört zur Bewältigungseinschätzung der PMT?",
+    "a": "Handlungswirksamkeit + Selbstwirksamkeit − Handlungskosten",
+    "b": "Vulnerabilität + Schweregrad − Belohnung",
+    "c": "Einstellung + Norm + Kontrolle",
+    "d": "Risiko + Planung − Kosten",
+    "richtig": "a",
+    "begruendung": "Zur Bewältigungseinschätzung gehören Handlungswirksamkeit (response efficacy) und Selbstwirksamkeit abzüglich der entstehenden Kosten."
+  },
+  {
+    "frage": "Was bedeutet Handlungswirksamkeit?",
+    "a": "„Wie wahrscheinlich trifft mich die Krankheit?“",
+    "b": "„Wie schwer wäre die Erkrankung?“",
+    "c": "„Ist das Schutzverhalten grundsätzlich geeignet, die Gefahr zu reduzieren?“",
+    "d": "„Kann ich persönlich das Verhalten trotz Schwierigkeiten ausführen?“",
+    "richtig": "c",
+    "begruendung": "Falle: Handlungswirksamkeit = Hilft es? Selbstwirksamkeit = Schaffe ich es?"
+  },
+  {
+    "frage": "Welche Informationsquelle ist laut PMT möglich?",
+    "a": "Nur medizinische Fachinformationen",
+    "b": "Auch die Beobachtung anderer Personen oder Situationen",
+    "c": "Nur eigene körperliche Symptome",
+    "d": "Ausschließlich Gesundheitskampagnen",
+    "richtig": "b",
+    "begruendung": "Informationen über Bedrohung und Bewältigung können sowohl aus Umweltquellen (z. B. Beobachtung anderer, Kommunikation) als auch aus intrapersonalen Quellen stammen."
+  },
+  {
+    "frage": "Auf welchem Prinzip beruhen Bedrohungs- und Bewältigungseinschätzung der PMT?",
+    "a": "Kosten-Nutzen-Prinzip",
+    "b": "Stufenprinzip",
+    "c": "Normprinzip",
+    "d": "Verstärkungsprinzip",
+    "richtig": "a",
+    "begruendung": "In beiden Einschätzungen werden positive Faktoren (Bedrohung bzw. Wirksamkeit/Selbstwirksamkeit) gegen negative Faktoren bzw. Kosten/Belohnungen abgewogen."
+  },
+  {
+    "frage": "Welche Aussage zur Selbstwirksamkeit in der PMT trifft zu?",
+    "a": "Sie spielt nur nach dem Gesundheitsverhalten eine Rolle.",
+    "b": "Sie ist identisch mit Vulnerabilität.",
+    "c": "Bei niedriger Selbstwirksamkeit wird Vulnerabilität besonders bedeutsam.",
+    "d": "Hohe Selbstwirksamkeit begünstigt die Ausbildung einer Schutzmotivation.",
+    "richtig": "d",
+    "begruendung": "AK-Falle: „Mehr Gefahr“ kompensiert nicht einfach das Gefühl „Ich schaffe es sowieso nicht.“ AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Welche drei Größen beeinflussen in der TPB (Theory of Planned Behavior – Theorie des geplanten Verhaltens) besonders die Intention?",
+    "a": "Vulnerabilität, Schweregrad, Nutzen",
+    "b": "Selbstwirksamkeit, Planung, Handlung",
+    "c": "Einstellung, subjektive Norm, wahrgenommene Verhaltenskontrolle",
+    "d": "Bedrohung, Bewältigung, Schutzmotivation",
+    "richtig": "c",
+    "begruendung": "In der TPB bilden Einstellung zum Verhalten, subjektive Norm und wahrgenommene Verhaltenskontrolle die direkten Prädiktoren der Verhaltensintention."
+  },
+  {
+    "frage": "Was versteht man unter der subjektiven Norm?",
+    "a": "Die Wahrnehmung dessen, was wichtige Bezugspersonen von einem erwarten.",
+    "b": "Die objektive gesellschaftliche Gesetzeslage.",
+    "c": "Die Einschätzung der eigenen Fähigkeit.",
+    "d": "Die subjektive Krankheitsschwere.",
+    "richtig": "a",
+    "begruendung": "Die subjektive Norm beschreibt den wahrgenommenen sozialen Druck bzw. die Erwartungen relevanter anderer Personen in Bezug auf das Verhalten."
+  },
+  {
+    "frage": "Welche Aussage wurde bereits in einer AK korrekt geprüft?",
+    "a": "Die TPB enthält keine Intention.",
+    "b": "Wahrgenommene Kontrolle entspricht Risikowahrnehmung.",
+    "c": "Die subjektive Norm ist eine Form der Selbstwirksamkeit.",
+    "d": "Die wahrgenommene Kontrollüberzeugung ist dem Selbstwirksamkeitskonzept sehr ähnlich.",
+    "richtig": "d",
+    "begruendung": "AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Eine Intervention versucht, Bedrohungseinschätzung und Bewältigungseinschätzung zu steigern. Welches Modell passt am besten?",
+    "a": "SCT (Social Cognitive Theory – Sozial-kognitive Theorie)",
+    "b": "PMT (Protection Motivation Theory – Schutzmotivationstheorie)",
+    "c": "TPB (Theory of Planned Behavior – Theorie des geplanten Verhaltens)",
+    "d": "TTM (Transtheoretical Model – Transtheoretisches Modell)",
+    "richtig": "b",
+    "begruendung": "AK-Falle: Das klingt nicht nach TPB, sondern eindeutig nach PMT."
+  },
+  {
+    "frage": "Welches Konstrukt ist besonders zentral für die SCT (Social Cognitive Theory – Sozial-kognitive Theorie) nach Bandura?",
+    "a": "subjektive Norm",
+    "b": "Vulnerabilität",
+    "c": "Selbstwirksamkeitserwartung",
+    "d": "Schutzmotivation",
+    "richtig": "c",
+    "begruendung": "Die Selbstwirksamkeitserwartung ist das zentrale Konstrukt der Sozial-kognitiven Theorie Banduras."
+  },
+  {
+    "frage": "Welche Quelle der Selbstwirksamkeit gilt als besonders wichtig?",
+    "a": "physiologische Erregung",
+    "b": "soziale Ermutigung",
+    "c": "stellvertretende Erfahrung",
+    "d": "eigene erfolgreiche Erfahrung",
+    "richtig": "d",
+    "begruendung": "AK: Direkt geprüft. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Eine Person beobachtet, wie jemand mit ähnlichen Voraussetzungen erfolgreich mit dem Rauchen aufhört. Welche Quelle der Selbstwirksamkeit liegt vor?",
+    "a": "internale Attribution",
+    "b": "stellvertretende Erfahrung",
+    "c": "Handlungswirksamkeit",
+    "d": "subjektive Norm",
+    "richtig": "b",
+    "begruendung": "Stellvertretende Erfahrungen (Modelllernen) entstehen durch das Beobachten von Modellen, idealerweise mit ähnlichen Merkmalen."
+  },
+  {
+    "frage": "Welche Aussage passt zur SCT?",
+    "a": "Soziokulturelle Bedingungen können Ziele und Verhalten beeinflussen.",
+    "b": "Die Risikowahrnehmung ist das alleinige Kernelement.",
+    "c": "Die SCT ist ein klassisches Stufenmodell.",
+    "d": "Sie unterscheidet sieben Phasen.",
+    "richtig": "a",
+    "begruendung": "Im Rahmen der triadic reciprocal causation wirken persönliche Faktoren, Verhalten und Umwelt-/soziokulturelle Bedingungen wechselseitig."
+  },
+  {
+    "frage": "Was betonte Bandura besonders?",
+    "a": "ausschließlich generalisierte Selbstwirksamkeit",
+    "b": "ausschließlich soziale Normen",
+    "c": "verhaltensspezifische Selbstwirksamkeit",
+    "d": "ausschließlich objektive Kontrollierbarkeit",
+    "richtig": "c",
+    "begruendung": "AK-Falle: „generalisierte Selbstwirksamkeit“ war in der AK falsch."
+  },
+  {
+    "frage": "Ein Programm lässt Teilnehmende von eigenen erfolgreichen Veränderungen berichten und sich gegenseitig ermutigen. Welches Modell passt besonders gut?",
+    "a": "HBM (Health Belief Model)",
+    "b": "PAPM (Precaution Adoption Process Model)",
+    "c": "RPM (Relapse Prevention Model)",
+    "d": "SCT (Social Cognitive Theory)",
+    "richtig": "d",
+    "begruendung": "Eigene Erfolgserfahrungen und soziale Ermutigung bzw. Modelllernen sind Kernquellen der Selbstwirksamkeit in der SCT."
+  },
+  {
+    "frage": "Wann liegt die klassische IBG (Intention-Behaviour Gap – Intentions-Verhaltens-Lücke) vor?",
+    "a": "Eine Person hat eine Intention, setzt sie aber nicht in Verhalten um.",
+    "b": "Eine Person hat keine Intention und zeigt kein Verhalten.",
+    "c": "Eine Person hat eine Intention und handelt entsprechend.",
+    "d": "Eine Person zeigt automatisch eine Gewohnheit.",
+    "richtig": "a",
+    "begruendung": "Die Intention-Behaviour Gap beschreibt die Diskrepanz zwischen einer gebildeten Absicht und dem tatsächlichen Ausführen des Verhaltens."
+  },
+  {
+    "frage": "Welche Aussage zur IBG ist richtig?",
+    "a": "Eine starke Intention führt praktisch immer zum Verhalten.",
+    "b": "Die Lücke betrifft ausschließlich Personen ohne Intention.",
+    "c": "Volitionale Ansätze versuchen besonders zu erklären, wann Intentionen tatsächlich umgesetzt werden.",
+    "d": "Stufenmodelle können prinzipiell keine IBG erklären.",
+    "richtig": "c",
+    "begruendung": "AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Was gehört zur Handlungsplanung?",
+    "a": "Rückfälle emotional verarbeiten",
+    "b": "Konkret festlegen, wann, wo und wie das Verhalten ausgeführt wird",
+    "c": "persönliche Vulnerabilität steigern",
+    "d": "Barrieren erst nach einem Misserfolg analysieren",
+    "richtig": "b",
+    "begruendung": "Handlungsplanung (action planning) spezifiziert situative und verhaltensbezogene Details (wann, wo, wie) der Umsetzung."
+  },
+  {
+    "frage": "Was beschreibt Bewältigungsplanung am besten?",
+    "a": "Bildung einer Intention",
+    "b": "Bestimmung eines langfristigen Gesundheitsziels",
+    "c": "Wahrnehmung sozialer Normen",
+    "d": "Vorab planen, wie man mit möglichen Hindernissen umgeht",
+    "richtig": "d",
+    "begruendung": "AK-Falle: Handlungsplanung = wann/wo/wie; Bewältigungsplanung = was bei Problemen?"
+  },
+  {
+    "frage": "Welche Maßnahme kann zur Überwindung der IBG beitragen?",
+    "a": "Selbstbeobachtung des eigenen Verhaltens",
+    "b": "Verringerung der Selbstwirksamkeit",
+    "c": "Verzicht auf konkrete Planung",
+    "d": "ausschließlich stärkere Furchtappelle",
+    "richtig": "a",
+    "begruendung": "Selbstbeobachtung (self-monitoring) hilft dabei, das eigene Verhalten im Alltag im Blick zu behalten und Diskrepanzen zum Ziel zu erkennen."
+  },
+  {
+    "frage": "Welche Aussage über Lageorientierung passt?",
+    "a": "Lageorientierte Personen setzen Intentionen besonders schnell um.",
+    "b": "Sie können nach Schwierigkeiten stärker gedanklich bei der Situation verharren und dadurch in der Handlung beeinträchtigt sein.",
+    "c": "Lageorientierung entspricht hoher Selbstwirksamkeit.",
+    "d": "Lageorientierung bezeichnet konkrete Handlungsplanung.",
+    "richtig": "b",
+    "begruendung": "Lageorientierung geht häufig mit einem Verharren bei Misserfolgen oder unangenehmen Zuständen einher, was die Handlungsausführung erschweren kann."
+  },
+  {
+    "frage": "Welche Reihenfolge ist korrekt?",
+    "a": "Kontemplation → Präkontemplation → Vorbereitung → Handlung",
+    "b": "Präkontemplation → Vorbereitung → Kontemplation → Handlung",
+    "c": "Präkontemplation → Kontemplation → Vorbereitung → Handlung",
+    "d": "Vorbereitung → Handlung → Kontemplation → Stabilisierung",
+    "richtig": "c",
+    "begruendung": "Im TTM folgen auf die Präkontemplation zunächst die Kontemplation, dann die Vorbereitung und schließlich die Handlung."
+  },
+  {
+    "frage": "Eine Person wägt die Vor- und Nachteile eines Rauchstopps ab, hat aber noch keinen konkreten Plan. Welche Stufe des TTM (Transtheoretical Model – Transtheoretisches Modell)?",
+    "a": "Präkontemplation",
+    "b": "Handlung",
+    "c": "Aufrechterhaltung",
+    "d": "Kontemplation",
+    "richtig": "d",
+    "begruendung": "In der Kontemplationsphase denkt die Person über eine Veränderung und deren Vor- und Nachteile nach, hat aber noch keine konkrete Handlungsplanung."
+  },
+  {
+    "frage": "Eine Person hat beschlossen, kommenden Montag mit dem Rauchen aufzuhören und plant bereits konkret. Welche Stufe?",
+    "a": "Kontemplation",
+    "b": "Vorbereitung",
+    "c": "Handlung",
+    "d": "Stabilisierung",
+    "richtig": "b",
+    "begruendung": "AK: Planung = Stufe 3. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Welche Aussage über das TTM ist korrekt?",
+    "a": "Ein Rückfall auf frühere Stufen ist auch nach Stabilisierung möglich.",
+    "b": "Nach Stufe 4 sind Rückfälle ausgeschlossen.",
+    "c": "Intention entsteht bereits zwingend auf Stufe 2.",
+    "d": "Das Modell ist linear.",
+    "richtig": "a",
+    "begruendung": "Veränderungen verlaufen im TTM nicht rein linear, und Rückfälle auf frühere Stufen sind grundsätzlich möglich."
+  },
+  {
+    "frage": "Was kann den Übergang von Präkontemplation zu Kontemplation fördern?",
+    "a": "ausschließlich eigene erfolgreiche Erfahrungen",
+    "b": "nur eine bereits vorhandene Handlungsintention",
+    "c": "äußere Reize wie eine ärztliche Warnung",
+    "d": "ausschließlich positive Verstärkung",
+    "richtig": "c",
+    "begruendung": "Äußere Anlässe oder Hinweise (z. B. ein Arztgespräch) können dazu führen, dass sich eine Person erstmals mit einer Verhaltensänderung auseinandersetzt."
+  },
+  {
+    "frage": "Welche Veränderungsprozesse sind im TTM besonders für frühe Stufen relevant?",
+    "a": "ausschließlich automatisierte Prozesse",
+    "b": "ausschließlich motorische Gewohnheiten",
+    "c": "Rückfallprozesse",
+    "d": "kognitiv-affektive Prozesse",
+    "richtig": "d",
+    "begruendung": "AK: Direkt geprüft. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Welche Zuordnung zum TTM ist korrekt?",
+    "a": "dynamisches Stufenmodell",
+    "b": "kontinuierliches Prädiktionsmodell",
+    "c": "reine Furchtappelltheorie",
+    "d": "ausschließlich volitionales Rückfallmodell",
+    "richtig": "a",
+    "begruendung": "Das TTM ist ein Stufenmodell mit dynamischen Übergängen (inklusive Rückfällen) zwischen den Stufen."
+  },
+  {
+    "frage": "Was ist eine besondere Eigenschaft des PAPM (Precaution Adoption Process Model – Prozessmodell präventiven Handelns)?",
+    "a": "Es kennt keine Intentionsbildung.",
+    "b": "Es besitzt nur vier Stufen.",
+    "c": "Eine bewusste Entscheidung, nicht zu handeln, bildet eine eigene Stufe.",
+    "d": "Es erlaubt keine Rückbewegungen.",
+    "richtig": "c",
+    "begruendung": "Im PAPM gibt es ausdrücklich eine Stufe, in der sich Personen bewusst gegen die Aufnahme des Vorsorge-/Schutzverhaltens entscheiden."
+  },
+  {
+    "frage": "Was beschreibt Stufe 1 des PAPM?",
+    "a": "Entscheidung gegen Verhalten",
+    "b": "völlige Unkenntnis des Gesundheitsproblems bzw. Verhaltens",
+    "c": "Kenntnis ohne persönliche Beschäftigung",
+    "d": "konkrete Handlungsabsicht",
+    "richtig": "b",
+    "begruendung": "SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Wann werden situative Hindernisse im PAPM besonders relevant?",
+    "a": "bei völliger Unkenntnis",
+    "b": "bei der ersten Information über ein Risiko",
+    "c": "erst nach langjähriger Aufrechterhaltung",
+    "d": "beim Übergang von der Entscheidung zu tatsächlichem Handeln",
+    "richtig": "d",
+    "begruendung": "Wenn eine Entscheidung für das Handeln getroffen wurde, entscheiden praktische und situative Bedingungen darüber, ob die Handlung tatsächlich gelingt."
+  },
+  {
+    "frage": "Welche Aussage zum PAPM ist richtig?",
+    "a": "Nach Kenntnis eines Risikos kann man nicht wieder vollständig in die Stufe der Unkenntnis zurückfallen.",
+    "b": "Stufe 2 bedeutet bereits Handlung.",
+    "c": "Vulnerabilität ist in allen Stufen gleich wichtig.",
+    "d": "Eine bewusste Entscheidung gegen Handlung existiert nicht.",
+    "richtig": "a",
+    "begruendung": "Hat man ein Thema bzw. Risiko einmal zur Kenntnis genommen, kehrt man nicht mehr in den Zustand völliger Unwissenheit darüber zurück."
+  },
+  {
+    "frage": "Welche Hauptphasen unterscheidet der HAPA (Health Action Process Approach – Sozial-kognitives Prozessmodell gesundheitlichen Handelns)?",
+    "a": "Bedrohung und Bewältigung",
+    "b": "motivationale und volitionale Phase",
+    "c": "Risiko und Rückfall",
+    "d": "Einstellung und Norm",
+    "richtig": "b",
+    "begruendung": "AK: Direkt geprüft. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Welche Faktoren wirken in der motivationalen HAPA-Phase auf die Intentionsbildung?",
+    "a": "Einstellung, Norm, Kontrolle",
+    "b": "Schweregrad, Handlung, Stabilisierung",
+    "c": "Kosten, Belohnung, subjektive Norm",
+    "d": "Risikowahrnehmung, Handlungsergebniserwartung und Selbstwirksamkeit",
+    "richtig": "d",
+    "begruendung": "SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Warum gilt HAPA als Hybrid-Modell?",
+    "a": "Weil es nur zwei verschiedene Messmethoden kombiniert.",
+    "b": "Weil es ausschließlich zwei Theorien ersetzt.",
+    "c": "Weil es kontinuierliche Prädiktoren und Phasen/Stufenprozesse miteinander verbindet.",
+    "d": "Weil Motivation und Selbstkontrolle identisch behandelt werden.",
+    "richtig": "c",
+    "begruendung": "Der HAPA kombiniert kontinuierliche Prädiktionsvariablen mit einer Unterteilung in motivationale und volitionale (bzw. präaktionale, aktionale und postaktionale) Phasen."
+  },
+  {
+    "frage": "Welche Selbstwirksamkeit ist besonders relevant, wenn ein Verhalten langfristig beibehalten werden soll?",
+    "a": "Aufrechterhaltungs-Selbstwirksamkeit",
+    "b": "Risikowahrnehmungs-Selbstwirksamkeit",
+    "c": "normative Selbstwirksamkeit",
+    "d": "Schweregrad-Selbstwirksamkeit",
+    "richtig": "a",
+    "begruendung": "Für das Durchhalten und den Umgang mit Schwierigkeiten während der Umsetzung ist die Aufrechterhaltungs-Selbstwirksamkeit zentral."
+  },
+  {
+    "frage": "Welche Aussage zur aktionalen Phase des HAPA ist korrekt?",
+    "a": "Sie findet vor jeder Intention statt.",
+    "b": "Sie erfordert Aufmerksamkeit und Selbstregulation bei der tatsächlichen Verhaltensausführung.",
+    "c": "Sie benötigt deutlich weniger Aufmerksamkeit als die präintentionale Phase.",
+    "d": "Sie besteht ausschließlich aus Risikowahrnehmung.",
+    "richtig": "b",
+    "begruendung": "AK-Falle: „aktionale Phase = wenig Aufmerksamkeit“ → falsch. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Welcher Faktor war in den beschriebenen HAPA-Befunden besonders bedeutsam für die tatsächliche Verhaltensänderung?",
+    "a": "subjektive Norm",
+    "b": "Vulnerabilität",
+    "c": "Schweregrad",
+    "d": "Planung",
+    "richtig": "d",
+    "begruendung": "Planung fungiert als zentrale Brücke zwischen Intention und tatsächlichem Verhalten."
+  },
+  {
+    "frage": "Ein Programm fördert zunächst eine Intention und hilft anschließend bei Planung, Umsetzung und Aufrechterhaltung körperlicher Aktivität. Welches Modell passt?",
+    "a": "HBM (Health Belief Model)",
+    "b": "PAPM (Precaution Adoption Process Model)",
+    "c": "HAPA (Health Action Process Approach)",
+    "d": "TPB (Theory of Planned Behavior)",
+    "richtig": "c",
+    "begruendung": "Der HAPA bildet sowohl die Intentionsbildung als auch Planung, Umsetzung und Aufrechterhaltung systematisch ab."
+  },
+  {
+    "frage": "Welcher Bereich steht beim RPM (Relapse Prevention Model – Rückfallmodell) besonders im Mittelpunkt?",
+    "a": "subjektive Normen",
+    "b": "Hochrisikosituationen und Rückfallprävention",
+    "c": "Intentionsbildung vor jeder Verhaltensänderung",
+    "d": "Vulnerabilität vor Krankheitsbeginn",
+    "richtig": "b",
+    "begruendung": "Das RPM untersucht, wie Hochrisikosituationen bewältigt werden und wie aus einem Ausrutscher kein vollständiger Rückfall wird."
+  },
+  {
+    "frage": "Was passiert bei erfolgreicher Bewältigung einer Hochrisikosituation laut RPM?",
+    "a": "Selbstwirksamkeit steigt und das zukünftige Rückfallrisiko sinkt.",
+    "b": "Selbstwirksamkeit sinkt.",
+    "c": "Der Abstinenz-Verletzungs-Effekt tritt zwangsläufig ein.",
+    "d": "Das Verhalten wird automatisch aufgegeben.",
+    "richtig": "a",
+    "begruendung": "Eine erfolgreiche Bewältigung stärkt die Selbstwirksamkeit und verringert die Wahrscheinlichkeit künftiger Rückfälle."
+  },
+  {
+    "frage": "Was beschreibt den Abstinenz-Verletzungs-Effekt?",
+    "a": "Eine Person kennt ihr Gesundheitsrisiko nicht.",
+    "b": "Eine hohe Intention wird nicht umgesetzt.",
+    "c": "Ein Ausrutscher führt zu Schuld oder negativen Gefühlen, die weitere Rückfälle wahrscheinlicher machen können.",
+    "d": "Eine erfolgreiche Bewältigung erhöht die Selbstwirksamkeit.",
+    "richtig": "c",
+    "begruendung": "SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Eine Intervention identifiziert Hochrisikosituationen bei Alkoholabhängigkeit und trainiert Strategien für mögliche Ausrutscher. Welches Modell passt?",
+    "a": "SCT (Social Cognitive Theory)",
+    "b": "PMT (Protection Motivation Theory)",
+    "c": "HAPA (Health Action Process Approach)",
+    "d": "RPM (Relapse Prevention Model)",
+    "richtig": "d",
+    "begruendung": "Die Analyse von Hochrisikosituationen sowie der Umgang mit Ausrutschern und Rückfällen sind Kernelemente des RPM."
+  },
+  {
+    "frage": "Welche Determinante taucht in besonders vielen Gesundheitsverhaltensmodellen auf?",
+    "a": "subjektive Norm",
+    "b": "Selbstwirksamkeitserwartung",
+    "c": "Belohnungsaufschub",
+    "d": "Furchtkontrolle",
+    "richtig": "b",
+    "begruendung": "Die Selbstwirksamkeitserwartung kommt modellübergreifend in sehr vielen Theorien des Gesundheitsverhaltens vor."
+  },
+  {
+    "frage": "Welcher Faktor gehört nicht zu den besonders häufig modellübergreifend vorkommenden Determinanten?",
+    "a": "Risikowahrnehmung",
+    "b": "Ergebniserwartung",
+    "c": "normative Überzeugungen",
+    "d": "Intention/Ziele",
+    "richtig": "c",
+    "begruendung": "AK-Falle: Normen sind besonders typisch für die TPB, aber weniger modellübergreifend. SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Welche Kombination enthält nur zentrale, modellübergreifend wiederkehrende Konstrukte?",
+    "a": "Selbstwirksamkeit – Ergebniserwartung – Risikowahrnehmung – Intention",
+    "b": "Intelligenz – Neurotizismus – Gewohnheit – Norm",
+    "c": "Furcht – Attribution – Stress – Kontrolle",
+    "d": "Selbstkontrolle – Affekt – Persönlichkeit – Rückfall",
+    "richtig": "a",
+    "begruendung": "Selbstwirksamkeit, Ergebniserwartung, Risikowahrnehmung und Intention tauchen in vielen Gesundheitsverhaltensmodellen immer wieder auf."
+  },
+  {
+    "frage": "Eine Person hält Rauchen für sehr gefährlich und weiß, dass Rauchstopp gesundheitlich wirksam wäre. Sie ist aber überzeugt: „Ich werde es niemals schaffen.“ Welcher Faktor ist im Sinne der PMT besonders problematisch?",
+    "a": "hohe Vulnerabilität",
+    "b": "hohe Handlungswirksamkeit",
+    "c": "hoher Schweregrad",
+    "d": "niedrige Selbstwirksamkeit",
+    "richtig": "d",
+    "begruendung": "Trotz erkannter Gefahr und Wirksamkeit der Maßnahme hemmt eine niedrige Selbstwirksamkeit die Schutzmotivation."
+  },
+  {
+    "frage": "Eine Person sagt: „Ich weiß, dass Bewegungsmangel gesundheitsschädlich ist, aber ich habe mich noch nie ernsthaft damit beschäftigt.“ Welche PAPM-Stufe passt?",
+    "a": "Stufe 1 – Unkenntnis",
+    "b": "Stufe 2 – Kenntnis ohne persönliche Beschäftigung",
+    "c": "Stufe 4 – Entscheidung gegen Handlung",
+    "d": "Stufe 6 – Handlung",
+    "richtig": "b",
+    "begruendung": "Die Person kennt das Thema zwar, hat sich aber noch nicht aktiv oder entscheidend damit auseinandergesetzt (Stufe 2)."
+  },
+  {
+    "frage": "Eine Person sagt: „Ich sollte wirklich mehr Sport machen und denke viel darüber nach, habe aber noch keinen konkreten Plan.“ Welche TTM-Stufe?",
+    "a": "Kontemplation",
+    "b": "Vorbereitung",
+    "c": "Handlung",
+    "d": "Aufrechterhaltung",
+    "richtig": "a",
+    "begruendung": "Das Nachdenken über die Veränderung ohne konkrete Umsetzung/Planung entspricht der Kontemplationsstufe."
+  },
+  {
+    "frage": "Welche Aussage weist am stärksten auf die SCT (Social Cognitive Theory – Sozial-kognitive Theorie) hin?",
+    "a": "„Wie wahrscheinlich bekomme ich diese Krankheit?“",
+    "b": "„Welche Erwartungen haben andere an mich?“",
+    "c": "„Welche Erfahrungen stärken meine Überzeugung, dass ich dieses Verhalten selbst schaffen kann?“",
+    "d": "„Auf welcher Veränderungsstufe befinde ich mich?“",
+    "richtig": "c",
+    "begruendung": "Die Frage nach Erfahrungen, die die eigene Überzeugung stärken, das Verhalten zu schaffen, zielt direkt auf die Selbstwirksamkeit in der SCT."
+  },
+  {
+    "frage": "Welche Komponente des HBM (Health Belief Model – Modell gesundheitlicher Überzeugungen) zeigte in den Meta-Analysen vergleichsweise starke Zusammenhänge mit Gesundheitsverhalten?",
+    "a": "Schweregrad",
+    "b": "Wahrgenommene Kosten",
+    "c": "Vulnerabilität",
+    "d": "Gesundheitsmotivation",
+    "richtig": "b",
+    "begruendung": "Bei Harrison et al. waren die Kosten der stärkste der vier klassischen Prädiktoren; auch bei Carpenter zeigte sich für Kosten ein vergleichsweise deutlicher Zusammenhang. SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Welche Aussage zu den Befunden der PMT (Protection Motivation Theory – Schutzmotivationstheorie) ist korrekt?",
+    "a": "Bedrohungseinschätzung war grundsätzlich wichtiger als Bewältigung.",
+    "b": "Vulnerabilität war immer der stärkste Prädiktor.",
+    "c": "Handlungswirksamkeit war stärker als Selbstwirksamkeit.",
+    "d": "Bewältigungseinschätzung war wichtiger als Bedrohungseinschätzung; Selbstwirksamkeit war darin besonders bedeutsam.",
+    "richtig": "d",
+    "begruendung": "SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Welche Aussage beschreibt die Schutzmotivation in der PMT am besten?",
+    "a": "Sie entspricht ungefähr einer Intention, ein Schutzverhalten zu zeigen.",
+    "b": "Sie beschreibt ausschließlich die wahrgenommene Schwere einer Krankheit.",
+    "c": "Sie ist eine Form der subjektiven Norm.",
+    "d": "Sie entsteht erst nach dem Verhalten.",
+    "richtig": "a",
+    "begruendung": "SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Was bedeutet das TACT-Prinzip bei der TPB (Theory of Planned Behavior – Theorie des geplanten Verhaltens)?",
+    "a": "Threat – Action – Control – Time",
+    "b": "Target – Attitude – Control – Threat",
+    "c": "Target – Action – Context – Time",
+    "d": "Theory – Action – Cognition – Target",
+    "richtig": "c",
+    "begruendung": "Merker: Verhalten möglichst konkret festlegen: Was/Ziel – welche Handlung – in welchem Kontext – wann."
+  },
+  {
+    "frage": "Wie definiert die TPB (Theory of Planned Behavior – Theorie des geplanten Verhaltens) die Intention?",
+    "a": "Als unbewusste Tendenz zu einer Handlung",
+    "b": "Als bewusste Entscheidung, ein bestimmtes Verhalten auszuführen",
+    "c": "Als objektive Verhaltenskontrolle",
+    "d": "Als wahrgenommene Vulnerabilität",
+    "richtig": "b",
+    "begruendung": "SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Welche beiden Größen wirken in der SCT (Social Cognitive Theory – Sozial-kognitive Theorie) gemeinsam auf Ziele bzw. Intentionen?",
+    "a": "Selbstwirksamkeit und Handlungsergebniserwartung",
+    "b": "Vulnerabilität und Schweregrad",
+    "c": "subjektive Norm und Kosten",
+    "d": "Bedrohung und Schutzmotivation",
+    "richtig": "a",
+    "begruendung": "Handlungsergebniserwartung = Erwartung, welche Folgen ein bestimmtes Verhalten haben wird. SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Wie verändert sich die Entscheidungsbalance im TTM (Transtheoretical Model – Transtheoretisches Modell) typischerweise über die Stufen?",
+    "a": "Sie bleibt über alle Stufen unverändert.",
+    "b": "Nachteile werden mit jeder Stufe wichtiger.",
+    "c": "Sie betrifft ausschließlich die Rückfallphase.",
+    "d": "Früher wiegen Nachteile stärker, später gewinnen positive Erwartungen bzw. Vorteile an Gewicht.",
+    "richtig": "d",
+    "begruendung": "SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Wie entwickelt sich die Selbstwirksamkeit im TTM (Transtheoretical Model – Transtheoretisches Modell) typischerweise?",
+    "a": "Sie nimmt über die Stufen grundsätzlich ab.",
+    "b": "Sie ist nur in Stufe 1 relevant.",
+    "c": "Sie steigt tendenziell über die Stufen hinweg an.",
+    "d": "Sie wird im TTM nicht berücksichtigt.",
+    "richtig": "c",
+    "begruendung": "SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Warum wird das TTM (Transtheoretical Model – Transtheoretisches Modell) teilweise als Pseudostufenmodell kritisiert?",
+    "a": "Weil möglicherweise kontinuierliche Veränderungen künstlich in diskrete Stufen eingeteilt werden.",
+    "b": "Weil es gar keine Stufen enthält.",
+    "c": "Weil alle Personen mehrere Stufen gleichzeitig durchlaufen.",
+    "d": "Weil es ausschließlich Rückfallverhalten erklärt.",
+    "richtig": "a",
+    "begruendung": "Zusätzliche Kritik: Auch das 6-Monats-Kriterium für Stufe 1 ist nicht empirisch eindeutig abgesichert. SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Was kennzeichnet eine matched intervention bei einem Stufenmodell?",
+    "a": "Alle Personen erhalten dieselbe Intervention.",
+    "b": "Nur Personen auf der höchsten Stufe werden behandelt.",
+    "c": "Die Intervention wird zufällig einem Modell zugeordnet.",
+    "d": "Die Intervention ist gezielt auf die psychologischen Anforderungen der jeweiligen Stufe abgestimmt.",
+    "richtig": "d",
+    "begruendung": "SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Welche Intervention sollte im PAPM (Precaution Adoption Process Model – Prozessmodell präventiven Handelns) eher bei bereits Entschiedenen auf Stufe 5 helfen?",
+    "a": "Ausschließlich stärkere Bedrohungskommunikation",
+    "b": "Planungshilfe zur tatsächlichen Umsetzung",
+    "c": "Information darüber, dass das Problem überhaupt existiert",
+    "d": "Intervention gegen vollständige Unkenntnis",
+    "richtig": "b",
+    "begruendung": "Begründung: Beim Übergang 5 → 6 geht es um tatsächliche Handlungsaufnahme; situative Hindernisse und Planung werden wichtig. SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Welche Hochrisikosituation ist im RPM (Relapse Prevention Model – Rückfallmodell) besonders häufig für Rückfälle verantwortlich?",
+    "a": "positive emotionale Zustände",
+    "b": "soziale Anerkennung",
+    "c": "negative emotionale Zustände wie Angst, Ärger oder Trauer",
+    "d": "ausschließlich finanzielle Belastungen",
+    "richtig": "c",
+    "begruendung": "SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Welche Ursachenzuschreibung nach einem Ausrutscher wäre im Sinne des RPM (Relapse Prevention Model – Rückfallmodell) besonders ungünstig?",
+    "a": "„Diese spezielle Situation war extrem schwierig.“",
+    "b": "„Beim nächsten Mal brauche ich eine bessere Strategie.“",
+    "c": "„Das war ein einmaliger Ausrutscher.“",
+    "d": "„Ich bin einfach grundsätzlich zu schwach und werde es nie schaffen.“",
+    "richtig": "d",
+    "begruendung": "Begründung: Eine globale, stabile und internale negative Attribution kann Selbstwirksamkeit senken und weitere Rückfälle wahrscheinlicher machen. SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Was geschieht in der postaktionalen Phase des HAPA (Health Action Process Approach – Sozial-kognitives Prozessmodell gesundheitlichen Handelns)?",
+    "a": "Das ausgeführte Verhalten bzw. Erfolg oder Misserfolg wird bewertet und Ursachen werden zugeschrieben.",
+    "b": "Erst hier wird das Gesundheitsrisiko erstmals wahrgenommen.",
+    "c": "Hier entsteht ausschließlich die subjektive Norm.",
+    "d": "Hier findet noch keine Verhaltensausführung statt.",
+    "richtig": "a",
+    "begruendung": "Begründung: Die Bewertung kann die Selbstwirksamkeit und weitere Zielsetzung bzw. Planung beeinflussen. SB1_K6-Verhaltensmodelle.pdf"
+  },
+  {
+    "frage": "Welche Intervention passt im HAPA (Health Action Process Approach – Sozial-kognitives Prozessmodell gesundheitlichen Handelns) am besten zur präaktionalen Phase?",
+    "a": "reine Risikokommunikation bei völlig Unentschiedenen",
+    "b": "Rückfallattribution nach einem Misserfolg",
+    "c": "Unterstützung bei der konkreten Planung des Verhaltens",
+    "d": "ausschließlich Erhöhung des Schweregrades",
+    "richtig": "c",
+    "begruendung": "Merker: präintentional → Motivation/Risiko; präaktional → Planung; aktional → Handeln/Aufrechterhaltung; postaktional → Bewerten/Rückfallstrategien. SB1_K6-Verhaltensmodelle.pdf"
+  }
+];
+
+    let currentQuestionIndex = 0;
+    let score = 0; 
+    let totalPossiblePoints = 0; 
+    let userAnswers = {};
+
+    function startQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        totalPossiblePoints = 0;
+        userAnswers = {};
+
+        questions.forEach((q, index) => {
+            const correctArr = q.richtig.split(',').map(s => s.trim().toLowerCase());
+            totalPossiblePoints += correctArr.length;
+        });
+
+        document.getElementById('startScreen').classList.remove('active');
+        document.getElementById('quizScreen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        const q = questions[currentQuestionIndex];
+        
+        document.getElementById('questionCounter').innerText = `Frage ${currentQuestionIndex + 1} / ${questions.length}`;
+        document.getElementById('questionText').innerText = q.frage;
+
+        const optionsList = document.getElementById('optionsList');
+        const optionsKeys = ['a', 'b', 'c', 'd', 'e'];
+
+        optionsKeys.forEach(key => {
+            if (q[key]) {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = `${key.toUpperCase()}) ${q[key]}`;
+                btn.dataset.key = key;
+                btn.onclick = () => toggleOption(btn);
+                optionsList.appendChild(btn);
+            }
+        });
+
+        updateProgress();
+    }
+
+    function toggleOption(btn) {
+        if (btn.disabled) return;
+        btn.classList.toggle('selected');
+    }
+
+    function resetState() {
+        const optionsList = document.getElementById('optionsList');
+        optionsList.innerHTML = '';
+        const explanationBox = document.getElementById('explanationBox');
+        explanationBox.classList.remove('show');
+        explanationBox.innerText = '';
+        const actionBtn = document.getElementById('actionBtn');
+        actionBtn.innerText = 'Antworten prüfen';
+        actionBtn.onclick = handleAction;
+    }
+
+    function handleAction() {
+        const actionBtn = document.getElementById('actionBtn');
+        const q = questions[currentQuestionIndex];
+        const selectedButtons = document.querySelectorAll('.option-btn.selected');
+        
+        if (selectedButtons.length === 0) {
+            alert('Bitte wähle mindestens eine Option aus.');
+            return;
+        }
+
+        const correctArr = q.richtig.split(',').map(s => s.trim().toLowerCase());
+        const optionButtons = document.querySelectorAll('.option-btn');
+
+        optionButtons.forEach(btn => {
+            btn.disabled = true;
+            const key = btn.dataset.key;
+            const isSelected = btn.classList.contains('selected');
+            const isCorrect = correctArr.includes(key);
+
+            if (isCorrect) {
+                btn.classList.add('correct-ans');
+                if (isSelected) {
+                    score += 1;
+                }
+            } else {
+                if (isSelected) {
+                    btn.classList.add('wrong-ans');
+                }
+            }
+        });
+
+        const explanationBox = document.getElementById('explanationBox');
+        explanationBox.innerText = "Begründung: " + q.begruendung;
+        explanationBox.classList.add('show');
+
+        actionBtn.innerText = 'Nächste Frage';
+        actionBtn.onclick = nextQuestion;
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function updateProgress() {
+        const progressPercent = ((currentQuestionIndex) / questions.length) * 100;
+        document.getElementById('progressFill').style.width = `${progressPercent}%`;
+    }
+
+    function showResults() {
+        document.getElementById('quizScreen').classList.remove('active');
+        document.getElementById('resultScreen').classList.add('active');
+        document.getElementById('progressFill').style.width = '100%';
+
+        const percentage = totalPossiblePoints > 0 ? Math.round((score / totalPossiblePoints) * 100) : 0;
+
+        document.getElementById('resultScore').innerText = `${percentage}%`;
+
+        const statusEl = document.getElementById('resultStatus');
+        const detailsEl = document.getElementById('resultDetails');
+
+        if (percentage >= 75) {
+            statusEl.innerText = "Bestanden!";
+            statusEl.className = "result-status passed";
+        } else {
+            statusEl.innerText = "Nicht bestanden";
+            statusEl.className = "result-status failed";
+        }
+
+        detailsEl.innerText = `Du hast ${score} von ${totalPossiblePoints} möglichen Antwort-Punkten richtig erreicht.`;
+    }
+
+    function restartQuiz() {
+        document.getElementById('resultScreen').classList.remove('active');
+        document.getElementById('startScreen').classList.add('active');
+    }
+
+    // Glitzer-Sparkle-Effekt beim Tippen
+    const sparkles = ['✨', '💖', '✦', '🌸', '⭐'];
+    document.addEventListener('pointerdown', (e) => {
+        const el = document.createElement('span');
+        el.className = 'tap-sparkle';
+        el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+        el.style.left = e.clientX + 'px';
+        el.style.top = e.clientY + 'px';
+        const dx = (Math.random() - 0.5) * 44;
+        el.style.setProperty('--dx', dx + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 760);
+    }, { passive: true });
+</script>
+
+</body>
+</html>

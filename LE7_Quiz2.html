@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J]L[M • Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pink-light: #fff0f7;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --barbie-hot: #ec4899;
+            --barbie-deep: #be185d;
+            --barbie-neon: #ff2a9d;
+            --accent-gold: #d97706;
+            --gold-shine: #fde047;
+            --border-pink: rgba(236, 72, 153, 0.28);
+            --text-dark: #3b0724;
+            --text-muted: #703b58;
+
+            --correct-bg: #ecfdf5;
+            --correct-border: #10b981;
+            --correct-text: #065f46;
+
+            --wrong-bg: #fff1f2;
+            --wrong-border: #f43f5e;
+            --wrong-text: #9f1239;
+
+            --radius-lg: 24px;
+            --radius-md: 14px;
+            --shadow-barbie:
+                0 20px 45px -12px rgba(219, 39, 119, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.85) inset,
+                0 8px 20px -6px rgba(244, 114, 182, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-pink-light);
+            color: var(--text-dark);
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 64px 14px 20px;
+            position: relative;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(255, 42, 157, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 18%, rgba(253, 224, 71, 0.25) 0%, transparent 42%),
+                radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.24) 0%, transparent 50%),
+                linear-gradient(160deg, #fff5fa 0%, #ffe0f0 50%, #f9e2ff 100%);
+            background-attachment: fixed;
+        }
+
+        /* Animierte Glitzer-Schimmer Schicht im Hintergrund */
+        .glitter-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(2px 2px at 15% 25%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2.5px 2.5px at 38% 12%, rgba(253, 224, 71, 0.9), transparent),
+                radial-gradient(2px 2px at 72% 28%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(3px 3px at 84% 62%, rgba(255, 105, 180, 0.7), transparent),
+                radial-gradient(2px 2px at 22% 74%, rgba(253, 224, 71, 0.85), transparent),
+                radial-gradient(2.5px 2.5px at 61% 85%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2px 2px at 90% 88%, rgba(255, 255, 255, 0.85), transparent);
+            background-size: 260px 260px;
+            animation: sparkleDrift 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparkleDrift {
+            0% {
+                opacity: 0.55;
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.65;
+                transform: translateY(-10px) scale(1.03);
+            }
+        }
+
+        /* Tap-Sparkle Effekt bei Berührung */
+        .tap-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.15rem;
+            transform: translate(-50%, -50%) scale(0.4);
+            animation: popSparkle 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            text-shadow: 0 0 10px rgba(255, 42, 157, 0.7);
+        }
+
+        @keyframes popSparkle {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            60% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 26px)) scale(1.25) rotate(25deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 42px)) scale(0.6) rotate(45deg);
+            }
+        }
+
+        /* Fixer Zurück-Button im Barbie-Style */
+        .fixed-back-btn {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(236, 72, 153, 0.35);
+            color: var(--barbie-deep);
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.18);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000;
+        }
+
+        .fixed-back-btn:hover, .fixed-back-btn:active {
+            background: linear-gradient(135deg, #ff4da6, #db2777);
+            border-color: transparent;
+            color: #ffffff;
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 540px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            box-shadow: var(--shadow-barbie);
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Glänzende Barbie-Top-Leiste */
+        .app-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff2a9d, #fde047, #ec4899, #f472b6, #fde047, #ff2a9d);
+            background-size: 200% 100%;
+            animation: rainbowBar 5s linear infinite;
+        }
+
+        @keyframes rainbowBar {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 22px;
+            border-bottom: 1.5px solid rgba(236, 72, 153, 0.18);
+            padding-bottom: 18px;
+            position: relative;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 8px;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.45);
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 14px rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 0 24px rgba(253, 224, 71, 0.75), 0 0 14px rgba(255, 42, 157, 0.6); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            background: linear-gradient(135deg, #be185d 0%, #ff2a9d 55%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ffe4f2;
+            border-radius: 999px;
+            margin-top: 16px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(190, 24, 93, 0.15);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff2a9d, #ec4899, #facc15);
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .question-meta {
+            font-size: 0.74rem;
+            color: var(--barbie-hot);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .question-text {
+            font-size: 1.04rem;
+            margin-bottom: 20px;
+            line-height: 1.55;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 22px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #fff4f9 100%);
+            border: 1.5px solid rgba(236, 72, 153, 0.26);
+            color: var(--text-dark);
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            text-align: left;
+            font-size: 0.92rem;
+            font-weight: 500;
+            line-height: 1.5;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.08);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--barbie-neon);
+            background: #fff0f7;
+            transform: translateY(-1px) scale(1.005);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #ffe4f2 0%, #ffd1e8 100%);
+            border-color: var(--barbie-neon);
+            box-shadow: 0 0 0 2px rgba(255, 42, 157, 0.25), 0 6px 14px rgba(236, 72, 153, 0.18);
+            color: var(--barbie-deep);
+            font-weight: 700;
+        }
+
+        .option-btn.correct-ans {
+            background: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: var(--correct-text) !important;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+        }
+
+        .option-btn.wrong-ans {
+            background: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+            color: var(--wrong-text) !important;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.18);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .cyber-btn {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 50px;
+            background: linear-gradient(135deg, #ff4da6 0%, #db2777 60%, #be185d 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            box-shadow: 0 10px 22px -6px rgba(219, 39, 119, 0.45);
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .cyber-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.55s ease;
+        }
+
+        .cyber-btn:hover::after, .cyber-btn:active::after {
+            left: 140%;
+        }
+
+        .cyber-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 14px 26px -6px rgba(219, 39, 119, 0.55);
+        }
+
+        .cyber-btn:active {
+            transform: scale(0.97);
+        }
+
+        .explanation {
+            font-size: 0.88rem;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            color: #78350f;
+            font-weight: 500;
+            line-height: 1.55;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.1);
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .result-score {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 3.5rem;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #be185d, #ff2a9d, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .result-status {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .passed {
+            color: #059669;
+        }
+
+        .failed {
+            color: #e11d48;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Glitzer-Hintergrund -->
+<div class="glitter-layer" aria-hidden="true"></div>
+
+<a href="LE_index.html" class="fixed-back-btn">
+    <span>←</span> J]L[M - HOME
+</a>
+
+<div class="app-container">
+    <header>
+        <div style="display: flex; justify-content: center; margin-bottom: 6px;">
+            <div class="logo-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="66" height="66">
+                  <defs>
+                    <linearGradient id="barbieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ff4da6" />
+                      <stop offset="55%" stop-color="#db2777" />
+                      <stop offset="100%" stop-color="#9d174d" />
+                    </linearGradient>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fef08a" />
+                      <stop offset="100%" stop-color="#f59e0b" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="100" cy="100" r="88" fill="url(#barbieGrad)" />
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+                  <g transform="translate(100, 105)">
+                    <path d="M -55 -25 C -35 -30, -10 -20, 0 -10 L 0 35 C -10 25, -35 15, -55 20 Z" fill="#fff5fa" opacity="0.92"/>
+                    <path d="M 55 -25 C 35 -30, 10 -20, 0 -10 L 0 35 C 10 25, 35 15, 55 20 Z" fill="#fff5fa" opacity="0.92"/>
+                    <line x1="0" y1="-10" x2="0" y2="35" stroke="#f9a8d4" stroke-width="2"/>
+                  </g>
+                  <circle cx="70" cy="65" r="3" fill="#fef08a" opacity="0.85"/>
+                  <circle cx="100" cy="55" r="3.5" fill="#fef08a"/>
+                  <circle cx="130" cy="65" r="3" fill="#fef08a" opacity="0.85"/>
+                  <line x1="70" y1="65" x2="100" y2="55" stroke="#fef08a" stroke-width="1.5" opacity="0.55"/>
+                  <line x1="100" y1="55" x2="130" y2="65" stroke="#fef08a" stroke-width="1.5" opacity="0.55"/>
+                  <text x="100" y="118" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-size="52" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle">J</text>
+                </svg>
+            </div>
+        </div>
+        <h1>✨ Quiz ✨</h1>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <div id="startScreen" class="screen active">
+        <div class="question-text" style="text-align: center; margin-top: 10px;">
+            Bereit für deine Lernsession?<br><span style="color: var(--barbie-deep); font-weight: 800;">Lerneinheit</span>
+        </div>
+        <p style="font-size: 0.88rem; text-align: center; margin-bottom: 26px; color: var(--text-muted); line-height: 1.55;">
+            Bestanden ab 75% korrekten Antworten.
+        </p>
+        <button class="cyber-btn" onclick="startQuiz()">Lernen starten</button>
+    </div>
+
+    <div id="quizScreen" class="screen">
+        <div class="question-meta" id="questionCounter">Frage 1 / 30</div>
+        <div class="question-text" id="questionText">Lade Frage...</div>
+        <div class="options-list" id="optionsList"></div>
+        <div class="explanation" id="explanationBox"></div>
+        <button class="cyber-btn" id="actionBtn" onclick="handleAction()">Antworten prüfen</button>
+    </div>
+
+    <div id="resultScreen" class="screen">
+        <div class="result-box">
+            <h2 style="color: var(--text-dark); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.65rem; font-weight: 800;">Auswertung</h2>
+            <div class="result-score" id="resultScore">0%</div>
+            <div class="result-status" id="resultStatus">Status</div>
+            <p id="resultDetails" style="font-size: 0.92rem; margin-bottom: 25px; color: var(--text-muted); line-height: 1.55;"></p>
+            <button class="cyber-btn" onclick="restartQuiz()">Nochmal lernen</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+  {
+    "frage": "Was beschreibt eine wissenschaftliche Evaluation am treffendsten?",
+    "a": "Eine subjektive Einschätzung durch Teilnehmende",
+    "b": "Eine systematische und empirische Untersuchung zur Bewertung und ggf. Veränderung zielgerichteter Aktivitäten",
+    "c": "Eine ausschließlich statistische Wirksamkeitsprüfung",
+    "d": "Eine einmalige Beurteilung nach Abschluss einer Maßnahme",
+    "richtig": "b",
+    "begruendung": "Evaluation ist systematisch, wissenschaftsgestützt und datenbasiert. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Wodurch unterscheidet sich eine wissenschaftliche Evaluation besonders von einer Alltagsbewertung?",
+    "a": "Sie muss immer von externen Personen durchgeführt werden.",
+    "b": "Sie verwendet ausschließlich quantitative Daten.",
+    "c": "Sie darf erst nach Abschluss eines Programms stattfinden.",
+    "d": "Sie erfolgt objektiv, systematisch und anhand expliziter begründeter Kriterien.",
+    "richtig": "d",
+    "begruendung": "Eine bloße persönliche Einschätzung reicht nicht aus."
+  },
+  {
+    "frage": "Welche Funktion hat Evaluation laut Studienbrief?",
+    "a": "Sie dient als Planungs- und Entscheidungshilfe.",
+    "b": "Sie dient ausschließlich der Veröffentlichung wissenschaftlicher Ergebnisse.",
+    "c": "Sie soll primär Kosten einer Intervention berechnen.",
+    "d": "Sie ersetzt die Entwicklung gesundheitspsychologischer Maßnahmen.",
+    "richtig": "a",
+    "begruendung": "AK: Genau das wurde geprüft → wahr. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Welcher Punkt gehört zu den Gründen, warum Evaluationen durchgeführt werden?",
+    "a": "Verhindern, dass eine Intervention repliziert wird",
+    "b": "Ausschließlich positive Ergebnisse bestätigen",
+    "c": "Erklären, warum eine Maßnahme mehr oder weniger erfolgreich war",
+    "d": "Wissenschaftliche Hypothesen grundsätzlich vermeiden",
+    "richtig": "c",
+    "begruendung": "Evaluation soll nicht nur zeigen ob, sondern auch warum etwas funktioniert."
+  },
+  {
+    "frage": "Was kann Evaluation laut McCoy & Reynolds ermöglichen?",
+    "a": "Den Verzicht auf weitere Untersuchungen",
+    "b": "Die vollständige Beseitigung aller Störfaktoren",
+    "c": "Die automatische Generalisierbarkeit jeder Maßnahme",
+    "d": "Die Replikation bzw. weitere Anwendung einer Maßnahme",
+    "richtig": "d",
+    "begruendung": "AK: Auch diese Aussage wurde direkt als wahr geprüft. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Welche der folgenden Möglichkeiten ist ein Evaluationsobjekt?",
+    "a": "Nur Personen",
+    "b": "Methoden",
+    "c": "Nur Interventionen mit medizinischem Inhalt",
+    "d": "Ausschließlich Forschungsergebnisse",
+    "richtig": "b",
+    "begruendung": "Personen, Produkte, Ziele, Systeme, Umweltfaktoren, Methoden, Programme und Forschungsergebnisse können evaluiert werden."
+  },
+  {
+    "frage": "Verschiedene Verfahren zur Rauchentwöhnung werden hinsichtlich ihrer Wirksamkeit miteinander verglichen. Was wird evaluiert?",
+    "a": "Personen",
+    "b": "Systeme",
+    "c": "Methoden",
+    "d": "Zielvorgaben",
+    "richtig": "c",
+    "begruendung": "Hier werden verschiedene Vorgehensweisen zur Zielerreichung verglichen."
+  },
+  {
+    "frage": "Welches Evaluationsobjekt besitzt in der Gesundheitspsychologie laut Kapitel besonders große Bedeutung?",
+    "a": "Programme",
+    "b": "Produkte",
+    "c": "Zielvorgaben",
+    "d": "Umgebungsfaktoren",
+    "richtig": "a",
+    "begruendung": "Interventionen, Trainings und Kampagnen werden als Programme verstanden."
+  },
+  {
+    "frage": "Was ist das primäre Ziel einer formativen Evaluation?",
+    "a": "Endgültige Kosten-Nutzen-Bewertung",
+    "b": "Entwicklung und Optimierung einer Intervention",
+    "c": "Ausschließliche Wirkungskontrolle Jahre nach Abschluss",
+    "d": "Rechtfertigung einer bereits abgeschlossenen Maßnahme",
+    "richtig": "b",
+    "begruendung": "Merker: formativ = formen und verbessern."
+  },
+  {
+    "frage": "Was kennzeichnet eine summative Evaluation besonders?",
+    "a": "Sie begleitet die Entwicklung laufend.",
+    "b": "Sie basiert ausschließlich auf qualitativen Daten.",
+    "c": "Sie dient primär der Optimierung einzelner Entwürfe.",
+    "d": "Sie liefert eher eine globale zusammenfassende Bewertung eines bestehenden Programms.",
+    "richtig": "d",
+    "begruendung": "AK-Falle: Genau diese globale Bewertung gehört zur summativen, nicht zur formativen Evaluation. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Eine Gesundheitskampagne befindet sich noch in Entwicklung. Verschiedene Entwürfe werden getestet und verändert. Welche Evaluationsform liegt vor?",
+    "a": "Formative Evaluation",
+    "b": "Summative Evaluation",
+    "c": "Metaevaluation",
+    "d": "Fremdevaluation",
+    "richtig": "a",
+    "begruendung": "Die Intervention wird mithilfe der Ergebnisse weiterentwickelt."
+  },
+  {
+    "frage": "Welche Datentypen werden bei formativen Evaluationen typischerweise genutzt?",
+    "a": "Ausschließlich quantitative Daten",
+    "b": "Ausschließlich qualitative Daten",
+    "c": "Qualitative und quantitative Daten",
+    "d": "Ausschließlich Routinedaten",
+    "richtig": "c",
+    "begruendung": "Formative Evaluation kann beide Arten kombinieren. Summative Evaluation basiert typischerweise eher auf quantitativen Daten. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Was steht bei einer Evaluation vor der Erprobung eines Programms besonders im Vordergrund?",
+    "a": "Kosten-Nutzen-Verhältnis der abgeschlossenen Maßnahme",
+    "b": "Langfristige Erfolgsbewertung",
+    "c": "Antizipatorische bzw. prospektive Einschätzung des Wirkungspotenzials",
+    "d": "Metaevaluation",
+    "richtig": "c",
+    "begruendung": "Antizipatorisch = vorausschauend."
+  },
+  {
+    "frage": "Welche Evaluationsform ist besonders mit Implementationsforschung und Prozessevaluation verbunden?",
+    "a": "Evaluation der Programmdurchführung",
+    "b": "Evaluation der Programmkonzeption",
+    "c": "Programmeffizienz",
+    "d": "Metaevaluation",
+    "richtig": "a",
+    "begruendung": "Dabei wird untersucht, wie das Programm tatsächlich umgesetzt wird. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Bei welcher zeitlichen Evaluationsform steht besonders das Verhältnis von Kosten und Nutzen im Mittelpunkt?",
+    "a": "Evaluation der Programmkonzeption",
+    "b": "Formative Evaluation",
+    "c": "Evaluation der Programmdurchführung",
+    "d": "Evaluation der Programmeffizienz",
+    "richtig": "d",
+    "begruendung": "Hierzu gehören z. B. Kosten-Nutzen- und Kosten-Effektivitätsanalysen. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Welche Kombination enthält ausschließlich die vier übergeordneten DeGEval-Kategorien?",
+    "a": "Nützlichkeit – Objektivität – Transparenz – Fairness",
+    "b": "Nützlichkeit – Durchführbarkeit – Fairness – Genauigkeit",
+    "c": "Reliabilität – Validität – Fairness – Objektivität",
+    "d": "Nützlichkeit – Effizienz – Transparenz – Genauigkeit",
+    "richtig": "b",
+    "begruendung": "AK-Falle: Transparenz und Objektivität sind keine eigenen vier Oberkategorien. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Welches Qualitätskriterium fragt besonders danach, ob die Evaluation den Informationsbedarf der Nutzenden erfüllt?",
+    "a": "Nützlichkeit",
+    "b": "Fairness",
+    "c": "Genauigkeit",
+    "d": "Durchführbarkeit",
+    "richtig": "a",
+    "begruendung": "Nützlichkeit beantwortet, ob die Ergebnisse für die Informationsbedürfnisse der vorgesehenen Nutzenden brauchbar sind."
+  },
+  {
+    "frage": "Zeit, Geld und Material sollen bei einer Evaluation möglichst ökonomisch eingesetzt werden. Welches Kriterium ist angesprochen?",
+    "a": "Genauigkeit",
+    "b": "Fairness",
+    "c": "Durchführbarkeit",
+    "d": "Nützlichkeit",
+    "richtig": "c",
+    "begruendung": "Evaluationen finden meist unter realen Bedingungen und begrenzten Ressourcen statt."
+  },
+  {
+    "frage": "Datenschutz, Schutz individueller Rechte und Offenlegung von Interessenkonflikten gehören vor allem zu:",
+    "a": "Genauigkeit",
+    "b": "Fairness",
+    "c": "Durchführbarkeit",
+    "d": "Nützlichkeit",
+    "richtig": "b",
+    "begruendung": "Fairness regelt den fairen, rechtlich und ethisch angemessenen Umgang mit allen Beteiligten und Betroffenen."
+  },
+  {
+    "frage": "Eine präzise Beschreibung des Evaluationsgegenstandes und eine fundierte Dokumentation betreffen besonders:",
+    "a": "Nützlichkeit",
+    "b": "Durchführbarkeit",
+    "c": "Fairness",
+    "d": "Genauigkeit",
+    "richtig": "d",
+    "begruendung": "Merker: Nützlich = brauchbar; Durchführbar = machbar; Fair = korrekt mit Menschen umgehen; Genau = gültige präzise Ergebnisse. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Welche Aussage zu Transparenz ist richtig?",
+    "a": "Transparenz gehört nicht zur wissenschaftlichen Evaluation.",
+    "b": "Transparenz ist das fünfte DeGEval-Hauptkriterium.",
+    "c": "Transparenz ersetzt das Kriterium Genauigkeit.",
+    "d": "Transparenz ist wichtig, aber keine der vier übergeordneten DeGEval-Kategorien.",
+    "richtig": "d",
+    "begruendung": "AK-Falle: Genau darauf zielte Aufgabe 27."
+  },
+  {
+    "frage": "Eine Mitarbeiterin evaluiert ein Programm ihrer eigenen Institution. Welche Perspektive liegt vor?",
+    "a": "Fremdevaluation",
+    "b": "Selbstevaluation",
+    "c": "Externe Evaluation",
+    "d": "Metaevaluation",
+    "richtig": "b",
+    "begruendung": "Entscheidend ist hier, wer die Evaluation durchführt."
+  },
+  {
+    "frage": "Was ist ein typischer Vorteil einer Fremdevaluation?",
+    "a": "Externe Fachleute sind meist neutraler und objektiver.",
+    "b": "Externe Fachleute kennen interne Strukturen grundsätzlich besser.",
+    "c": "Fremdevaluation eignet sich ausschließlich für formative Evaluationen.",
+    "d": "Sie benötigt keine Evaluationsziele.",
+    "richtig": "a",
+    "begruendung": "Externe Evaluierende bringen oft eine größere Distanz und Unabhängigkeit zum Programm mit."
+  },
+  {
+    "frage": "Eine Institution setzt sich selbst Ziele und möchte anschließend überprüfen, ob diese erreicht wurden. Es handelt sich um:",
+    "a": "Fremdevaluation",
+    "b": "Externe Evaluation",
+    "c": "Interne Evaluation",
+    "d": "Metaevaluation",
+    "richtig": "c",
+    "begruendung": "Bei einer internen Evaluation werden die Evaluationsziele von der durchführenden Institution selbst festgelegt."
+  },
+  {
+    "frage": "Wann spricht der Studienbrief von einer externen Evaluation?",
+    "a": "Wenn externe Personen Daten erheben",
+    "b": "Wenn Evaluationsziele von einer übergeordneten externen Stelle vorgegeben werden",
+    "c": "Wenn nur externe Stakeholder teilnehmen",
+    "d": "Wenn Ergebnisse veröffentlicht werden",
+    "richtig": "b",
+    "begruendung": "AK-Falle: Selbst/Fremd = Wer evaluiert? Intern/Extern = Wer legt die Ziele fest? SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Was sind Stakeholder?",
+    "a": "Ausschließlich Auftraggebende einer Evaluation",
+    "b": "Ausschließlich Teilnehmende einer Intervention",
+    "c": "Nur Personen, die eine Evaluation finanzieren",
+    "d": "Alle Personen und Interessengruppen, die am Prozess beteiligt oder davon betroffen sind",
+    "richtig": "d",
+    "begruendung": "Stakeholder umfassen alle relevanten Interessengruppen im Zusammenhang mit dem Programm und der Evaluation."
+  },
+  {
+    "frage": "Warum können Stakeholder für eine Evaluation problematisch werden?",
+    "a": "Sie dürfen nicht in Evaluationsprojekte einbezogen werden.",
+    "b": "Sie verfälschen grundsätzlich alle Ergebnisse.",
+    "c": "Ihre Interessen können voneinander abweichen oder miteinander in Konflikt stehen.",
+    "d": "Stakeholder verfolgen immer dieselben Ziele.",
+    "richtig": "c",
+    "begruendung": "Begründung: Fehlende Akzeptanz wichtiger Stakeholder kann sogar ein Evaluationsprojekt gefährden. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Welche Reihenfolge des Evaluationsprozesses ist richtig?",
+    "a": "Initiierung → Konzeption → Planung → Realisierung → Abschluss",
+    "b": "Konzeption → Initiierung → Realisierung → Planung → Abschluss",
+    "c": "Initiierung → Planung → Konzeption → Abschluss → Realisierung",
+    "d": "Planung → Konzeption → Initiierung → Realisierung → Abschluss",
+    "richtig": "a",
+    "begruendung": "AK-Falle: Das Modell umfasst fünf, nicht drei Phasen. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Was wird besonders in der Initiierungsphase geklärt?",
+    "a": "Daten werden ausgewertet.",
+    "b": "Der Abschlussbericht wird verfasst.",
+    "c": "Evaluationsprojekt, Finanzierung und Ziele werden geklärt.",
+    "d": "Ergebnisse werden publiziert.",
+    "richtig": "c",
+    "begruendung": "In der Initiierungsphase werden Anlass, Rahmenbedingungen, Finanzierung und grundlegende Ziele geklärt."
+  },
+  {
+    "frage": "Was ist der Unterschied zwischen Interventions- und Evaluationsziel?",
+    "a": "Interventionsziel = Was soll die Maßnahme erreichen? Evaluationsziel = Was soll die Evaluation bewerten?",
+    "b": "Interventionsziel = Was soll bewertet werden? Evaluationsziel = Was soll die Maßnahme erreichen?",
+    "c": "Beide Begriffe bedeuten dasselbe.",
+    "d": "Evaluationsziele werden erst nach der Datenerhebung formuliert.",
+    "richtig": "a",
+    "begruendung": "AK-Falle: Die beiden Ziele unbedingt auseinanderhalten."
+  },
+  {
+    "frage": "Eine Evaluation soll wissenschaftliche Erkenntnisse über den Zusammenhang zwischen Intervention und Wirkung liefern. Welches Ziel liegt vor?",
+    "a": "Kontrollziel",
+    "b": "Erkenntnisziel",
+    "c": "Legitimationsziel",
+    "d": "Entscheidungsziel",
+    "richtig": "b",
+    "begruendung": "Erkenntnisziele zielen auf das Gewinnen verallgemeinerbarer wissenschaftlicher Erkenntnisse über Wirkzusammenhänge."
+  },
+  {
+    "frage": "Stärken einer Intervention sollen ausgebaut und Schwächen reduziert werden. Welches Evaluationsziel ist gemeint?",
+    "a": "Erkenntnisziel",
+    "b": "Kontrollziel",
+    "c": "Entscheidungsziel",
+    "d": "Optimierungsziel",
+    "richtig": "d",
+    "begruendung": "Optimierungsziele dienen der gezielten Verbesserung und Weiterentwicklung einer Maßnahme."
+  },
+  {
+    "frage": "Es soll geprüft werden, ob eine Maßnahme korrekt umgesetzt wird und die erwarteten Wirkungen erreicht. Welches Ziel ist das?",
+    "a": "Erkenntnisziel",
+    "b": "Legitimationsziel",
+    "c": "Optimierungsziel",
+    "d": "Kontrollziel",
+    "richtig": "d",
+    "begruendung": "Kontrollziele prüfen die planmäßige Durchführung und das Erreichen angestrebter Ziele bzw. Wirkungen."
+  },
+  {
+    "frage": "Die Evaluation soll klären, ob eine Intervention zukünftig weiterfinanziert und auf andere Standorte ausgeweitet werden soll. Welches Ziel liegt vor?",
+    "a": "Kontrollziel",
+    "b": "Erkenntnisziel",
+    "c": "Entscheidungsziel",
+    "d": "Optimierungsziel",
+    "richtig": "c",
+    "begruendung": "Entscheidungsziele unterstützen konkrete Entscheidungen über Fortführung, Änderung, Ausweitung oder Beendigung."
+  },
+  {
+    "frage": "Evaluationsergebnisse sollen gegenüber einem Kostenträger zeigen, dass weitere Fördergelder gerechtfertigt sind. Dies ist ein:",
+    "a": "Legitimationsziel",
+    "b": "Optimierungsziel",
+    "c": "Kontrollziel",
+    "d": "Erkenntnisziel",
+    "richtig": "a",
+    "begruendung": "Merker: Erkennen – Optimieren – Kontrollieren – Entscheiden – Legitimieren. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Warum müssen Grobziele einer Evaluation in Feinziele überführt werden?",
+    "a": "Damit keine Daten erhoben werden müssen",
+    "b": "Damit eindeutige, abgegrenzte und messbare Evaluationsfragen entstehen",
+    "c": "Damit ausschließlich qualitative Forschung möglich wird",
+    "d": "Damit Stakeholder keine Rolle mehr spielen",
+    "richtig": "b",
+    "begruendung": "Operationalisierung = festlegen, wie ein theoretisches Merkmal konkret gemessen wird."
+  },
+  {
+    "frage": "Welches Trio bildet das magische Dreieck des Projektmanagements?",
+    "a": "Zeit – Kosten – Qualität",
+    "b": "Zeit – Validität – Fairness",
+    "c": "Kosten – Nützlichkeit – Genauigkeit",
+    "d": "Qualität – Stakeholder – Objektivität",
+    "richtig": "a",
+    "begruendung": "Begründung: Eine Veränderung eines Faktors beeinflusst meist mindestens einen der anderen."
+  },
+  {
+    "frage": "Was gehört besonders zur Planungsphase?",
+    "a": "Abschlussbericht und Publikation",
+    "b": "Evaluationsfragen/Hypothesen, Untersuchungsdesign, Stichprobe und Messinstrumente",
+    "c": "Identifikation eines möglichen Evaluationsauftrags",
+    "d": "Ausschließliche Interpretation der Ergebnisse",
+    "richtig": "b",
+    "begruendung": "In der Planungsphase werden das methodische Vorgehen, Design, Instrumente und Abläufe konkret festgelegt."
+  },
+  {
+    "frage": "Eine theoretisch wirksame Ernährungskampagne wird dadurch abgeschwächt, dass die Betriebskantine weiterhin fast nur ungesundes Essen anbietet. Wie nennt man dieses Problem?",
+    "a": "Ego-Depletion",
+    "b": "Metaevaluation",
+    "c": "horizontale Kohärenz",
+    "d": "Wirkfaktorverdeckung",
+    "richtig": "d",
+    "begruendung": "Wirkfaktorverdeckung = ein anderer Einfluss überlagert die eigentliche Wirkung einer Intervention."
+  },
+  {
+    "frage": "Was bezeichnet eine Metaevaluation?",
+    "a": "Eine formative Evaluation während der Programmentwicklung",
+    "b": "Eine abschließende Bewertung ausschließlich der Programmkosten",
+    "c": "Die vergleichende Bewertung von Evaluationen mit ähnlichen Komponenten",
+    "d": "Eine interne Bewertung durch Stakeholder",
+    "richtig": "c",
+    "begruendung": "AK-Falle: Evaluation → bewertet eine Maßnahme. Metaevaluation → bewertet/vergleicht Evaluationen. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Was umfasst Qualitätssicherung laut Studienbrief?",
+    "a": "Ausschließlich die Messung bestehender Qualität",
+    "b": "Ausschließlich die Verbesserung bereits schlechter Maßnahmen",
+    "c": "Maßnahmen zur Messung und Verbesserung von Qualität",
+    "d": "Nur die Kontrolle von Kosten und Zeit",
+    "richtig": "c",
+    "begruendung": "Begründung: Qualitätssicherung soll gewünschte Qualitätskriterien und Ziele tatsächlich erreichbar machen. Sie überschneidet sich deshalb mit Evaluation. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Welche Aussage zur Beziehung zwischen Evaluation und Qualitätssicherung ist richtig?",
+    "a": "Beide Begriffe sind vollständig identisch.",
+    "b": "Qualitätssicherung findet nur nach einer Evaluation statt.",
+    "c": "Evaluation hat mit Qualitätssicherung nichts zu tun.",
+    "d": "Zwischen Evaluation und Qualitätssicherung bestehen Überschneidungen.",
+    "richtig": "d",
+    "begruendung": "AK-Falle: Nicht gleichsetzen – aber auch nicht als völlig getrennte Bereiche verstehen. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Welche drei Anforderungen muss ein Evaluationsprojekt laut Döring miteinander verbinden?",
+    "a": "Nützlichkeit, Validität und Objektivität",
+    "b": "Forschung, Therapie und Prävention",
+    "c": "Wissenschaftliche Standards, Projektmanagement und eine realistische Balance zwischen wissenschaftlichem Ideal und Ressourcen",
+    "d": "Kosten, Wirksamkeit und Replikation",
+    "richtig": "c",
+    "begruendung": "Begründung: Evaluation ist zugleich wissenschaftliches Forschungsprojekt und praktisches Projekt mit begrenzter Zeit und Ressourcen. SB2_K5-Evaluation.pdf AK-Falle: Genau deshalb wird wissenschaftliche Perfektion nicht einfach über Ressourcen gestellt."
+  },
+  {
+    "frage": "Was gehört in ein Evaluationskonzept?",
+    "a": "Nur Forschungsfrage und Stichprobe",
+    "b": "Nur Zeit- und Kostenplan",
+    "c": "Ausschließlich Datenerhebung und Statistik",
+    "d": "Unter anderem Ziele, Forschungsfragen/Hypothesen, Untersuchungsplanung, Projektmanagement, Datenauswertung, Berichte und Evaluationsnutzung",
+    "richtig": "d",
+    "begruendung": "Begründung: Das Evaluationskonzept ist deutlich umfassender als nur das Forschungsdesign. Auch die Metaevaluation kann bereits darin vorgesehen werden. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Wann werden die vier Kriterien Nützlichkeit, Durchführbarkeit, Fairness und Genauigkeit bereits ausdrücklich überprüft?",
+    "a": "Erst nach Veröffentlichung der Ergebnisse",
+    "b": "Ausschließlich während der Datenerhebung",
+    "c": "Bereits bei der Erstellung des Evaluationskonzeptes",
+    "d": "Erst bei einer Metaevaluation",
+    "richtig": "c",
+    "begruendung": "Begründung: Die vier Standards begleiten nicht nur die Abschlussbewertung, sondern werden schon in der Konzeptionsphase berücksichtigt. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Was ist Projektcontrolling im Evaluationsprozess?",
+    "a": "Die statistische Kontrolle von Störvariablen",
+    "b": "Eine Form der summativen Evaluation",
+    "c": "Die fortlaufende Kontrolle von Projektzielen und -plänen durch Soll-Ist-Abgleiche",
+    "d": "Die abschließende Kosten-Nutzen-Analyse",
+    "richtig": "c",
+    "begruendung": "Begründung: Damit können Probleme früh erkannt und korrigiert werden. Das Projektcontrolling gehört zur Projektmanagementperspektive. SB2_K5-Evaluation.pdf AK-Falle: Projektcontrolling ≠ Wirkungsevaluation."
+  },
+  {
+    "frage": "Was soll am Ende der Datenanalyse einer Evaluation möglichst entstehen?",
+    "a": "Eine möglichst große Anzahl neuer Forschungsfragen",
+    "b": "Mehrere widersprüchliche Ergebnisse ohne Bewertung",
+    "c": "Ein konsistentes Gesamtergebnis, aus dem Empfehlungen abgeleitet werden können",
+    "d": "Nur ein statistischer Signifikanzwert",
+    "richtig": "c",
+    "begruendung": "Begründung: Anders als in reiner Grundlagenforschung soll Evaluation besonders stark auf praktisch nutzbare Schlussfolgerungen hinauslaufen. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Welche Anforderung gilt für die Kommunikation von Evaluationsergebnissen in der Abschlussphase?",
+    "a": "Sie sollte möglichst viele Fachbegriffe enthalten.",
+    "b": "Ergebnisse sollten nur den Auftraggebenden zugänglich sein.",
+    "c": "Negative Ergebnisse sollten möglichst nicht veröffentlicht werden.",
+    "d": "Ergebnisse sollen zielgruppenorientiert, verständlich und unter Beachtung von Genauigkeit und Fairness kommuniziert werden.",
+    "richtig": "d",
+    "begruendung": "Begründung: Datenschutz und verständliche Darstellung bleiben auch am Ende zentrale Anforderungen. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Worauf sollte bei der praktischen Nutzung von Evaluationsergebnissen ausdrücklich hingewiesen werden?",
+    "a": "Nur auf statistisch signifikante Ergebnisse",
+    "b": "Ausschließlich auf die Finanzierung des Projekts",
+    "c": "Auf mögliche Störfaktoren sowie Fehl-, Über- und Unterinterpretationen",
+    "d": "Nur auf die Interessen der Auftraggebenden",
+    "richtig": "c",
+    "begruendung": "Begründung: Ergebnisse dürfen nicht stärker interpretiert werden, als es die Daten zulassen. SB2_K5-Evaluation.pdf"
+  },
+  {
+    "frage": "Welche beiden Aspekte schließen sich laut Studienbrief an die eigentliche Abschlussphase zusätzlich an?",
+    "a": "Randomisierung und Verblindung",
+    "b": "formative und summative Evaluation",
+    "c": "Selbst- und Fremdevaluation",
+    "d": "Publikation/Verbreitung der Ergebnisse und Metaevaluation",
+    "richtig": "d",
+    "begruendung": "Begründung: Dadurch soll Wissen verbreitet und aus mehreren Evaluationen gemeinsam gelernt werden. SB2_K5-Evaluation.pdf"
+  } 
+];
+
+    let currentQuestionIndex = 0;
+    let score = 0; 
+    let totalPossiblePoints = 0; 
+    let userAnswers = {};
+
+    function startQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        totalPossiblePoints = 0;
+        userAnswers = {};
+
+        questions.forEach((q, index) => {
+            const correctArr = q.richtig.split(',').map(s => s.trim().toLowerCase());
+            totalPossiblePoints += correctArr.length;
+        });
+
+        document.getElementById('startScreen').classList.remove('active');
+        document.getElementById('quizScreen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        const q = questions[currentQuestionIndex];
+        
+        document.getElementById('questionCounter').innerText = `Frage ${currentQuestionIndex + 1} / ${questions.length}`;
+        document.getElementById('questionText').innerText = q.frage;
+
+        const optionsList = document.getElementById('optionsList');
+        const optionsKeys = ['a', 'b', 'c', 'd', 'e'];
+
+        optionsKeys.forEach(key => {
+            if (q[key]) {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = `${key.toUpperCase()}) ${q[key]}`;
+                btn.dataset.key = key;
+                btn.onclick = () => toggleOption(btn);
+                optionsList.appendChild(btn);
+            }
+        });
+
+        updateProgress();
+    }
+
+    function toggleOption(btn) {
+        if (btn.disabled) return;
+        btn.classList.toggle('selected');
+    }
+
+    function resetState() {
+        const optionsList = document.getElementById('optionsList');
+        optionsList.innerHTML = '';
+        const explanationBox = document.getElementById('explanationBox');
+        explanationBox.classList.remove('show');
+        explanationBox.innerText = '';
+        const actionBtn = document.getElementById('actionBtn');
+        actionBtn.innerText = 'Antworten prüfen';
+        actionBtn.onclick = handleAction;
+    }
+
+    function handleAction() {
+        const actionBtn = document.getElementById('actionBtn');
+        const q = questions[currentQuestionIndex];
+        const selectedButtons = document.querySelectorAll('.option-btn.selected');
+        
+        if (selectedButtons.length === 0) {
+            alert('Bitte wähle mindestens eine Option aus.');
+            return;
+        }
+
+        const correctArr = q.richtig.split(',').map(s => s.trim().toLowerCase());
+        const optionButtons = document.querySelectorAll('.option-btn');
+
+        optionButtons.forEach(btn => {
+            btn.disabled = true;
+            const key = btn.dataset.key;
+            const isSelected = btn.classList.contains('selected');
+            const isCorrect = correctArr.includes(key);
+
+            if (isCorrect) {
+                btn.classList.add('correct-ans');
+                if (isSelected) {
+                    score += 1;
+                }
+            } else {
+                if (isSelected) {
+                    btn.classList.add('wrong-ans');
+                }
+            }
+        });
+
+        const explanationBox = document.getElementById('explanationBox');
+        explanationBox.innerText = "Begründung: " + q.begruendung;
+        explanationBox.classList.add('show');
+
+        actionBtn.innerText = 'Nächste Frage';
+        actionBtn.onclick = nextQuestion;
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function updateProgress() {
+        const progressPercent = ((currentQuestionIndex) / questions.length) * 100;
+        document.getElementById('progressFill').style.width = `${progressPercent}%`;
+    }
+
+    function showResults() {
+        document.getElementById('quizScreen').classList.remove('active');
+        document.getElementById('resultScreen').classList.add('active');
+        document.getElementById('progressFill').style.width = '100%';
+
+        const percentage = totalPossiblePoints > 0 ? Math.round((score / totalPossiblePoints) * 100) : 0;
+
+        document.getElementById('resultScore').innerText = `${percentage}%`;
+
+        const statusEl = document.getElementById('resultStatus');
+        const detailsEl = document.getElementById('resultDetails');
+
+        if (percentage >= 75) {
+            statusEl.innerText = "Bestanden!";
+            statusEl.className = "result-status passed";
+        } else {
+            statusEl.innerText = "Nicht bestanden";
+            statusEl.className = "result-status failed";
+        }
+
+        detailsEl.innerText = `Du hast ${score} von ${totalPossiblePoints} möglichen Antwort-Punkten richtig erreicht.`;
+    }
+
+    function restartQuiz() {
+        document.getElementById('resultScreen').classList.remove('active');
+        document.getElementById('startScreen').classList.add('active');
+    }
+
+    // Glitzer-Sparkle-Effekt beim Tippen
+    const sparkles = ['✨', '💖', '✦', '🌸', '⭐'];
+    document.addEventListener('pointerdown', (e) => {
+        const el = document.createElement('span');
+        el.className = 'tap-sparkle';
+        el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+        el.style.left = e.clientX + 'px';
+        el.style.top = e.clientY + 'px';
+        const dx = (Math.random() - 0.5) * 44;
+        el.style.setProperty('--dx', dx + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 760);
+    }, { passive: true });
+</script>
+
+</body>
+</html>

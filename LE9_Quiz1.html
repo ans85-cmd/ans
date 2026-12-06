@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J]L[M • Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pink-light: #fff0f7;
+            --panel-bg: rgba(255, 255, 255, 0.9);
+            --barbie-hot: #ec4899;
+            --barbie-deep: #be185d;
+            --barbie-neon: #ff2a9d;
+            --accent-gold: #d97706;
+            --gold-shine: #fde047;
+            --border-pink: rgba(236, 72, 153, 0.28);
+            --text-dark: #3b0724;
+            --text-muted: #703b58;
+
+            --correct-bg: #ecfdf5;
+            --correct-border: #10b981;
+            --correct-text: #065f46;
+
+            --wrong-bg: #fff1f2;
+            --wrong-border: #f43f5e;
+            --wrong-text: #9f1239;
+
+            --radius-lg: 24px;
+            --radius-md: 14px;
+            --shadow-barbie:
+                0 20px 45px -12px rgba(219, 39, 119, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.85) inset,
+                0 8px 20px -6px rgba(244, 114, 182, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-pink-light);
+            color: var(--text-dark);
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 64px 14px 20px;
+            position: relative;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(255, 42, 157, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 18%, rgba(253, 224, 71, 0.25) 0%, transparent 42%),
+                radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.24) 0%, transparent 50%),
+                linear-gradient(160deg, #fff5fa 0%, #ffe0f0 50%, #f9e2ff 100%);
+            background-attachment: fixed;
+        }
+
+        /* Animierte Glitzer-Schimmer Schicht im Hintergrund */
+        .glitter-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(2px 2px at 15% 25%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2.5px 2.5px at 38% 12%, rgba(253, 224, 71, 0.9), transparent),
+                radial-gradient(2px 2px at 72% 28%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(3px 3px at 84% 62%, rgba(255, 105, 180, 0.7), transparent),
+                radial-gradient(2px 2px at 22% 74%, rgba(253, 224, 71, 0.85), transparent),
+                radial-gradient(2.5px 2.5px at 61% 85%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2px 2px at 90% 88%, rgba(255, 255, 255, 0.85), transparent);
+            background-size: 260px 260px;
+            animation: sparkleDrift 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparkleDrift {
+            0% {
+                opacity: 0.55;
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.65;
+                transform: translateY(-10px) scale(1.03);
+            }
+        }
+
+        /* Tap-Sparkle Effekt bei Berührung */
+        .tap-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.15rem;
+            transform: translate(-50%, -50%) scale(0.4);
+            animation: popSparkle 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            text-shadow: 0 0 10px rgba(255, 42, 157, 0.7);
+        }
+
+        @keyframes popSparkle {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            60% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 26px)) scale(1.25) rotate(25deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 42px)) scale(0.6) rotate(45deg);
+            }
+        }
+
+        /* Fixer Zurück-Button im Barbie-Style */
+        .fixed-back-btn {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(236, 72, 153, 0.35);
+            color: var(--barbie-deep);
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.18);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000;
+        }
+
+        .fixed-back-btn:hover, .fixed-back-btn:active {
+            background: linear-gradient(135deg, #ff4da6, #db2777);
+            border-color: transparent;
+            color: #ffffff;
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 540px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.92);
+            box-shadow: var(--shadow-barbie);
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Glänzende Barbie-Top-Leiste */
+        .app-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff2a9d, #fde047, #ec4899, #f472b6, #fde047, #ff2a9d);
+            background-size: 200% 100%;
+            animation: rainbowBar 5s linear infinite;
+        }
+
+        @keyframes rainbowBar {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 22px;
+            border-bottom: 1.5px solid rgba(236, 72, 153, 0.18);
+            padding-bottom: 18px;
+            position: relative;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 8px;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.45);
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 14px rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 0 24px rgba(253, 224, 71, 0.75), 0 0 14px rgba(255, 42, 157, 0.6); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.45rem;
+            background: linear-gradient(135deg, #be185d 0%, #ff2a9d 55%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ffe4f2;
+            border-radius: 999px;
+            margin-top: 16px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(190, 24, 93, 0.15);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff2a9d, #ec4899, #facc15);
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .question-meta {
+            font-size: 0.74rem;
+            color: var(--barbie-hot);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+        }
+
+        .question-text {
+            font-size: 1.04rem;
+            margin-bottom: 20px;
+            line-height: 1.55;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 22px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #fff4f9 100%);
+            border: 1.5px solid rgba(236, 72, 153, 0.26);
+            color: var(--text-dark);
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            text-align: left;
+            font-size: 0.92rem;
+            font-weight: 500;
+            line-height: 1.5;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.08);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--barbie-neon);
+            background: #fff0f7;
+            transform: translateY(-1px) scale(1.005);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #ffe4f2 0%, #ffd1e8 100%);
+            border-color: var(--barbie-neon);
+            box-shadow: 0 0 0 2px rgba(255, 42, 157, 0.25), 0 6px 14px rgba(236, 72, 153, 0.18);
+            color: var(--barbie-deep);
+            font-weight: 700;
+        }
+
+        .option-btn.correct-ans {
+            background: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+            color: var(--correct-text) !important;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+        }
+
+        .option-btn.wrong-ans {
+            background: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+            color: var(--wrong-text) !important;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.18);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .cyber-btn {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            min-height: 50px;
+            background: linear-gradient(135deg, #ff4da6 0%, #db2777 60%, #be185d 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            box-shadow: 0 10px 22px -6px rgba(219, 39, 119, 0.45);
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .cyber-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.55s ease;
+        }
+
+        .cyber-btn:hover::after, .cyber-btn:active::after {
+            left: 140%;
+        }
+
+        .cyber-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 14px 26px -6px rgba(219, 39, 119, 0.55);
+        }
+
+        .cyber-btn:active {
+            transform: scale(0.97);
+        }
+
+        .explanation {
+            font-size: 0.88rem;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            color: #78350f;
+            font-weight: 500;
+            line-height: 1.55;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.1);
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .result-score {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 3.5rem;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #be185d, #ff2a9d, #d97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .result-status {
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .passed {
+            color: #059669;
+        }
+
+        .failed {
+            color: #e11d48;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Glitzer-Hintergrund -->
+<div class="glitter-layer" aria-hidden="true"></div>
+
+<a href="LE_index.html" class="fixed-back-btn">
+    <span>←</span> J]L[M - HOME
+</a>
+
+<div class="app-container">
+    <header>
+        <div style="display: flex; justify-content: center; margin-bottom: 6px;">
+            <div class="logo-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="66" height="66">
+                  <defs>
+                    <linearGradient id="barbieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ff4da6" />
+                      <stop offset="55%" stop-color="#db2777" />
+                      <stop offset="100%" stop-color="#9d174d" />
+                    </linearGradient>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fef08a" />
+                      <stop offset="100%" stop-color="#f59e0b" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="100" cy="100" r="88" fill="url(#barbieGrad)" />
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+                  <g transform="translate(100, 105)">
+                    <path d="M -55 -25 C -35 -30, -10 -20, 0 -10 L 0 35 C -10 25, -35 15, -55 20 Z" fill="#fff5fa" opacity="0.92"/>
+                    <path d="M 55 -25 C 35 -30, 10 -20, 0 -10 L 0 35 C 10 25, 35 15, 55 20 Z" fill="#fff5fa" opacity="0.92"/>
+                    <line x1="0" y1="-10" x2="0" y2="35" stroke="#f9a8d4" stroke-width="2"/>
+                  </g>
+                  <circle cx="70" cy="65" r="3" fill="#fef08a" opacity="0.85"/>
+                  <circle cx="100" cy="55" r="3.5" fill="#fef08a"/>
+                  <circle cx="130" cy="65" r="3" fill="#fef08a" opacity="0.85"/>
+                  <line x1="70" y1="65" x2="100" y2="55" stroke="#fef08a" stroke-width="1.5" opacity="0.55"/>
+                  <line x1="100" y1="55" x2="130" y2="65" stroke="#fef08a" stroke-width="1.5" opacity="0.55"/>
+                  <text x="100" y="118" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-size="52" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle">J</text>
+                </svg>
+            </div>
+        </div>
+        <h1>✨ Quiz ✨</h1>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <div id="startScreen" class="screen active">
+        <div class="question-text" style="text-align: center; margin-top: 10px;">
+            Bereit für deine Lernsession?<br><span style="color: var(--barbie-deep); font-weight: 800;">Lerneinheit</span>
+        </div>
+        <p style="font-size: 0.88rem; text-align: center; margin-bottom: 26px; color: var(--text-muted); line-height: 1.55;">
+            Bestanden ab 75% korrekten Antworten.
+        </p>
+        <button class="cyber-btn" onclick="startQuiz()">Lernen starten</button>
+    </div>
+
+    <div id="quizScreen" class="screen">
+        <div class="question-meta" id="questionCounter">Frage 1 / 30</div>
+        <div class="question-text" id="questionText">Lade Frage...</div>
+        <div class="options-list" id="optionsList"></div>
+        <div class="explanation" id="explanationBox"></div>
+        <button class="cyber-btn" id="actionBtn" onclick="handleAction()">Antworten prüfen</button>
+    </div>
+
+    <div id="resultScreen" class="screen">
+        <div class="result-box">
+            <h2 style="color: var(--text-dark); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.65rem; font-weight: 800;">Auswertung</h2>
+            <div class="result-score" id="resultScore">0%</div>
+            <div class="result-status" id="resultStatus">Status</div>
+            <p id="resultDetails" style="font-size: 0.92rem; margin-bottom: 25px; color: var(--text-muted); line-height: 1.55;"></p>
+            <button class="cyber-btn" onclick="restartQuiz()">Nochmal lernen</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+  {
+    "frage": "Was steht bei einer situationsbezogenen Stresskonzeption im Mittelpunkt?",
+    "a": "Die subjektive Bewertung eigener Ressourcen",
+    "b": "Der Stressor als äußere Anforderung bzw. Input",
+    "c": "Die körperliche Reaktion auf einen Stressor",
+    "d": "Die Wirksamkeit einer Copingstrategie",
+    "richtig": "b",
+    "begruendung": "Situationsbezogene Ansätze verstehen Stress als Input. Im Mittelpunkt stehen äußere Anforderungen bzw. Stressoren. SB1_K7-Stress.pdf AK-Falle: Situation = Input, Reaktion = Output."
+  },
+  {
+    "frage": "Welche Aussage beschreibt eine reaktionsbezogene Stresskonzeption?",
+    "a": "Stress entsteht ausschließlich durch subjektive Bewertung.",
+    "b": "Stress ist gleichbedeutend mit Ressourcenverlust.",
+    "c": "Stress bezeichnet äußere Anforderungen.",
+    "d": "Stress wird als Reaktion des Organismus auf eine Belastung verstanden.",
+    "richtig": "d",
+    "begruendung": "Hier ist nicht der Stressor selbst „Stress“, sondern die körperliche bzw. psychische Reaktion darauf."
+  },
+  {
+    "frage": "Was kennzeichnet die relationale Stresskonzeption?",
+    "a": "Stress entsteht aus der Wechselwirkung zwischen Person und Umwelt.",
+    "b": "Stress ist ausschließlich eine körperliche Reaktion.",
+    "c": "Stressoren wirken bei allen Menschen gleich.",
+    "d": "Nur die objektive Intensität einer Situation entscheidet.",
+    "richtig": "a",
+    "begruendung": "Relationale Ansätze berücksichtigen, dass dieselbe Situation von verschiedenen Personen unterschiedlich bewertet werden kann."
+  },
+  {
+    "frage": "Welches Merkmal kann einen Stressor besonders belastend machen?",
+    "a": "hohe Vorhersagbarkeit",
+    "b": "eindeutige Kontrollierbarkeit",
+    "c": "Unkontrollierbarkeit",
+    "d": "geringe Intensität",
+    "richtig": "c",
+    "begruendung": "Besonders belastend sind u. a. Unkontrollierbarkeit, Unvorhersehbarkeit, Neuartigkeit und Mehrdeutigkeit. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Welche drei Dimensionen können zur Klassifikation von Stressoren herangezogen werden?",
+    "a": "zeitliche Ausdehnung – Intensität – Betroffenheit",
+    "b": "Emotion – Verhalten – Kognition",
+    "c": "Bedrohung – Verlust – Herausforderung",
+    "d": "intern – extern – relational",
+    "richtig": "a",
+    "begruendung": "Unterschieden wird z. B. akut vs. chronisch, Mikro- vs. Makrostress sowie individuelle vs. kollektive Betroffenheit."
+  },
+  {
+    "frage": "Eine langanhaltende Arbeitslosigkeit ist bezüglich der zeitlichen Ausdehnung am ehesten:",
+    "a": "akut",
+    "b": "episodisch",
+    "c": "chronisch",
+    "d": "kollektiv",
+    "richtig": "c",
+    "begruendung": "Chronische Stressoren dauern über längere Zeit an. „Kollektiv“ wäre dagegen eine Einteilung nach der Betroffenheit, nicht nach der Dauer."
+  },
+  {
+    "frage": "Welches Beispiel ist am ehesten ein Daily Hassle (alltägliche Belastung)?",
+    "a": "schwere Naturkatastrophe",
+    "b": "Tod eines nahen Angehörigen",
+    "c": "Kriegserfahrung",
+    "d": "Stau auf dem täglichen Arbeitsweg",
+    "richtig": "d",
+    "begruendung": "Daily Hassles sind kleine, wiederkehrende Alltagsbelastungen. Die anderen Beispiele sind deutlich schwerwiegendere Stressoren."
+  },
+  {
+    "frage": "Welche Aussage zu Alltagsbelastungen ist korrekt?",
+    "a": "Sie haben grundsätzlich keine gesundheitliche Bedeutung.",
+    "b": "Ihre subjektive Bewertung kann für die Gesundheit sehr bedeutsam sein.",
+    "c": "Sie sind ausschließlich physische Stressoren.",
+    "d": "Sie zählen immer zu traumatischen Ereignissen.",
+    "richtig": "b",
+    "begruendung": "Gerade häufige, subjektiv belastende Daily Hassles können stark mit psychischer und körperlicher Gesundheit zusammenhängen."
+  },
+  {
+    "frage": "Welche Aussage zu kritischen Lebensereignissen ist korrekt?",
+    "a": "Sie müssen zwingend negativ sein.",
+    "b": "Sie sind immer traumatisch.",
+    "c": "Auch positive Ereignisse können erhebliche Anpassungsleistungen erfordern.",
+    "d": "Sie sind grundsätzlich unvorhersehbar.",
+    "richtig": "c",
+    "begruendung": "Auch z. B. eine Heirat kann große Veränderungen und Anpassung erfordern, obwohl sie positiv bewertet wird."
+  },
+  {
+    "frage": "Welche Aussage trifft zu?",
+    "a": "Jedes traumatische Ereignis ist non-normativ, aber nicht jedes non-normative Ereignis ist traumatisch.",
+    "b": "Jedes non-normative Ereignis ist traumatisch.",
+    "c": "Normative Ereignisse können nie stressreich sein.",
+    "d": "Traumata zählen grundsätzlich zu normativen Ereignissen.",
+    "richtig": "a",
+    "begruendung": "Non-normative Ereignisse sind ungewöhnlich bzw. unerwartet. Für ein Trauma braucht es zusätzlich eine besonders massive Bedrohung bzw. Überforderung."
+  },
+  {
+    "frage": "Welche Reihenfolge entspricht dem GAS (General Adaptation Syndrome – Allgemeines Anpassungssyndrom) nach Selye?",
+    "a": "Widerstand → Alarm → Erschöpfung",
+    "b": "Alarm → Widerstand → Erschöpfung",
+    "c": "Alarm → Erschöpfung → Widerstand",
+    "d": "Widerstand → Erschöpfung → Alarm",
+    "richtig": "b",
+    "begruendung": "Zuerst wird Energie mobilisiert, anschließend versucht der Körper die Belastung aufrechtzuerhalten; bei dauerhafter Belastung kann schließlich Erschöpfung folgen. AK-Merker: A–W–E = Alarm – Widerstand – Erschöpfung."
+  },
+  {
+    "frage": "Was geschieht besonders in der Alarmphase?",
+    "a": "Der Organismus kehrt vollständig zum Ausgangszustand zurück.",
+    "b": "Die Ressourcen sind bereits vollständig erschöpft.",
+    "c": "Die Situation wird ausschließlich kognitiv bewertet.",
+    "d": "Der Organismus mobilisiert Energie für die Belastung.",
+    "richtig": "d",
+    "begruendung": "Die Alarmphase dient der schnellen körperlichen Vorbereitung auf die Anforderung."
+  },
+  {
+    "frage": "Was kennzeichnet die Erschöpfungsphase?",
+    "a": "Bei anhaltender Belastung sinkt die Widerstandskraft durch zunehmende Ressourcenerschöpfung.",
+    "b": "Der Organismus besitzt maximale Widerstandskraft.",
+    "c": "Es findet keine hormonelle Stressreaktion mehr statt.",
+    "d": "Stress wird ausschließlich psychisch.",
+    "richtig": "a",
+    "begruendung": "Wenn die Belastung zu lange anhält, kann die Anpassungsfähigkeit nachlassen und das Krankheitsrisiko steigen."
+  },
+  {
+    "frage": "Welche Aussage zur SAM-Achse (Sympathikus-Nebennierenmark-Achse) ist richtig?",
+    "a": "Sie führt primär zur Cortisolausschüttung.",
+    "b": "Sie löst schnell die Ausschüttung von Adrenalin und Noradrenalin aus.",
+    "c": "Sie wirkt ausschließlich über die Hypophyse.",
+    "d": "Sie ist langsamer als die HPA-Achse.",
+    "richtig": "b",
+    "begruendung": "Die SAM-Achse läuft über das autonome Nervensystem und sorgt deshalb für eine besonders schnelle Stressreaktion."
+  },
+  {
+    "frage": "Welche Substanz steht besonders mit der HPA-Achse (Hypothalamus-Hypophysen-Nebennierenrinden-Achse) in Verbindung?",
+    "a": "Cortisol",
+    "b": "Dopamin",
+    "c": "Melatonin",
+    "d": "Oxytocin",
+    "richtig": "a",
+    "begruendung": "Endprodukt der HPA-Aktivierung ist die Ausschüttung von Cortisol aus der Nebennierenrinde."
+  },
+  {
+    "frage": "Welche Reihenfolge der HPA-Achse ist korrekt?",
+    "a": "ACTH → Hypothalamus → Cortisol → CRH",
+    "b": "Cortisol → CRH → ACTH → Hypophyse",
+    "c": "Hypothalamus/CRH → Hypophyse/ACTH → Nebennierenrinde/Cortisol",
+    "d": "Sympathikus → Noradrenalin → ACTH → Cortisol",
+    "richtig": "c",
+    "begruendung": "CRH aktiviert die Hypophyse, diese setzt ACTH frei und ACTH stimuliert schließlich die Cortisolproduktion. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Was bedeutet die negative Feedbackschleife der HPA-Achse?",
+    "a": "Cortisol verstärkt dauerhaft die CRH-Freisetzung.",
+    "b": "Cortisol hemmt die weitere Produktion von CRH und ACTH.",
+    "c": "ACTH verhindert die Cortisolausschüttung.",
+    "d": "Adrenalin aktiviert Cortisol dauerhaft.",
+    "richtig": "b",
+    "begruendung": "Die Rückkopplung hilft dabei, die Stressreaktion wieder herunterzufahren."
+  },
+  {
+    "frage": "Welche Aussage ist richtig?",
+    "a": "Die SAM-Reaktion erfolgt schneller als die hormonelle HPA-Reaktion.",
+    "b": "Die HPA-Achse reagiert schneller als der Sympathikus.",
+    "c": "Beide reagieren exakt gleich schnell.",
+    "d": "Cortisol erreicht innerhalb weniger Sekunden seinen Höhepunkt.",
+    "richtig": "a",
+    "begruendung": "Die SAM-Achse arbeitet neuronal und sehr schnell; die HPA-Achse benötigt hormonelle Transport- und Reaktionsprozesse."
+  },
+  {
+    "frage": "Wann entsteht nach Lazarus Stress?",
+    "a": "Sobald objektiv ein Stressor vorhanden ist.",
+    "b": "Sobald die Herzfrequenz steigt.",
+    "c": "Nur bei tatsächlichem Ressourcenverlust.",
+    "d": "Wenn ein subjektives Ungleichgewicht zwischen Anforderungen und Bewältigungsmöglichkeiten wahrgenommen wird.",
+    "richtig": "d",
+    "begruendung": "Entscheidend ist bei Lazarus nicht die objektive Situation, sondern deren subjektive Bewertung. AFG_AK2026SoSe.pdf AK: Diese Kernaussage wurde bereits direkt geprüft."
+  },
+  {
+    "frage": "Was wird bei der primären Bewertung nach Lazarus eingeschätzt?",
+    "a": "Die vorhandenen Bewältigungsressourcen",
+    "b": "Die Erfolgsaussicht einer Copingstrategie",
+    "c": "Die Bedeutung bzw. Relevanz der Situation für die eigene Person",
+    "d": "Ausschließlich die körperliche Stressreaktion",
+    "richtig": "c",
+    "begruendung": "Primär wird gefragt: „Was bedeutet die Situation für mich?“ AK-Falle: Primär = Situation. Sekundär = Ressourcen/Bewältigung."
+  },
+  {
+    "frage": "Eine Person denkt: „Der Schaden ist bereits eingetreten.“ Welche primäre Bewertung liegt vor?",
+    "a": "Schaden/Verlust",
+    "b": "Bedrohung",
+    "c": "Herausforderung",
+    "d": "irrelevant",
+    "richtig": "a",
+    "begruendung": "Schaden/Verlust beschreibt eine bereits eingetretene Schädigung. Bedrohung bezieht sich auf eine zukünftig erwartete Schädigung."
+  },
+  {
+    "frage": "„Die Prüfung wird schwierig, aber ich könnte daran wachsen.“ Welche Bewertung liegt vor?",
+    "a": "Schaden",
+    "b": "Bedrohung",
+    "c": "neutral",
+    "d": "Herausforderung",
+    "richtig": "d",
+    "begruendung": "Bei einer Herausforderung wird die Situation zwar als anspruchsvoll, aber auch als Chance auf Erfolg oder Entwicklung gesehen."
+  },
+  {
+    "frage": "Was bedeutet Bedrohung im transaktionalen Stressmodell?",
+    "a": "Eine Schädigung ist bereits eingetreten.",
+    "b": "Eine zukünftige Schädigung wird erwartet.",
+    "c": "Die Situation ist irrelevant.",
+    "d": "Die Person bewertet ausschließlich ihre Ressourcen.",
+    "richtig": "b",
+    "begruendung": "Bedrohung ist zukunftsgerichtet; Schaden/Verlust bezieht sich auf etwas bereits Geschehenes."
+  },
+  {
+    "frage": "Was geschieht bei der sekundären Bewertung?",
+    "a": "Die Person beurteilt ihre verfügbaren Fähigkeiten und Bewältigungsressourcen.",
+    "b": "Die Situation wird erstmals als irrelevant oder relevant eingeordnet.",
+    "c": "Der Cortisolwert wird beurteilt.",
+    "d": "Die objektive Intensität des Stressors wird bestimmt.",
+    "richtig": "a",
+    "begruendung": "Sekundär lautet die Frage im Kern: „Was kann ich tun und welche Ressourcen habe ich?“"
+  },
+  {
+    "frage": "Welche Aussage zu primärer und sekundärer Bewertung ist korrekt?",
+    "a": "Sie beeinflussen sich gegenseitig und laufen nicht zwingend streng nacheinander ab.",
+    "b": "Sekundäre Bewertung findet immer zeitlich zuerst statt.",
+    "c": "Beide Prozesse sind vollkommen unabhängig voneinander.",
+    "d": "Beide beziehen sich nur auf Merkmale der Umwelt.",
+    "richtig": "a",
+    "begruendung": "„Primär“ und „sekundär“ bezeichnen die Funktion der Bewertung, nicht zwingend eine starre zeitliche Reihenfolge."
+  },
+  {
+    "frage": "Was bezeichnet Reappraisal (Neubewertung)?",
+    "a": "Die erstmalige Wahrnehmung eines Stressors",
+    "b": "Ausschließlich die Bewertung eines Ressourcenverlustes",
+    "c": "Eine automatische physiologische Reaktion",
+    "d": "Eine erneute Bewertung aufgrund neuer Informationen oder Erfahrungen",
+    "richtig": "d",
+    "begruendung": "Nach einem Bewältigungsversuch kann sich z. B. zeigen, dass eine Situation doch kontrollierbarer ist als zunächst angenommen."
+  },
+  {
+    "frage": "Welcher Kritikpunkt Hobfolls am Modell von Lazarus wurde bereits in einer AK geprüft?",
+    "a": "Lazarus berücksichtigt keine Stressoren.",
+    "b": "Lazarus berücksichtigt ausschließlich körperliche Reaktionen.",
+    "c": "Das Modell sei unter anderem schwer empirisch testbar.",
+    "d": "Lazarus unterscheidet zu wenige Bewertungsvorgänge.",
+    "richtig": "c",
+    "begruendung": "Hobfoll kritisierte unter anderem die Komplexität und mangelnde empirische Testbarkeit des transaktionalen Modells. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Wann kann nach dem COR-Modell (Conservation of Resources – Modell der Ressourcenerhaltung) Stress entstehen?",
+    "a": "Nur bei tatsächlich eingetretenem Verlust",
+    "b": "Bei drohendem oder tatsächlichem Ressourcenverlust sowie bei fehlendem Gewinn nach Ressourceninvestition",
+    "c": "Ausschließlich bei hoher Vulnerabilität",
+    "d": "Nur bei Verlust persönlicher Ressourcen",
+    "richtig": "b",
+    "begruendung": "Hobfoll definiert gleich mehrere Wege, über die Ressourcendynamiken Stress erzeugen können."
+  },
+  {
+    "frage": "Welche Größe ist eine Energieressource?",
+    "a": "soziale Kompetenz",
+    "b": "Arbeitsplatzsicherheit",
+    "c": "eigenes Haus",
+    "d": "Zeit",
+    "richtig": "d",
+    "begruendung": "Zeit, Geld und Wissen gehören zu Energieressourcen, weil sie eingesetzt werden können, um andere Ressourcen zu erhalten bzw. aufzubauen."
+  },
+  {
+    "frage": "Welche Zuordnung ist korrekt?",
+    "a": "Geld = Objektressource",
+    "b": "Optimismus = Bedingungsressource",
+    "c": "Selbstwirksamkeit = persönliche Ressource",
+    "d": "Arbeitsplatzsicherheit = Energieressource",
+    "richtig": "c",
+    "begruendung": "Selbstwirksamkeit und Optimismus sind personenbezogene Ressourcen. Arbeitsplatzsicherheit gehört dagegen zu den Bedingungsressourcen."
+  },
+  {
+    "frage": "Was wäre eine Bedingungsressource?",
+    "a": "Arbeitsplatzsicherheit",
+    "b": "Wissen",
+    "c": "Optimismus",
+    "d": "Auto",
+    "richtig": "a",
+    "begruendung": "Bedingungsressourcen beziehen sich auf günstige Lebensbedingungen bzw. Rollen und Zustände, z. B. Beschäftigung oder Autonomie."
+  },
+  {
+    "frage": "Welche Aussage zu Hobfolls Ressourcen ist korrekt?",
+    "a": "Persönliche Ressourcen sind grundsätzlich die wichtigsten.",
+    "b": "Objektressourcen spielen keine Rolle.",
+    "c": "Energieressourcen sind immer überlegen.",
+    "d": "Verschiedene Ressourcenarten sind bedeutsam; persönliche Ressourcen werden nicht grundsätzlich über alle anderen gestellt.",
+    "richtig": "d",
+    "begruendung": "Das COR-Modell unterscheidet mehrere Ressourcentypen, ohne eine generelle Rangordnung zugunsten persönlicher Ressourcen anzunehmen. AK-Falle: Genau diese angebliche Sonderstellung persönlicher Ressourcen war bereits falsch. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Wer ist besonders gefährdet für eine Verlustspirale?",
+    "a": "Personen mit vielen Ressourcen",
+    "b": "Personen mit bereits wenigen Ressourcen",
+    "c": "ausschließlich hoch selbstwirksame Personen",
+    "d": "ausschließlich Personen mit wenig Zeit",
+    "richtig": "b",
+    "begruendung": "Wer bereits wenig besitzt, hat weniger Möglichkeiten, Verluste auszugleichen oder neue Ressourcen aufzubauen."
+  },
+  {
+    "frage": "Warum sind Ressourcenverluste besonders problematisch?",
+    "a": "Verluste wiegen stärker als vergleichbar große Gewinne und können weitere Verluste begünstigen.",
+    "b": "Gewinne wirken grundsätzlich stärker als Verluste.",
+    "c": "Ressourcen können nie wieder aufgebaut werden.",
+    "d": "Jeder Verlust führt sofort zu einer Erkrankung.",
+    "richtig": "a",
+    "begruendung": "Dieses Primat des Verlusts ist ein wichtiges Prinzip des COR-Modells."
+  },
+  {
+    "frage": "Was beschreibt eine Gewinnspirale?",
+    "a": "Ein Verlust führt zu weiteren Verlusten.",
+    "b": "Stress wird vollständig verhindert.",
+    "c": "Vorhandene Ressourcen erleichtern Investitionen, die weitere Ressourcen erzeugen können.",
+    "d": "Nur persönliche Ressourcen werden aufgebaut.",
+    "richtig": "c",
+    "begruendung": "Ressourcen erleichtern den Aufbau weiterer Ressourcen – das Gegenstück zur Verlustspirale."
+  },
+  {
+    "frage": "Was erzeugt beim Stroop-Test den Verarbeitungskonflikt?",
+    "a": "Wortbedeutung und dargestellte Farbe widersprechen sich.",
+    "b": "Eine Präsentation vor einem Gremium.",
+    "c": "Rückwärtsrechnen in 13er-Schritten.",
+    "d": "Soziale Zurückweisung.",
+    "richtig": "a",
+    "begruendung": "Automatisches Lesen konkurriert mit der Aufgabe, die Schriftfarbe zu benennen."
+  },
+  {
+    "frage": "Was kennzeichnet den TSST (Trier Social Stress Test – Trierer Sozialer Stresstest)?",
+    "a": "Er besteht ausschließlich aus einem Farb-Wort-Konflikt.",
+    "b": "Er misst nur Gedächtnisleistung.",
+    "c": "Er enthält keine soziale Bewertung.",
+    "d": "Er kombiniert eine soziale Bewertungssituation mit einer anspruchsvollen Rechenaufgabe.",
+    "richtig": "d",
+    "begruendung": "Die Versuchsperson präsentiert vor einem neutral reagierenden Gremium und muss anschließend unter Druck rechnen. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Welche Aufgabe gehört zum TSST?",
+    "a": "inkongruente Farbwörter benennen",
+    "b": "von 1022 in 13er-Schritten rückwärtszählen",
+    "c": "Ressourcenarten nennen",
+    "d": "Daily Hassles dokumentieren",
+    "richtig": "b",
+    "begruendung": "Das Rückwärtsrechnen ist die dritte Phase des klassischen TSST."
+  },
+  {
+    "frage": "Welche Zuordnung ist richtig?",
+    "a": "TSST = Farb-Wort-Konflikt",
+    "b": "Stroop = psychosoziale Bewertung",
+    "c": "TSST = ausschließlich physischer Stress",
+    "d": "Stroop = Verarbeitungskonflikt; TSST = psychosozialer Stress",
+    "richtig": "d",
+    "begruendung": "Genau diese beiden experimentellen Verfahren sollte man sauber auseinanderhalten."
+  },
+  {
+    "frage": "Welche Aussage zum Immunsystem ist korrekt?",
+    "a": "Stress wirkt unabhängig von seiner Dauer immer immunsuppressiv.",
+    "b": "Chronischer Stress stärkt die Immunabwehr.",
+    "c": "Kurzer Stress hat grundsätzlich keinen Einfluss.",
+    "d": "Kurzfristiger Stress kann bestimmte Immunfunktionen verbessern, chronischer Stress wirkt eher ungünstig.",
+    "richtig": "d",
+    "begruendung": "Die Wirkung hängt stark von der Dauer des Stressors ab. AK-Falle: „Stress = immer schlecht fürs Immunsystem“ ist falsch."
+  },
+  {
+    "frage": "Was ist ein indirekter Effekt von Stress auf die Gesundheit?",
+    "a": "Stress verändert Gesundheits- bzw. Risikoverhalten und beeinflusst dadurch die Gesundheit.",
+    "b": "Stress verursacht unmittelbar jede Erkrankung.",
+    "c": "Cortisol schädigt automatisch alle Zellen.",
+    "d": "Stress und Verhalten sind voneinander unabhängig.",
+    "richtig": "a",
+    "begruendung": "Unter Stress kann z. B. mehr geraucht, weniger Sport gemacht oder schlechter gegessen werden. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Welches Beispiel zeigt diesen indirekten Weg?",
+    "a": "Cortisol steigt während eines Stressors.",
+    "b": "Die Herzfrequenz steigt.",
+    "c": "Eine gestresste Person macht weniger Sport und isst häufiger Fast Food.",
+    "d": "Eine Situation wird als Herausforderung bewertet.",
+    "richtig": "c",
+    "begruendung": "Hier wirkt Stress über das Verhalten auf die Gesundheit."
+  },
+  {
+    "frage": "Welche Aussage zu sozialer Isolation und Stress ist richtig?",
+    "a": "Isolation kann nur Folge von Stress sein.",
+    "b": "Stress kann Isolation fördern, und Isolation kann wiederum neue Belastung erzeugen.",
+    "c": "Isolation beeinflusst körperliche Gesundheit nicht.",
+    "d": "Stress reduziert soziale Konflikte.",
+    "richtig": "b",
+    "begruendung": "Damit kann ein sich selbst verstärkender Kreislauf entstehen. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Welche Definition von Coping (Stressbewältigung) trifft zu?",
+    "a": "Jede automatische körperliche Stressreaktion",
+    "b": "Ausschließlich erfolgreiches Problemlösen",
+    "c": "Jede unbewusste Abwehrreaktion",
+    "d": "Absichtsvolle kognitive und verhaltensbezogene Anstrengungen im Umgang mit belastenden Anforderungen",
+    "richtig": "d",
+    "begruendung": "Coping umfasst bewusstes Bemühen – unabhängig davon, ob die Strategie später erfolgreich ist. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Welche Aussage zu Coping ist korrekt?",
+    "a": "Eine Strategie muss nicht erfolgreich sein, um als Coping zu gelten.",
+    "b": "Nur erfolgreiche Strategien zählen.",
+    "c": "Herzrasen zählt zum Coping.",
+    "d": "Vermeidung kann niemals Coping sein.",
+    "richtig": "a",
+    "begruendung": "Auch Vermeidung oder Verleugnung können Copingversuche sein, selbst wenn sie langfristig ungünstig sind."
+  },
+  {
+    "frage": "Welches Beispiel ist kein Coping?",
+    "a": "Informationen suchen",
+    "b": "emotionale Unterstützung suchen",
+    "c": "eine Situation bewusst vermeiden",
+    "d": "stressbedingt schneller Herzschlag",
+    "richtig": "d",
+    "begruendung": "Herzrasen ist eine automatische Stressreaktion, keine absichtsvolle Bewältigungsstrategie."
+  },
+  {
+    "frage": "Welche Strategie ist am ehesten problemorientiertes Coping?",
+    "a": "Einen konkreten Plan erstellen, um einen lösbaren Konflikt zu klären.",
+    "b": "Sich ablenken, um sich emotional besser zu fühlen.",
+    "c": "Eine Realität verleugnen.",
+    "d": "Gefühle akzeptieren.",
+    "richtig": "a",
+    "begruendung": "Problemorientiertes Coping versucht, die stressauslösende Situation selbst zu verändern."
+  },
+  {
+    "frage": "Welche Strategie ist emotionsorientiertes Coping?",
+    "a": "Informationen über die Problemlösung suchen",
+    "b": "einen konkreten Aufgabenplan erstellen",
+    "c": "Spazierengehen, um sich nach einem Streit emotional zu beruhigen",
+    "d": "die Ursache eines Problems direkt beseitigen",
+    "richtig": "c",
+    "begruendung": "Entscheidend ist hier das Ziel: Die Person möchte ihre Emotion regulieren, nicht die eigentliche Situation verändern. AK: Genau diese Logik kam beim Hanna/Nina-Beispiel vor. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Welche Aussage ist richtig?",
+    "a": "Problemorientiertes Coping muss immer äußerlich sichtbar sein.",
+    "b": "Emotionsorientiertes Coping ist immer rein gedanklich.",
+    "c": "Planung ist grundsätzlich emotionsorientiert.",
+    "d": "Entscheidend ist, ob die Situation selbst oder die emotionale Reaktion darauf reguliert werden soll.",
+    "richtig": "d",
+    "begruendung": "Deshalb kann Planung problemorientiert sein, obwohl sie „im Kopf“ stattfindet, und ein aktiver Spaziergang emotionsorientiert."
+  },
+  {
+    "frage": "Welche Strategie ist emotionsorientiert und vermeidend?",
+    "a": "Problemlösen",
+    "b": "Informationssuche",
+    "c": "Wunschdenken",
+    "d": "positive Umdeutung",
+    "richtig": "c",
+    "begruendung": "Wunschdenken verändert weder aktiv das Problem noch setzt man sich konstruktiv mit der Emotion auseinander."
+  },
+  {
+    "frage": "Welche weitere Strategie gehört zu emotionsorientiert-vermeidendem Coping?",
+    "a": "Verleugnung",
+    "b": "instrumentelle Unterstützung",
+    "c": "Planung",
+    "d": "positive Neubewertung",
+    "richtig": "a",
+    "begruendung": "Verleugnung richtet sich auf die emotionale Belastung, indem die belastende Realität abgewehrt wird."
+  },
+  {
+    "frage": "Welche Strategie gehört eher zu emotionsorientiert-annäherndem Coping?",
+    "a": "sozialer Rückzug",
+    "b": "Problemvermeidung",
+    "c": "Wunschdenken",
+    "d": "positive Umdeutung",
+    "richtig": "d",
+    "begruendung": "Die Person setzt sich aktiv mit ihrer Bewertung bzw. ihren Emotionen auseinander und versucht, eine hilfreichere Perspektive zu finden."
+  },
+  {
+    "frage": "Wie ist Problemvermeidung einzuordnen?",
+    "a": "emotionsorientiert-annähernd",
+    "b": "problemorientiert-vermeidend",
+    "c": "emotionsorientiert-vermeidend",
+    "d": "problemorientiert-annähernd",
+    "richtig": "b",
+    "begruendung": "Die Strategie bezieht sich auf das Problem, aber die Person vermeidet dessen aktive Bearbeitung. AK-Falle: Vermeidend ≠ automatisch emotionsorientiert."
+  },
+  {
+    "frage": "Was besagt die Passungshypothese (Goodness-of-Fit-Hypothesis)?",
+    "a": "Eine Strategie ist unabhängig von der Situation immer optimal.",
+    "b": "Emotionsorientiertes Coping ist immer überlegen.",
+    "c": "Die Wirksamkeit einer Strategie hängt davon ab, ob sie zur Kontrollierbarkeit der Situation passt.",
+    "d": "Vermeidung ist grundsätzlich die beste Strategie.",
+    "richtig": "c",
+    "begruendung": "Entscheidend ist die Passung zwischen Situation und Coping."
+  },
+  {
+    "frage": "Welche Strategie passt besonders zu einer kontrollierbaren Situation?",
+    "a": "Wunschdenken",
+    "b": "Verleugnung",
+    "c": "emotionaler Rückzug",
+    "d": "annäherndes problemorientiertes Coping",
+    "richtig": "d",
+    "begruendung": "Wenn sich die Ursache verändern lässt, ist aktives Problemlösen besonders sinnvoll."
+  },
+  {
+    "frage": "Eine Situation kann aktuell nicht verändert werden. Welche Strategie ist eher passend?",
+    "a": "annäherndes emotionsorientiertes Coping",
+    "b": "ausschließlich problemorientiertes Handeln",
+    "c": "dauerhafte Verleugnung",
+    "d": "aggressive Konfrontation",
+    "richtig": "a",
+    "begruendung": "Wenn das Problem selbst nicht kontrollierbar ist, kann eine konstruktive Regulation der eigenen emotionalen Reaktion sinnvoller sein."
+  },
+  {
+    "frage": "Hanna ruft Nina nach einem Streit an, um die Ursache zu klären. Wie ist Hannas Strategie einzuordnen?",
+    "a": "emotionsorientiert-vermeidend",
+    "b": "problemorientiert-annähernd",
+    "c": "emotionsorientiert-annähernd",
+    "d": "problemorientiert-vermeidend",
+    "richtig": "b",
+    "begruendung": "Hanna versucht aktiv, die Ursache des Problems zu bearbeiten und nähert sich der Situation statt ihr auszuweichen. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Nina nimmt Hannas Anruf absichtlich nicht an, weil sie keine Konfrontation möchte. Welche Strategie liegt vor?",
+    "a": "problemorientiert-annähernd",
+    "b": "emotionsorientiert-annähernd",
+    "c": "vermeidendes Coping",
+    "d": "instrumentelles Coping",
+    "richtig": "c",
+    "begruendung": "Nina entzieht sich bewusst der Auseinandersetzung mit der belastenden Situation."
+  },
+  {
+    "frage": "Hanna kann aktuell nicht beeinflussen, dass Nina nicht ans Telefon geht. Welche Aussage passt zur Passungshypothese?",
+    "a": "Problemorientiertes Coping ist jetzt zwingend besonders wirksam.",
+    "b": "Hanna sollte ausschließlich versuchen, Nina weiter anzurufen.",
+    "c": "Da die Situation momentan nicht kontrollierbar ist, kann emotionsorientiertes Coping passender sein.",
+    "d": "Jede Copingstrategie ist gleich wirksam.",
+    "richtig": "c",
+    "begruendung": "Aktuell kann Hanna das Problem selbst nicht verändern. Eine Strategie zur Regulation ihrer emotionalen Reaktion passt deshalb eher. AK-Falle: Genau diese Aussage wurde SoSe 2026 geprüft. AFG_AK2026SoSe.pdf"
+  },
+  {
+    "frage": "Nina vermeidet die Konfrontation. Welche Aussage ist korrekt?",
+    "a": "Vermeidung kann nie eine kurzfristige positive Wirkung haben.",
+    "b": "Vermeidung kann kurzfristig das emotionale Wohlbefinden verbessern, langfristig aber ungünstig sein.",
+    "c": "Vermeidung ist grundsätzlich die beste Strategie bei Konflikten.",
+    "d": "Vermeidung zählt nicht zu Coping.",
+    "richtig": "b",
+    "begruendung": "Vermeidung kann kurzfristig Stress reduzieren, ist bei dauerhafter Anwendung aber häufig mit ungünstigeren langfristigen Folgen verbunden."
+  },
+  {
+    "frage": "Welcher Kritikpunkt wurde an reiz- bzw. situationsorientierten Stresskonzepten geäußert?",
+    "a": "Sie berücksichtigen subjektive Wahrnehmung zu stark.",
+    "b": "Sie berücksichtigen individuelle Wahrnehmung und Reaktionen auf Stressoren zu wenig.",
+    "c": "Sie gehen ausschließlich von körperlichen Reaktionen aus.",
+    "d": "Sie berücksichtigen keine äußeren Stressoren.",
+    "richtig": "b",
+    "begruendung": "Gerade die fehlende Berücksichtigung der subjektiven Wahrnehmung ist ein zentraler Kritikpunkt. Außerdem lassen sich qualitativ unterschiedliche Stressoren nur schwer auf einem gemeinsamen Maßstab vergleichen. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Welche Aussage zu Daily Hassles (alltäglichen Belastungen) ist korrekt?",
+    "a": "Sie hängen schwächer mit Gesundheit zusammen als kritische Lebensereignisse.",
+    "b": "Nur ihre Häufigkeit ist gesundheitlich relevant.",
+    "c": "Sie sind grundsätzlich traumatische Ereignisse.",
+    "d": "Sie können stärker mit psychischer und körperlicher Gesundheit zusammenhängen als kritische Lebensereignisse.",
+    "richtig": "d",
+    "begruendung": "Besonders wichtig ist dabei nicht nur, wie oft sie auftreten, sondern wie negativ sie bewertet werden. SB1_K7-Stress.pdf AK-Falle: „Großes Ereignis = automatisch gesundheitlich bedeutsamer“ ist zu simpel."
+  },
+  {
+    "frage": "Welche Zuordnung ist korrekt?",
+    "a": "Krieg oder Migration können als zeitbezogene kritische Lebensereignisse eingeordnet werden.",
+    "b": "Arbeitslosigkeit ist immer ein normatives Ereignis.",
+    "c": "Berufseinstieg ist grundsätzlich non-normativ.",
+    "d": "Traumatische Ereignisse sind immer normative Ereignisse.",
+    "richtig": "a",
+    "begruendung": "Zeitbezogene Ereignisse beziehen sich auf gesellschaftliche bzw. geschichtliche Bedingungen. Normative Ereignisse sind dagegen alters- bzw. entwicklungstypisch. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Welche Aussage beschreibt Cannons Fight-or-Flight-Reaktion?",
+    "a": "Sie gehört zur situationsbezogenen Stresskonzeption.",
+    "b": "Sie beschreibt primär kognitive Neubewertung.",
+    "c": "Sie ist eine unmittelbare physische und psychische Anpassungsreaktion auf Gefahr.",
+    "d": "Sie tritt ausschließlich bei chronischem Stress auf.",
+    "richtig": "c",
+    "begruendung": "Cannon beschreibt Stress reaktionsbezogen: Der Organismus wird auf Kampf oder Flucht vorbereitet. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Was zeigte die Meta-Analyse von Segerstrom und Miller zum Zusammenhang zwischen Stress und Immunsystem?",
+    "a": "Jeder Stressor verschlechtert die Immunfunktion.",
+    "b": "Kurzzeitiger Stress unter etwa 100 Minuten kann einzelne Immunfunktionen verbessern.",
+    "c": "Chronischer Stress verbessert die Immunabwehr.",
+    "d": "Stressdauer spielt keine Rolle.",
+    "richtig": "b",
+    "begruendung": "Kurzfristige Stressreaktionen können adaptiv sein; chronischer Stress wirkt dagegen eher negativ auf die Immunabwehr. SB1_K7-Stress.pdf AK-Falle: Stress ≠ automatisch Immunsuppression."
+  },
+  {
+    "frage": "Welches Ergebnis berichtet der Studienbrief zu schwerer PTBS nach traumatischen Ereignissen?",
+    "a": "PTBS hatte keinen Zusammenhang mit späteren Herz-Kreislauf-Erkrankungen.",
+    "b": "Das Risiko war nur unmittelbar nach dem Trauma erhöht.",
+    "c": "Die Wahrscheinlichkeit war halbiert.",
+    "d": "Frauen mit schwerer PTBS hatten später etwa eine dreimal höhere Wahrscheinlichkeit für Herz-Kreislauf-Erkrankungen.",
+    "richtig": "d",
+    "begruendung": "In der beschriebenen Längsschnittstudie zeigte sich dieser deutliche langfristige Zusammenhang. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Welche Aussage über soziale Unterstützung als Copingstrategie ist korrekt?",
+    "a": "Sie kann je nach Funktion problem- oder emotionsorientiert sein.",
+    "b": "Sie ist immer problemorientiert.",
+    "c": "Sie ist immer emotionsorientiert.",
+    "d": "Sie ist grundsätzlich vermeidend.",
+    "richtig": "a",
+    "begruendung": "Unterstützung zur Problemlösung kann problemorientiert sein; Trost und emotionale Unterstützung können emotionsorientiert sein. SB1_K7-Stress.pdf AK-Falle: Nicht jede konkrete Strategie lässt sich unabhängig vom Zweck eindeutig nur einer Kategorie zuordnen."
+  },
+  {
+    "frage": "Welche Aussage zu problem- vs. emotionsorientiertem Coping ist richtig?",
+    "a": "Problemorientiert bedeutet immer sichtbares Handeln.",
+    "b": "Emotionsorientiert bedeutet immer rein gedankliche Verarbeitung.",
+    "c": "Entscheidend ist, was reguliert wird, nicht ob die Strategie äußerlich aktiv oder innerpsychisch ist.",
+    "d": "Planung ist grundsätzlich emotionsorientiert.",
+    "richtig": "c",
+    "begruendung": "Entspannung kann äußerlich aktiv und trotzdem emotionsorientiert sein; Planung kann innerpsychisch und dennoch problemorientiert sein. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Wie ist Rumination (Grübeln) laut Studienbrief einzuordnen?",
+    "a": "Immer annähernd",
+    "b": "Je nach Inhalt kann Grübeln annähernd oder vermeidend sein.",
+    "c": "Immer vermeidend",
+    "d": "Grundsätzlich problemorientiert",
+    "richtig": "b",
+    "begruendung": "Wird über die Ursachen der konkreten Belastung nachgedacht, kann es annähernd sein. Dient das Grübeln dazu, der eigentlichen Belastung auszuweichen, ist es eher vermeidend. SB1_K7-Stress.pdf AK-Falle: Rumination hat keine zwingend fixe Annäherungs-/Vermeidungszuordnung."
+  },
+  {
+    "frage": "Welche Aussage über vermeidende Bewältigung trifft langfristig am ehesten zu?",
+    "a": "Sie ist unabhängig von der Situation meist besonders effektiv.",
+    "b": "Sie ist bei kontrollierbaren Situationen immer optimal.",
+    "c": "Sie hat nie einen kurzfristigen Nutzen.",
+    "d": "Sie kann kurzfristig entlasten, ist langfristig aber meist mit schlechterem Wohlbefinden verbunden.",
+    "richtig": "d",
+    "begruendung": "Genau diese kurzfristige Entlastung erklärt, warum Vermeidung attraktiv sein kann – langfristig sind Distanzierung und Problemvermeidung aber meist ungünstiger. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Welche Aussage bildet eine wichtige Ausnahme zur eher ungünstigen Bewertung von Vermeidung bzw. Disengagement?",
+    "a": "Dauerhafte Verleugnung ist besonders gesundheitsförderlich.",
+    "b": "Sozialer Rückzug verbessert langfristig die Gesundheit.",
+    "c": "Das Aufgeben eines unerreichbaren Ziels zusammen mit der Hinwendung zu neuen erreichbaren Zielen kann funktional sein.",
+    "d": "Wunschdenken verbessert zuverlässig die Problemlösung.",
+    "richtig": "c",
+    "begruendung": "Disengagement (Loslösen) von tatsächlich unerreichbaren Zielen kann sinnvoll sein, wenn gleichzeitig neue realistische Ziele aufgebaut werden. SB1_K7-Stress.pdf"
+  },
+  {
+    "frage": "Welche Copingstrategie ist laut Studienbrief in einer unkontrollierbaren Situation eher ungünstig?",
+    "a": "Hartnäckiges aktives problemorientiertes Coping trotz fehlender Veränderungsmöglichkeit",
+    "b": "Akzeptanz",
+    "c": "positive Neubewertung",
+    "d": "Sinnfindung",
+    "richtig": "a",
+    "begruendung": "In unkontrollierbaren Situationen zeigte aktives problemorientiertes Coping keinen bzw. teilweise einen leicht negativen Zusammenhang mit Effektivitätskriterien. Akzeptanz, positive Neubewertung und Sinnfindung können dagegen hilfreicher sein. SB1_K7-Stress.pdf AK-Falle: „Problemorientiert = immer besser“ → falsch."
+  }
+];
+
+    let currentQuestionIndex = 0;
+    let score = 0; 
+    let totalPossiblePoints = 0; 
+    let userAnswers = {};
+
+    function startQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        totalPossiblePoints = 0;
+        userAnswers = {};
+
+        questions.forEach((q, index) => {
+            const correctArr = q.richtig.split(',').map(s => s.trim().toLowerCase());
+            totalPossiblePoints += correctArr.length;
+        });
+
+        document.getElementById('startScreen').classList.remove('active');
+        document.getElementById('quizScreen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        const q = questions[currentQuestionIndex];
+        
+        document.getElementById('questionCounter').innerText = `Frage ${currentQuestionIndex + 1} / ${questions.length}`;
+        document.getElementById('questionText').innerText = q.frage;
+
+        const optionsList = document.getElementById('optionsList');
+        const optionsKeys = ['a', 'b', 'c', 'd', 'e'];
+
+        optionsKeys.forEach(key => {
+            if (q[key]) {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = `${key.toUpperCase()}) ${q[key]}`;
+                btn.dataset.key = key;
+                btn.onclick = () => toggleOption(btn);
+                optionsList.appendChild(btn);
+            }
+        });
+
+        updateProgress();
+    }
+
+    function toggleOption(btn) {
+        if (btn.disabled) return;
+        btn.classList.toggle('selected');
+    }
+
+    function resetState() {
+        const optionsList = document.getElementById('optionsList');
+        optionsList.innerHTML = '';
+        const explanationBox = document.getElementById('explanationBox');
+        explanationBox.classList.remove('show');
+        explanationBox.innerText = '';
+        const actionBtn = document.getElementById('actionBtn');
+        actionBtn.innerText = 'Antworten prüfen';
+        actionBtn.onclick = handleAction;
+    }
+
+    function handleAction() {
+        const actionBtn = document.getElementById('actionBtn');
+        const q = questions[currentQuestionIndex];
+        const selectedButtons = document.querySelectorAll('.option-btn.selected');
+        
+        if (selectedButtons.length === 0) {
+            alert('Bitte wähle mindestens eine Option aus.');
+            return;
+        }
+
+        const correctArr = q.richtig.split(',').map(s => s.trim().toLowerCase());
+        const optionButtons = document.querySelectorAll('.option-btn');
+
+        optionButtons.forEach(btn => {
+            btn.disabled = true;
+            const key = btn.dataset.key;
+            const isSelected = btn.classList.contains('selected');
+            const isCorrect = correctArr.includes(key);
+
+            if (isCorrect) {
+                btn.classList.add('correct-ans');
+                if (isSelected) {
+                    score += 1;
+                }
+            } else {
+                if (isSelected) {
+                    btn.classList.add('wrong-ans');
+                }
+            }
+        });
+
+        const explanationBox = document.getElementById('explanationBox');
+        explanationBox.innerText = "Begründung: " + q.begruendung;
+        explanationBox.classList.add('show');
+
+        actionBtn.innerText = 'Nächste Frage';
+        actionBtn.onclick = nextQuestion;
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function updateProgress() {
+        const progressPercent = ((currentQuestionIndex) / questions.length) * 100;
+        document.getElementById('progressFill').style.width = `${progressPercent}%`;
+    }
+
+    function showResults() {
+        document.getElementById('quizScreen').classList.remove('active');
+        document.getElementById('resultScreen').classList.add('active');
+        document.getElementById('progressFill').style.width = '100%';
+
+        const percentage = totalPossiblePoints > 0 ? Math.round((score / totalPossiblePoints) * 100) : 0;
+
+        document.getElementById('resultScore').innerText = `${percentage}%`;
+
+        const statusEl = document.getElementById('resultStatus');
+        const detailsEl = document.getElementById('resultDetails');
+
+        if (percentage >= 75) {
+            statusEl.innerText = "Bestanden!";
+            statusEl.className = "result-status passed";
+        } else {
+            statusEl.innerText = "Nicht bestanden";
+            statusEl.className = "result-status failed";
+        }
+
+        detailsEl.innerText = `Du hast ${score} von ${totalPossiblePoints} möglichen Antwort-Punkten richtig erreicht.`;
+    }
+
+    function restartQuiz() {
+        document.getElementById('resultScreen').classList.remove('active');
+        document.getElementById('startScreen').classList.add('active');
+    }
+
+    // Glitzer-Sparkle-Effekt beim Tippen
+    const sparkles = ['✨', '💖', '✦', '🌸', '⭐'];
+    document.addEventListener('pointerdown', (e) => {
+        const el = document.createElement('span');
+        el.className = 'tap-sparkle';
+        el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+        el.style.left = e.clientX + 'px';
+        el.style.top = e.clientY + 'px';
+        const dx = (Math.random() - 0.5) * 44;
+        el.style.setProperty('--dx', dx + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 760);
+    }, { passive: true });
+</script>
+
+</body>
+</html>

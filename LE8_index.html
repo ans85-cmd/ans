@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J]L[M</title>
+    
+    <!-- PWA Manifest & App-Icons für Mobiltelefone (Barbie Pink & Gold) -->
+    <link rel="manifest" href='data:application/manifest+json,{
+        "name": "J]L[M Barbie Edition",
+        "short_name": "J]L[M",
+        "start_url": "LE_index.html",
+        "display": "standalone",
+        "background_color": "#ffe4f2",
+        "theme_color": "#ec4899",
+        "icons": [{
+            "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Cdefs%3E%3ClinearGradient id=%27bg%27 x1=%270%27 y1=%270%27 x2=%27100%25%27 y2=%27100%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23ff4da6%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%23be185d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2788%27 fill=%27url(%23bg)%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fde047%27 stroke-width=%273%27 stroke-dasharray=%278 4%27/%3E%3Ctext x=%27100%27 y=%27119%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fef08a%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E",
+            "sizes": "192x192 512x512",
+            "type": "image/svg+xml"
+        }]
+    }'>
+    
+    <!-- Meta-Tags für iOS & Android App-Feeling -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="J]L[M Barbie">
+    <meta name="theme-color" content="#ec4899">
+    
+    <!-- Favicon für Browser-Tabs -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Cdefs%3E%3ClinearGradient id=%27bg%27 x1=%270%27 y1=%270%27 x2=%27100%25%27 y2=%27100%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23ff4da6%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%23be185d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2788%27 fill=%27url(%23bg)%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fde047%27 stroke-width=%273%27/%3E%3Ctext x=%27100%27 y=%27119%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fef08a%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E">
+
+    <!-- Schriftduo: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-pink-light: #fff0f7;
+            --bg-pink-mid: #ffd6eb;
+            --panel-bg: rgba(255, 255, 255, 0.88);
+            --barbie-hot: #ec4899;
+            --barbie-deep: #be185d;
+            --barbie-neon: #ff2a9d;
+            --barbie-soft: #fdf2f8;
+            --accent-gold: #d97706;
+            --gold-shine: #fde047;
+            --border-pink: rgba(236, 72, 153, 0.25);
+            --text-dark: #3b0724;
+            --text-muted: #703b58;
+            --radius-lg: 24px;
+            --radius-md: 14px;
+            --shadow-barbie:
+                0 20px 45px -12px rgba(219, 39, 119, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+                0 8px 20px -6px rgba(244, 114, 182, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-pink-light);
+            color: var(--text-dark);
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+            position: relative;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(255, 42, 157, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 18%, rgba(253, 224, 71, 0.25) 0%, transparent 42%),
+                radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.24) 0%, transparent 50%),
+                linear-gradient(160deg, #fff5fa 0%, #ffe0f0 50%, #f9e2ff 100%);
+            background-attachment: fixed;
+        }
+
+        /* Animierte Glitzer-Schimmer Schicht im Hintergrund */
+        .glitter-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(2px 2px at 15% 25%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2.5px 2.5px at 38% 12%, rgba(253, 224, 71, 0.9), transparent),
+                radial-gradient(2px 2px at 72% 28%, rgba(255, 255, 255, 0.9), transparent),
+                radial-gradient(3px 3px at 84% 62%, rgba(255, 105, 180, 0.7), transparent),
+                radial-gradient(2px 2px at 22% 74%, rgba(253, 224, 71, 0.85), transparent),
+                radial-gradient(2.5px 2.5px at 61% 85%, rgba(255, 255, 255, 0.95), transparent),
+                radial-gradient(2px 2px at 90% 88%, rgba(255, 255, 255, 0.85), transparent);
+            background-size: 260px 260px;
+            animation: sparkleDrift 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes sparkleDrift {
+            0% {
+                opacity: 0.55;
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.65;
+                transform: translateY(-10px) scale(1.03);
+            }
+        }
+
+        /* Tap-Sparkle Effekt bei Berührung auf dem Handy */
+        .tap-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.15rem;
+            transform: translate(-50%, -50%) scale(0.4);
+            animation: popSparkle 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            text-shadow: 0 0 10px rgba(255, 42, 157, 0.7);
+        }
+
+        @keyframes popSparkle {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            60% {
+                opacity: 1;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 26px)) scale(1.25) rotate(25deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 42px)) scale(0.6) rotate(45deg);
+            }
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 560px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow-barbie);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Glänzende Barbie-Top-Leiste */
+        .app-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff2a9d, #fde047, #ec4899, #f472b6, #fde047, #ff2a9d);
+            background-size: 200% 100%;
+            animation: rainbowBar 5s linear infinite;
+        }
+
+        @keyframes rainbowBar {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* --- Header & Burger Menü --- */
+        .moodle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px solid rgba(236, 72, 153, 0.18);
+            padding-top: 4px;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+        }
+
+        .brand-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-ring {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 0 18px rgba(236, 72, 153, 0.45);
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 14px rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 0 24px rgba(253, 224, 71, 0.75), 0 0 14px rgba(255, 42, 157, 0.6); }
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.25rem;
+            font-style: italic;
+            font-weight: 800;
+            background: linear-gradient(135deg, #be185d 0%, #ff2a9d 55%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            line-height: 1.15;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-subtitle {
+            font-size: 0.68rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* Burger Menu Button */
+        .burger-btn {
+            background: linear-gradient(145deg, #fff5fa, #ffe4f2);
+            border: 1.5px solid rgba(236, 72, 153, 0.35);
+            border-radius: var(--radius-md);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.15);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .burger-btn:hover, .burger-btn:active {
+            transform: scale(0.95);
+            border-color: var(--barbie-neon);
+            background: #fff0f7;
+        }
+
+        .burger-line {
+            width: 19px;
+            height: 2.3px;
+            background: linear-gradient(90deg, #be185d, #ff2a9d);
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        /* --- Slide-out Burger Menu (Drawer) --- */
+        .drawer-menu {
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 245, 250, 0.97);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            z-index: 100;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: -10px 0 35px rgba(190, 24, 93, 0.2);
+        }
+
+        .drawer-menu.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            border-bottom: 1.5px solid rgba(236, 72, 153, 0.2);
+            padding-bottom: 14px;
+        }
+
+        .close-drawer {
+            background: #ffe4f2;
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            color: var(--barbie-deep);
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-drawer:hover {
+            background: var(--barbie-hot);
+            color: #fff;
+        }
+
+        .drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .drawer-link {
+            padding: 13px 16px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1.5px solid rgba(236, 72, 153, 0.22);
+            border-radius: var(--radius-md);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.08);
+            transition: all 0.2s ease;
+        }
+
+        .drawer-link:hover, .drawer-link:active {
+            background: linear-gradient(135deg, #ff4da6, #db2777);
+            border-color: transparent;
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+
+        /* --- Aufklappbare Zusammenfassung (Barbie Glossy Card) --- */
+        .summary-card {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid rgba(236, 72, 153, 0.28);
+            border-left: 5px solid var(--barbie-neon);
+            border-radius: var(--radius-md);
+            margin-bottom: 22px;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(236, 72, 153, 0.12);
+            transition: all 0.25s ease;
+        }
+
+        .summary-header {
+            padding: 15px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ffffff 0%, #fff0f7 100%);
+            transition: background 0.25s ease;
+        }
+
+        .summary-header:hover, .summary-header:active {
+            background: linear-gradient(135deg, #fff0f7 0%, #ffe0f0 100%);
+        }
+
+        .summary-title-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            text-align: left;
+        }
+
+        .summary-tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--barbie-hot);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .summary-main-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .summary-toggle-icon {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ffe4f2;
+            color: var(--barbie-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+        }
+
+        .summary-toggle-icon.rotated {
+            transform: rotate(180deg);
+            background: var(--barbie-hot);
+            color: #fff;
+        }
+
+        .summary-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+            background: rgba(255, 250, 253, 0.92);
+            padding: 0 16px;
+            text-align: left;
+        }
+
+        .summary-content.open {
+            max-height: 5500px;
+            padding: 16px;
+            overflow-y: auto;
+            border-top: 1px dashed rgba(236, 72, 153, 0.35);
+        }
+
+        .summary-content h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.02rem;
+            color: var(--barbie-deep);
+            margin-top: 16px;
+            margin-bottom: 8px;
+            padding-bottom: 3px;
+            border-bottom: 1px solid rgba(236, 72, 153, 0.18);
+        }
+
+        .summary-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .summary-content p, .summary-content li {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 8px;
+        }
+
+        .summary-content ul {
+            padding-left: 18px;
+            margin-bottom: 10px;
+        }
+
+        .summary-content li::marker {
+            color: var(--barbie-hot);
+        }
+
+        .callout-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-left: 3.5px solid var(--accent-gold);
+            border-top: 1px solid rgba(217, 119, 6, 0.2);
+            padding: 11px 13px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 11px 0;
+            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.08);
+        }
+        
+        .callout-box p {
+            color: #78350f;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .callout-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- Sektion / Kurse --- */
+        .section-title {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--barbie-deep);
+            margin-bottom: 12px;
+            text-align: left;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-title::before {
+            content: "✦";
+            color: var(--barbie-neon);
+            font-size: 0.9rem;
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 22px;
+        }
+
+        /* Glossy Barbie Nav-Buttons mit Schimmer-Sweep */
+        .nav-btn {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            min-height: 52px;
+            background: linear-gradient(135deg, #ffffff 0%, #fff2f8 100%);
+            border: 1.5px solid rgba(236, 72, 153, 0.28);
+            color: var(--text-dark);
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.94rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 16px -4px rgba(236, 72, 153, 0.16), 0 1px 0 rgba(255,255,255,0.9) inset;
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .nav-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.55s ease;
+        }
+
+        .nav-btn:hover::after, .nav-btn:active::after {
+            left: 140%;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--barbie-neon);
+            background: linear-gradient(135deg, #ff4da6 0%, #db2777 100%);
+            color: #ffffff;
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 12px 24px -6px rgba(219, 39, 119, 0.42);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.97);
+        }
+
+        .nav-arrow {
+            color: var(--barbie-hot);
+            font-size: 1rem;
+            font-weight: 800;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-btn:hover .nav-arrow {
+            color: var(--gold-shine);
+            transform: translateX(4px);
+        }
+
+        footer {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-top: 1.5px solid rgba(236, 72, 153, 0.18);
+            padding-top: 14px;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        footer span.sparkle-accent {
+            color: var(--barbie-hot);
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Glitzer-Hintergrund -->
+    <div class="glitter-layer" aria-hidden="true"></div>
+
+    <div class="app-container">
+        <!-- Moodle Header -->
+        <div class="moodle-header">
+            <div class="brand-wrapper">
+                <!-- Barbie-Gold-Pink Logo -->
+                <div class="logo-ring">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="40" height="40">
+                        <defs>
+                            <linearGradient id="barbieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ff4da6" />
+                                <stop offset="55%" stop-color="#db2777" />
+                                <stop offset="100%" stop-color="#9d174d" />
+                            </linearGradient>
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fef08a" />
+                                <stop offset="100%" stop-color="#f59e0b" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="100" cy="100" r="88" fill="url(#barbieGrad)" />
+                        <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+                        <text x="100" y="119" font-family="'Playfair Display', Georgia, serif" font-style="italic" font-size="54" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle">J</text>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">J]L[M</div>
+                    <div class="brand-subtitle">✨ Lernplattform ✨</div>
+                </div>
+            </div>
+            <!-- Burger Menu Button -->
+            <button class="burger-btn" onclick="toggleMenu()" aria-label="Menü öffnen">
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+            </button>
+        </div>
+
+        <!-- Slide-out Burger Menü (Drawer) -->
+        <div class="drawer-menu" id="drawerMenu">
+            <div class="drawer-header">
+                <span style="font-family: 'Playfair Display', serif; font-style: italic; font-weight: 800; font-size: 1.1rem; color: var(--barbie-deep);">💖  Navigation</span>
+                <button class="close-drawer" onclick="toggleMenu()">✕</button>
+            </div>
+            <div class="drawer-links">
+                <a href="LE_index.html" class="drawer-link" onclick="toggleMenu()">🏠 Startseite</a>
+                <a href="https://ans85-cmd.github.io/ans/jmoodle.html" class="drawer-link">📚 PDF-Sammlung</a>
+                <a href="LE8_Zusammenfassung.html" class="drawer-link" style="background: linear-gradient(135deg, #ff4da6, #db2777); color: #ffffff; border-color: transparent;">📖 Zusammenfassung lesen</a>
+                <a href="LE8_Quiz1.html" class="drawer-link">📝 Quiz 1 starten</a>
+            </div>
+        </div>
+
+        <!-- Zusammenfassung als aufklappbare Karte (Inhalt 1 zu 1 aus LE8_UltraKurz.docx übernommen) -->
+        <div class="summary-card">
+            <div class="summary-header" onclick="toggleSummary(1)">
+                <div class="summary-title-wrapper">
+                    <span class="summary-tag">✨ Übersicht &amp; Inhalte</span>
+                    <span class="summary-main-title">LE8 – Gesundheitsverhaltensmodelle: Ultra-Kurz</span>
+                </div>
+                <span class="summary-toggle-icon" id="toggleIcon1">▼</span>
+            </div>
+            <div class="summary-content" id="summaryContent1">
+
+                <h3>Modelltypen</h3>
+                <p><strong>Kontinuierliche Modelle</strong><br>
+                → sagen Intention/Verhalten über Prädiktoren voraus<br>
+                → z. B. HBM (Health Belief Model), PMT (Protection Motivation Theory), TPB (Theory of Planned Behavior), SCT (Social Cognitive Theory)</p>
+                <p><strong>Stufenmodelle</strong><br>
+                → unterschiedliche Veränderungsphasen<br>
+                → TTM (Transtheoretical Model), PAPM (Precaution Adoption Process Model)<br>
+                → tailored interventions gehören hierher</p>
+                <p><strong>Volitionale Modelle</strong><br>
+                → erklären Intention → Verhalten<br>
+                → wichtig bei IBG (Intention-Behaviour Gap)</p>
+                <div class="callout-box">
+                    <p>AK-Falle: volitional = nach der Intention, nicht davor.<br>
+                    AFG_AK2026SoSe.pdf</p>
+                </div>
+
+                <h3>HBM (Health Belief Model – Modell gesundheitlicher Überzeugungen)</h3>
+                <p>Vulnerabilität + Schweregrad → Bedrohung<br>
+                Nutzen − Kosten → erwartete Effektivität<br>
+                → Gesundheitsverhalten</p>
+                <div class="callout-box">
+                    <p>AK: Selbstwirksamkeit ist keine ursprüngliche zentrale Komponente.</p>
+                    <p>Merker:<br>
+                    HBM = Bin ich bedroht und lohnt sich Schutz?<br>
+                    SB1_K6-Verhaltensmodelle.pdf</p>
+                </div>
+
+                <h3>PMT (Protection Motivation Theory – Schutzmotivationstheorie)</h3>
+                <p>Bedrohungseinschätzung:<br>
+                Schweregrad + Vulnerabilität − Belohnungen</p>
+                <p>Bewältigungseinschätzung:<br>
+                Handlungswirksamkeit + Selbstwirksamkeit − Kosten<br>
+                ↓<br>
+                Schutzmotivation → Verhalten</p>
+                <div class="callout-box">
+                    <p>AK-Falle: Niedrige Selbstwirksamkeit macht Vulnerabilität nicht besonders wichtig.</p>
+                    <p>Merker:<br>
+                    PMT = Gefahr + hilft die Lösung + schaffe ich sie?<br>
+                    SB1_K6-Verhaltensmodelle.pdf</p>
+                </div>
+
+                <h3>TPB (Theory of Planned Behavior – Theorie des geplanten Verhaltens)</h3>
+                <p>Einstellung + subjektive Norm + wahrgenommene Verhaltenskontrolle<br>
+                ↓<br>
+                Intention → Verhalten</p>
+                <div class="callout-box">
+                    <p>AK: Wahrgenommene Verhaltenskontrolle ≈ Selbstwirksamkeit.</p>
+                    <p>Merker:<br>
+                    Ich + andere + Kontrolle → Intention.<br>
+                    AFG_AK2026SoSe.pdf</p>
+                </div>
+
+                <h3>SCT (Social Cognitive Theory – Sozial-kognitive Theorie)</h3>
+                <p>Zentral: Selbstwirksamkeit<br>
+                Vier Quellen:</p>
+                <ul>
+                    <li>eigene erfolgreiche Erfahrung ← wichtigste</li>
+                    <li>stellvertretende Erfahrung</li>
+                    <li>soziale Ermutigung</li>
+                    <li>physiologische Erregung</li>
+                </ul>
+                <div class="callout-box">
+                    <p>AK: spezifische Selbstwirksamkeit, nicht primär generalisierte.</p>
+                    <p>Merker:<br>
+                    SCT = „Ich kann das schaffen.“<br>
+                    AFG_AK2026SoSe.pdf</p>
+                </div>
+
+                <h3>IBG (Intention-Behaviour Gap – Intentions-Verhaltens-Lücke)</h3>
+                <p>Intention vorhanden, Verhalten fehlt.<br>
+                Hilfreich:</p>
+                <ul>
+                    <li>Handlungsplanung = wann/wo/wie</li>
+                    <li>Bewältigungsplanung = was bei Hindernissen</li>
+                    <li>Selbstbeobachtung</li>
+                </ul>
+                <div class="callout-box">
+                    <p>AK-Falle: Probleme/Hindernisse → Bewältigungsplanung, nicht Handlungsplanung.<br>
+                    SB1_K6-Verhaltensmodelle.pdf</p>
+                </div>
+
+                <h3>TTM (Transtheoretical Model – Transtheoretisches Modell)</h3>
+                <p>1 Präkontemplation → keine Absicht<br>
+                2 Kontemplation → nachdenken, abwägen → noch keine konkrete Intention<br>
+                3 Vorbereitung → Intention + Planung<br>
+                4 Handlung<br>
+                5 Aufrechterhaltung<br>
+                6 Stabilisierung<br>
+                Rückfälle möglich.</p>
+                <div class="callout-box">
+                    <p>AK:<br>
+                    Planung = Stufe 3 ✅<br>
+                    Rückfall nach Stabilisierung möglich ✅<br>
+                    Intention schon Stufe 2 ❌<br>
+                    äußere Reize helfen 1 → 2 ✅<br>
+                    kognitiv-affektive Prozesse früh ✅<br>
+                    AFG_AK2026SoSe.pdf</p>
+                </div>
+
+                <h3>PAPM (Precaution Adoption Process Model – Prozessmodell präventiven Handelns)</h3>
+                <p>1 Unkenntnis → 2 Kenntnis ohne Beschäftigung → 3 Entscheidung erwägen<br>
+                Dann:<br>
+                → 4 Entscheidung gegen Handlung<br>
+                oder<br>
+                → 5 Entscheidung für Handlung → 6 Handlung → 7 Aufrechterhaltung</p>
+                <div class="callout-box">
+                    <p>AK-Falle:<br>
+                    Stufe 1 = wirklich Unkenntnis.<br>
+                    Und PAPM hat ausdrücklich eine Stufe „nicht handeln“.</p>
+                </div>
+
+                <h3>HAPA (Health Action Process Approach – Sozial-kognitives Prozessmodell gesundheitlichen Handelns)</h3>
+                <p>Motivationale Phase:<br>
+                Risiko + Ergebniserwartung + Selbstwirksamkeit<br>
+                ↓<br>
+                Intention</p>
+                <p>Volitionale Phase:<br>
+                Intention → Planung → Verhalten → Aufrechterhaltung</p>
+                <p>HAPA = Hybrid-Modell</p>
+                <div class="callout-box">
+                    <p>AK:<br>
+                    Motivation + Volition ✅<br>
+                    Hybrid ✅<br>
+                    Aufrechterhaltungs-Selbstwirksamkeit für Intentionsbildung ❌<br>
+                    Aktion braucht wenig Aufmerksamkeit ❌<br>
+                    Risikowahrnehmung wichtigster Prädiktor ❌<br>
+                    AFG_AK2026SoSe.pdf</p>
+                    <p>Merker:<br>
+                    HAPA = Wollen → Planen → Machen → Dranbleiben.</p>
+                </div>
+
+                <h3>RPM (Relapse Prevention Model – Rückfallmodell)</h3>
+                <p>Hochrisikosituation<br>
+                → erfolgreich bewältigt → Selbstwirksamkeit ↑ → Rückfallrisiko ↓<br>
+                oder<br>
+                → Ausrutscher → Selbstwirksamkeit ↓ → Abstinenz-Verletzungs-Effekt → Rückfallrisiko ↑</p>
+                <div class="callout-box">
+                    <p>AK-Merker:<br>
+                    Hochrisikosituation + Rückfall = RPM.</p>
+                </div>
+
+                <h3>Die 10 AK-Sätze, die sitzen müssen</h3>
+                <ul>
+                    <li>Tailored interventions → Stufenmodelle.</li>
+                    <li>Volition → nach der Intention.</li>
+                    <li>HBM → keine zentrale ursprüngliche Selbstwirksamkeit.</li>
+                    <li>PMT → Bewältigung + Selbstwirksamkeit besonders wichtig.</li>
+                    <li>TPB → Verhaltenskontrolle ähnlich Selbstwirksamkeit.</li>
+                    <li>SCT → eigener Erfolg wichtigste Quelle.</li>
+                    <li>IBG → Intention da, Verhalten fehlt.</li>
+                    <li>TTM → Planung erst Stufe 3.</li>
+                    <li>PAPM → eigene Stufe „nicht handeln“.</li>
+                    <li>HAPA → Motivation → Intention → Planung → Verhalten.</li>
+                </ul>
+                <p>Das ist die Version, die ich direkt vor der Klausur anschauen würde.</p>
+
+            </div>
+        </div>
+
+        <!-- Kursbereich -->
+        <div class="section-title">Inhalte:</div>
+        <div class="menu-list">
+            <a href="LE8_Zusammenfassung.html" class="nav-btn"><span>LE8 Zusammenfassung</span> <span class="nav-arrow">→</span></a>
+            <a href="LE8_Zusammenfassung_SB1K6.html" class="nav-btn"><span>LE8 SB1/K6 Zusammenfassung</span> <span class="nav-arrow">→</span></a>
+            <a href="https://notebooklm.link.google/DzI1lamxAiYe" class="nav-btn"><span>LE8 Video</span> <span class="nav-arrow">→</span></a>
+            <a href="https://notebooklm.link.google/CkiENVUeGOOJ" class="nav-btn"><span>LE8 Klausurguide Video</span> <span class="nav-arrow">→</span></a>
+            <a href="LE8_Quiz1.html" class="nav-btn"><span>LE8 Quiz 1</span> <span class="nav-arrow">→</span></a>
+        </div>
+
+        <footer>
+            <span class="sparkle-accent">✦</span> ans85-cmd &bull; WiSe26 • Barbie JLM Edition <span class="sparkle-accent">✦</span>
+        </footer>
+    </div>
+
+    <script>
+        // Burger-Menü Steuerung
+        function toggleMenu() {
+            const drawer = document.getElementById('drawerMenu');
+            drawer.classList.toggle('open');
+        }
+
+        // Aufklapp-Funktion für die Zusammenfassungen
+        function toggleSummary(cardNumber = 1) {
+            const content = document.getElementById('summaryContent' + cardNumber);
+            const icon = document.getElementById('toggleIcon' + cardNumber);
+            content.classList.toggle('open');
+            icon.classList.toggle('rotated');
+        }
+
+        // Glitzer-Sparkle-Effekt beim Tippen auf dem Handy / Bildschirm
+        const sparkles = ['✨', '💖', '✦', '🌸', '⭐'];
+        document.addEventListener('pointerdown', (e) => {
+            const el = document.createElement('span');
+            el.className = 'tap-sparkle';
+            el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+            el.style.left = e.clientX + 'px';
+            el.style.top = e.clientY + 'px';
+            const dx = (Math.random() - 0.5) * 44;
+            el.style.setProperty('--dx', dx + 'px');
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 760);
+        }, { passive: true });
+    </script>
+</body>
+</html>

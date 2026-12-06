@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J]L[M - Zusammenfassung</title>
+    
+    <!-- PWA Manifest & App-Icons für Mobiltelefone -->
+    <link rel="manifest" href='data:application/manifest+json,{
+        "name": "J]L[M",
+        "short_name": "J]L[M",
+        "start_url": "LE_index.html",
+        "display": "standalone",
+        "background_color": "#f1f5f9",
+        "theme_color": "#1e3a8a",
+        "icons": [{
+            "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%231e3a8a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fbbf24%27 stroke-width=%272%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fbbf24%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E",
+            "sizes": "192x192 512x512",
+            "type": "image/svg+xml"
+        }]
+    }'>
+    
+    <!-- Meta-Tags für iOS & Android App-Feeling -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Jennys Moodle">
+    <meta name="theme-color" content="#1e3a8a">
+    
+    <!-- Favicon für Browser-Tabs -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%231e3a8a%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2782%27 fill=%27none%27 stroke=%27%23fbbf24%27 stroke-width=%272%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fbbf24%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E">
+
+    <!-- Modernes Schriftduo: Playfair Display (Serif) & Inter (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f1f5f9;
+            --panel-bg: #ffffff;
+            --primary-blue: #1e3a8a;
+            --primary-blue-hover: #1e40af;
+            --accent-gold: #b45309;
+            --border-color: #cbd5e1;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(180, 83, 9, 0.04) 0px, transparent 50%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            position: relative;
+        }
+
+        /* --- Moodle Header & Burger Menü --- */
+        .moodle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .brand-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Burger Menu Button */
+        .burger-btn {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .burger-btn:hover {
+            border-color: var(--primary-blue);
+            background: #eff6ff;
+        }
+
+        .burger-line {
+            width: 18px;
+            height: 2px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* --- Fullscreen Overlay Burger Menu (Fixed & Versteckt) --- */
+        .drawer-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            justify-content: flex-end;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .drawer-menu.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-content {
+            width: 100%;
+            max-width: 320px;
+            height: 100%;
+            background: #ffffff;
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .drawer-menu.open .drawer-content {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+
+        .close-drawer {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .drawer-link {
+            padding: 12px 16px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .drawer-link:hover {
+            background: #eff6ff;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* --- Inhalt der Zusammenfassung --- */
+        .content-body {
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem;
+            color: var(--primary-blue);
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-top: 16px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .flow-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin: 12px 0 15px 0;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        /* Klausur-Fallen & Highlight-Boxen */
+        .callout-box {
+            background: #fefce8;
+            border-left: 4px solid var(--accent-gold);
+            padding: 14px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 15px 0;
+        }
+
+        .callout-box p {
+            color: #78350f;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .callout-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .callout-box ul,
+        .callout-box ol {
+            margin-bottom: 8px;
+        }
+
+        .callout-box li {
+            color: #78350f;
+        }
+
+        .conclusion-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            margin-top: 25px;
+        }
+
+        .conclusion-box h3 {
+            color: var(--primary-blue);
+            font-size: 1rem;
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .conclusion-box p {
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .conclusion-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide-out Burger Menü (Overlay) -->
+    <div class="drawer-menu" id="drawerMenu" onclick="closeMenuOnOverlay(event)">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <span style="font-family: 'Playfair Display', serif; font-weight: 700; color: var(--primary-blue);">Navigation</span>
+                <button class="close-drawer" onclick="toggleMenu()">✕</button>
+            </div>
+            <div class="drawer-links">
+                <a href="LE8_index.html" class="drawer-link">Zurück zu LE8</a>
+                <a href="LE8_Zusammenfassung.html" class="drawer-link" style="background: #eff6ff; color: var(--primary-blue); border-color: var(--primary-blue);">📖 Zusammenfassung lesen</a>
+                <a href="LE8_Quiz1.html" class="drawer-link">📝 Quiz 1 starten</a>
+                <a href="#" class="drawer-link" onclick="toggleMenu()">⚙️ Einstellungen</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Moodle Header -->
+        <div class="moodle-header">
+            <a href="LE1_index_3.html" class="brand-wrapper">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="36" height="36">
+                    <defs>
+                        <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1e3a8a" />
+                            <stop offset="100%" stop-color="#0f172a" />
+                        </linearGradient>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fbbf24" />
+                            <stop offset="100%" stop-color="#b45309" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="86" fill="url(#blueGrad)" />
+                    <circle cx="100" cy="100" r="82" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+                    <text x="100" y="118" font-family="'Playfair Display', Georgia, serif" font-size="52" font-weight="bold" fill="url(#goldGrad)" text-anchor="middle">J</text>
+                </svg>
+                <div>
+                    <div class="brand-title">J]L[M</div>
+                    <div class="brand-subtitle">Lernplattform</div>
+                </div>
+            </a>
+            <button class="burger-btn" onclick="toggleMenu()" aria-label="Menü öffnen">
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+                <div class="burger-line"></div>
+            </button>
+        </div>
+
+        <!-- Inhalt der Zusammenfassung (1 zu 1 aus LE8_Zusammenfassung_SB1K6_2.docx übernommen) -->
+        <div class="content-body">
+            <h1>LE8 – Gesundheitsverhaltensmodelle</h1>
+
+            <h2>1. Wozu dienen Gesundheitsverhaltensmodelle?</h2>
+            <p>Gesundheitsverhalten umfasst Verhaltensweisen, die Gesundheit fördern bzw. erhalten, etwa gesunde Ernährung und Bewegung, sowie die Unterlassung gesundheitsschädigender Verhaltensweisen wie Rauchen.</p>
+            <p>Gesundheitsverhaltensmodelle sollen erklären und vorhersagen:</p>
+            <ul>
+                <li>Warum zeigen Menschen gesundes bzw. ungesundes Verhalten?</li>
+                <li>Welche Determinanten (Einflussfaktoren) bestimmen dieses Verhalten?</li>
+                <li>An welchen Faktoren können Interventionen ansetzen?</li>
+            </ul>
+            <p>Im Gegensatz zu Selbstregulationstheorien betrachten Gesundheitsverhaltensmodelle stärker bewusste und willentlich steuerbare Faktoren und suchen konkrete „Stellschrauben“, über die Verhalten verändert werden kann.<br>
+            SB1_K6-Verhaltensmodelle.pdf</p>
+
+            <h2>2. Drei wichtige Modelltypen</h2>
+
+            <h3>Kontinuierliche Prädiktionsmodelle</h3>
+            <p>Prädiktor = Vorhersagefaktor.<br>
+            Sie gehen davon aus, dass bestimmte Faktoren unterschiedlich stark ausgeprägt sind. Je nach Ausprägung steigt oder sinkt die Wahrscheinlichkeit eines Gesundheitsverhaltens bzw. einer Intention.<br>
+            Sie fragen vor allem:<br>
+            Welche Faktoren sagen Intention bzw. Verhalten vorher?<br>
+            Dazu gehören z. B.:</p>
+            <ul>
+                <li>HBM (Health Belief Model – Modell gesundheitlicher Überzeugungen)</li>
+                <li>PMT (Protection Motivation Theory – Schutzmotivationstheorie)</li>
+                <li>TPB (Theory of Planned Behavior – Theorie des geplanten Verhaltens)</li>
+                <li>SCT (Social Cognitive Theory – Sozial-kognitive Theorie)</li>
+            </ul>
+
+            <h3>Dynamische Stufenmodelle</h3>
+            <p>Verhaltensänderung erfolgt nicht auf einem linearen Kontinuum, sondern über verschiedene qualitativ unterschiedliche Stufen.<br>
+            Eine Person befindet sich bezüglich eines bestimmten Verhaltens nur auf einer Stufe gleichzeitig, kann sich aber vorwärts und rückwärts bewegen.<br>
+            Daraus folgen tailored interventions (maßgeschneiderte Interventionen):<br>
+            → Die Intervention wird an die jeweilige Stufe angepasst.<br>
+            Beispiele:</p>
+            <ul>
+                <li>TTM (Transtheoretical Model of Behavior Change – Transtheoretisches Modell der Verhaltensänderung)</li>
+                <li>PAPM (Precaution Adoption Process Model – Prozessmodell präventiven Handelns)</li>
+            </ul>
+
+            <h3>Volitionale Modelle</h3>
+            <p>Volition = Umsetzung einer Absicht in tatsächliches Handeln.<br>
+            Sie setzen nach der Intentionsbildung an:</p>
+            <div class="flow-box">
+                Intention<br>
+                ↓<br>
+                Wie wird daraus Verhalten?<br>
+                ↓<br>
+                Verhalten
+            </div>
+            <p>Sie beschäftigen sich besonders mit der IBG (Intention-Behaviour Gap – Intentions-Verhaltens-Lücke).<br>
+            SB1_K6-Verhaltensmodelle.pdf</p>
+
+            <div class="callout-box">
+                <p><strong>AK-Fallen</strong><br>
+                In der AK waren alle folgenden Behauptungen falsch:</p>
+                <ul>
+                    <li>Gesundheitsverhaltensmodelle setzen primär an unbewussten Faktoren an ❌</li>
+                    <li>Tailored Interventions beruhen auf kontinuierlichen Modellen ❌</li>
+                    <li>Stufenmodelle nehmen eine lineare Veränderung an ❌</li>
+                    <li>Kontinuierliche Modelle erklären typischerweise die Intentions-Verhaltens-Lücke ❌</li>
+                    <li>Volitionale Modelle erklären vor allem Prozesse vor der Intention ❌</li>
+                </ul>
+                <p>AFG_AK2026SoSe.pdf</p>
+            </div>
+
+            <h2>3. HBM (Health Belief Model – Modell gesundheitlicher Überzeugungen)</h2>
+            <p>Das HBM (Health Belief Model – Modell gesundheitlicher Überzeugungen) nach Rosenstock gehört zu den ältesten Gesundheitsverhaltensmodellen.<br>
+            Es ist:</p>
+            <ul>
+                <li>ein kontinuierliches Prädiktionsmodell</li>
+                <li>und eine Furchtappell-Theorie.</li>
+            </ul>
+            <p>Furchtappell = Botschaft, die auf eine gesundheitliche Bedrohung aufmerksam macht.<br>
+            Grundidee:<br>
+            Menschen zeigen eher Gesundheitsverhalten, wenn sie sich bedroht fühlen und gleichzeitig einen ausreichenden Nutzen im Schutzverhalten sehen.</p>
+
+            <h3>Modellstruktur</h3>
+            <div class="flow-box">
+                Vulnerabilität = Wie anfällig bin ich?<br>
+                ●<br>
+                Schweregrad/Konsequenzen = Wie schlimm wäre die Erkrankung?<br>
+                ↓<br>
+                wahrgenommene Bedrohung<br><br>
+                Subjektiver Nutzen = Was bringt mir das Verhalten?<br>
+                −<br>
+                Subjektive Kosten = Welche Nachteile/Aufwände hat es?<br>
+                ↓<br>
+                erwartete Effektivität
+            </div>
+            <p>Zusätzlich:</p>
+            <ul>
+                <li>Gesundheitsmotivation = allgemeine Bereitschaft, sich mit Gesundheit auseinanderzusetzen</li>
+                <li>● Handlungsanreize/Hinweisreize z. B. Symptome, Gesundheitskampagnen</li>
+            </ul>
+            <div class="flow-box">
+                ↓<br>
+                Gesundheitsverhalten
+            </div>
+            <p>Also vereinfacht:</p>
+            <div class="flow-box">
+                Vulnerabilität + Schweregrad → wahrgenommene Bedrohung<br>
+                Nutzen − Kosten → erwartete Effektivität<br>
+                Bedrohung + Effektivität + Gesundheitsmotivation + Handlungsanreize → Gesundheitsverhalten
+            </div>
+
+            <h3>Wichtig</h3>
+            <p>Es geht um die subjektiv wahrgenommene Bedrohung, nicht um das objektive Krankheitsrisiko.<br>
+            Menschen können ihr eigenes Risiko beispielsweise unterschätzen.</p>
+
+            <h3>Befunde und Kritik</h3>
+            <p>Die Vorhersagekraft des HBM (Health Belief Model – Modell gesundheitlicher Überzeugungen) ist insgesamt eher schwach.<br>
+            In Meta-Analysen gehörten die wahrgenommenen Kosten zu den stärkeren Prädiktoren, während der Schweregrad eher schwach war.<br>
+            Kritisiert werden insbesondere:</p>
+            <ul>
+                <li>fehlende Selbstwirksamkeit,</li>
+                <li>geringe Berücksichtigung sozialer Faktoren,</li>
+                <li>geringe Berücksichtigung emotionaler Faktoren,</li>
+                <li>fehlende volitionale Prozesse,</li>
+                <li>eher statische Betrachtung.</li>
+            </ul>
+
+            <div class="callout-box">
+                <p><strong>AK-Falle</strong><br>
+                Selbstwirksamkeit ist keine zentrale ursprüngliche Komponente des HBM (Health Belief Model – Modell gesundheitlicher Überzeugungen).<br>
+                AFG_AK2026SoSe.pdf</p>
+            </div>
+
+            <h2>4. PMT (Protection Motivation Theory – Schutzmotivationstheorie)</h2>
+            <p>Die PMT (Protection Motivation Theory – Schutzmotivationstheorie) nach Rogers ähnelt dem HBM (Health Belief Model – Modell gesundheitlicher Überzeugungen), ergänzt aber besonders:</p>
+            <ul>
+                <li>Selbstwirksamkeit</li>
+                <li>Schutzmotivation</li>
+            </ul>
+            <p>Schutzmotivation entspricht ungefähr der Intention, ein Schutzverhalten auszuführen.<br>
+            SB1_K6-Verhaltensmodelle.pdf</p>
+            <p>Es gibt zwei zentrale Bewertungsprozesse.</p>
+
+            <h3>1. Bedrohungseinschätzung</h3>
+            <div class="flow-box">
+                Schweregrad<br>
+                Vulnerabilität − Belohnungen des Risikoverhaltens<br>
+                ↓<br>
+                Bedrohungseinschätzung
+            </div>
+            <p>Belohnungen können sein:</p>
+            <ul>
+                <li>extern: z. B. soziale Anerkennung beim Rauchen</li>
+                <li>intern: z. B. Entspannung durch Rauchen.</li>
+            </ul>
+
+            <h3>2. Bewältigungseinschätzung</h3>
+            <div class="flow-box">
+                Handlungswirksamkeit<br>
+                Selbstwirksamkeit − Handlungskosten<br>
+                ↓<br>
+                Bewältigungseinschätzung
+            </div>
+            <p>Handlungswirksamkeit = „Funktioniert das Schutzverhalten überhaupt?“<br>
+            Beispiel: „Wenn ich aufhöre zu rauchen, sinkt mein Krebsrisiko.“<br>
+            Selbstwirksamkeit = „Kann ich das Verhalten trotz Hindernissen umsetzen?“<br>
+            Beispiel: „Auch wenn meine Freunde weiterrauchen, kann ich aufhören.“<br>
+            Handlungskosten können:</p>
+            <ul>
+                <li>emotional,</li>
+                <li>finanziell,</li>
+                <li>sozial</li>
+            </ul>
+            <p>sein.</p>
+
+            <h3>Gesamtschema</h3>
+            <div class="flow-box">
+                Gesundheitsinformationen<br>
+                ↓<br>
+                Bedrohungseinschätzung + Bewältigungseinschätzung<br>
+                ↓<br>
+                Schutzmotivation / Intention<br>
+                ↓<br>
+                Gesundheitsverhalten
+            </div>
+
+            <h3>Befunde</h3>
+            <p>Besonders wichtig:<br>
+            Bewältigungseinschätzung &gt; Bedrohungseinschätzung<br>
+            Und innerhalb der Bewältigung war die Selbstwirksamkeit besonders bedeutsam.<br>
+            Bei niedriger Selbstwirksamkeit wurde die Vulnerabilität weitgehend bedeutungslos und es entstand keine entsprechende Schutzmotivation.<br>
+            SB1_K6-Verhaltensmodelle.pdf</p>
+
+            <div class="callout-box">
+                <p><strong>AK-Falle</strong><br>
+                „Bei niedriger Selbstwirksamkeit wird Vulnerabilität besonders wichtig.“ → Falsch.</p>
+            </div>
+
+            <h2>5. TPB (Theory of Planned Behavior – Theorie des geplanten Verhaltens)</h2>
+            <p>Die TPB (Theory of Planned Behavior – Theorie des geplanten Verhaltens) nach Ajzen ist ein kontinuierliches Prädiktionsmodell.<br>
+            Zentrales Element:<br>
+            Intention = bewusste Entscheidung, ein bestimmtes Verhalten auszuführen.<br>
+            Die Intention entsteht aus drei Faktoren:</p>
+
+            <h3>Einstellung</h3>
+            <div class="flow-box">
+                Erwartete Konsequenzen des Verhaltens<br>
+                ↓<br>
+                Einstellung
+            </div>
+            <p>Beispiel:<br>
+            „Mit dem Rauchen aufzuhören ist gesund.“</p>
+
+            <h3>Subjektive Norm</h3>
+            <div class="flow-box">
+                Normative Überzeugungen wichtiger Personen<br>
+                ↓<br>
+                subjektive Norm
+            </div>
+            <p>Beispiel:<br>
+            „Mein Partner erwartet von mir, dass ich aufhöre.“</p>
+
+            <h3>Wahrgenommene Verhaltenskontrolle</h3>
+            <div class="flow-box">
+                Kontrollüberzeugungen<br>
+                ↓<br>
+                wahrgenommene Verhaltenskontrolle
+            </div>
+            <p>Beispiel:<br>
+            „Ich habe die Kontrolle darüber, regelmäßig Kondome zu benutzen.“</p>
+
+            <h3>Gesamtschema</h3>
+            <div class="flow-box">
+                Einstellung ↘<br>
+                Subjektive Norm → Intention → Gesundheitsverhalten<br>
+                Wahrgenommene Verhaltenskontrolle ↗ und teilweise auch direkt → Gesundheitsverhalten
+            </div>
+            <p>Die wahrgenommene Verhaltenskontrolle der TPB (Theory of Planned Behavior – Theorie des geplanten Verhaltens) ist der Selbstwirksamkeit sehr ähnlich, aber breiter gefasst.<br>
+            SB1_K6-Verhaltensmodelle.pdf</p>
+
+            <h3>TACT-Prinzip</h3>
+            <p>Bei der Messung muss das Verhalten möglichst genau beschrieben werden:</p>
+            <ul>
+                <li>T – Target = Ziel</li>
+                <li>A – Action = Handlung</li>
+                <li>C – Context = Kontext</li>
+                <li>T – Time = Zeitpunkt.</li>
+            </ul>
+            <p>Beispiel:<br>
+            „In den nächsten sechs Monaten bei jedem Wetter dreimal wöchentlich 5 km joggen.“</p>
+
+            <h3>Kritik</h3>
+            <p>Das große Problem:<br>
+            Intention ≠ automatisch Verhalten.<br>
+            In einer Meta-Analyse erklärte die Intention nur etwa 19,3 % der Varianz des Gesundheitsverhaltens.<br>
+            Das führt direkt zur IBG (Intention-Behaviour Gap – Intentions-Verhaltens-Lücke).</p>
+
+            <div class="callout-box">
+                <p><strong>AK</strong><br>
+                Wahrgenommene Kontrollüberzeugung der TPB (Theory of Planned Behavior – Theorie des geplanten Verhaltens) ist Selbstwirksamkeit sehr ähnlich → wahr.<br>
+                AFG_AK2026SoSe.pdf</p>
+            </div>
+
+            <h2>6. SCT (Social Cognitive Theory – Sozial-kognitive Theorie)</h2>
+            <p>Das zentrale Element der SCT (Social Cognitive Theory – Sozial-kognitive Theorie) nach Bandura ist die:<br>
+            Selbstwirksamkeitserwartung<br>
+            = Einschätzung, ein Verhalten auch bei Hindernissen erfolgreich ausführen zu können.</p>
+
+            <h3>Vier Quellen der Selbstwirksamkeit</h3>
+            <ol>
+                <li><strong>Eigene erfolgreiche Erfahrung</strong><br>
+                Wichtigste Quelle.<br>
+                „Ich habe es schon einmal geschafft.“<br>
+                Besonders hilfreich ist eine internale Attribution (Erfolg wird der eigenen Fähigkeit zugeschrieben).</li>
+                <li><strong>Stellvertretende Erfahrung</strong><br>
+                „Eine Person, die mir ähnlich ist, schafft es – also könnte ich es auch schaffen.“</li>
+                <li><strong>Soziale Ermutigung</strong><br>
+                Glaubwürdiger Zuspruch anderer.</li>
+                <li><strong>Physiologische Erregung</strong><br>
+                Körperliche Reaktionen beeinflussen die Einschätzung der eigenen Fähigkeiten.<br>
+                Beispiel:<br>
+                Starkes Herzklopfen → „Ich bin dieser Situation nicht gewachsen.“</li>
+            </ol>
+
+            <h3>Modellstruktur</h3>
+            <div class="flow-box">
+                Eigene erfolgreiche Erfahrung<br>
+                stellvertretende Erfahrung<br>
+                soziale Ermutigung<br>
+                physiologische Erregung<br>
+                ↓<br>
+                Selbstwirksamkeit<br>
+                ● Handlungsergebniserwartung = Welche Folgen wird mein Verhalten haben?<br>
+                ↓<br>
+                Ziele / Intention<br>
+                ↓<br>
+                Gesundheitsverhalten
+            </div>
+            <p>Zusätzlich wirken soziokulturelle Faktoren hemmend oder fördernd.</p>
+
+            <h3>Spezifische Selbstwirksamkeit</h3>
+            <p>Bandura betont besonders verhaltensspezifische Selbstwirksamkeit.<br>
+            Eine Person kann also denken:<br>
+            „Sport schaffe ich problemlos.“<br>
+            aber:<br>
+            „Vorsorgetermine bekomme ich nicht geregelt.“</p>
+
+            <div class="callout-box">
+                <p><strong>AK</strong></p>
+                <ul>
+                    <li>eigene erfolgreiche Erfahrung = besonders wichtige Quelle ✅</li>
+                    <li>Bandura betont hauptsächlich generalisierte Selbstwirksamkeit ❌</li>
+                </ul>
+                <p>AFG_AK2026SoSe.pdf</p>
+            </div>
+
+            <h2>7. Motivation vs. Volition</h2>
+            <p>Motivation = Streben nach einem Ziel.<br>
+            Sie erklärt:<br>
+            Warum möchte ich etwas tun?<br>
+            Motivation kann sein:</p>
+            <ul>
+                <li>intrinsisch = Handlung selbst bzw. ihr inhaltliches Ziel ist motivierend</li>
+                <li>extrinsisch = äußere Belohnung, Druck oder Konsequenzen motivieren.</li>
+            </ul>
+            <p>Volition = Umsetzung des Ziels in tatsächliches Verhalten.<br>
+            Sie erklärt:<br>
+            Wie schaffe ich es, das Gewollte tatsächlich zu tun?<br>
+            Kurz:</p>
+            <div class="flow-box">
+                Motivation = wollen<br>
+                Volition = machen
+            </div>
+
+            <h2>8. IBG (Intention-Behaviour Gap – Intentions-Verhaltens-Lücke)</h2>
+            <p>Die IBG (Intention-Behaviour Gap – Intentions-Verhaltens-Lücke) beschreibt die Diskrepanz zwischen:<br>
+            „Ich will es tun.“<br>
+            und<br>
+            „Ich tue es tatsächlich.“<br>
+            Intentionen allein erklären meist nur etwa 20 % der Varianz des Verhaltens.</p>
+
+            <h3>Vier mögliche Gruppen</h3>
+            <ul>
+                <li>Intention vorhanden + Verhalten vorhanden → keine Lücke</li>
+                <li>keine Intention + kein Verhalten → keine Lücke</li>
+                <li>Intention vorhanden + kein Verhalten → klassische Intentions-Verhaltens-Lücke</li>
+                <li>keine Intention + Verhalten vorhanden → ebenfalls Diskrepanz</li>
+            </ul>
+            <p>Bei körperlicher Aktivität hatten in einer Meta-Analyse:</p>
+            <ul>
+                <li>42 % Intention + Verhalten</li>
+                <li>21 % keine Intention + kein Verhalten</li>
+                <li>36 % Intention + kein Verhalten</li>
+                <li>2 % keine Intention + Verhalten.</li>
+            </ul>
+            <p>Von allen Personen mit Intention handelten 46 % trotzdem nicht.</p>
+
+            <h3>Was hilft gegen die IBG (Intention-Behaviour Gap – Intentions-Verhaltens-Lücke)?</h3>
+            <ul>
+                <li><strong>Handlungsplanung / Implementierungsintention</strong><br>
+                Konkrete Wenn-Dann-Pläne.<br>
+                Beispiel:<br>
+                „Wenn ich heute mit dem Abendessen fertig bin, verzichte ich auf Nachtisch.“</li>
+                <li><strong>Bewältigungsplanung</strong><br>
+                Vorab planen, wie mit Hindernissen umgegangen wird.<br>
+                Beispiel:<br>
+                „Wenn es zum Laufen zu heiß ist, gehe ich schwimmen.“</li>
+                <li><strong>Selbstbeobachtung</strong><br>
+                Eigenes Verhalten laufend überprüfen.</li>
+                <li><strong>Handlungsorientierung</strong><br>
+                Handlungsorientierte Menschen versuchen nach Misserfolgen eher aktiv, die Lücke zwischen Soll und Ist zu schließen.<br>
+                Lageorientierte Personen beschäftigen sich stärker mit der Situation selbst und können dadurch in ihrer Handlung blockiert werden.</li>
+            </ul>
+
+            <h2>9. TTM (Transtheoretical Model of Behavior Change – Transtheoretisches Modell der Verhaltensänderung)</h2>
+            <p>Das TTM (Transtheoretical Model of Behavior Change – Transtheoretisches Modell der Verhaltensänderung) nach Prochaska und DiClemente ist ein dynamisches Stufenmodell.<br>
+            Ursprünglich wurde es zur Erklärung der Rauchentwöhnung entwickelt.<br>
+            Transtheoretisch bedeutet, dass Bestandteile verschiedener Theorien kombiniert wurden.<br>
+            AFG_AK2026SoSe.pdf</p>
+
+            <h3>Die sechs Stufen</h3>
+            <ol>
+                <li><strong>Präkontemplation</strong><br>
+                = Absichtslosigkeit / Sorglosigkeit<br>
+                Keine Änderungsbereitschaft.<br>
+                Üblicherweise ist innerhalb der nächsten 6 Monate keine Änderung vorgesehen.<br>
+                Häufiger Auslöser für den Übergang:<br>
+                äußerer Reiz z. B. ärztliche Warnung, Gesundheitskampagne
+                <div class="flow-box">↓ Stufe 2</div>
+                </li>
+                <li><strong>Kontemplation</strong><br>
+                = Bewusstwerdung<br>
+                Die Person wägt Pro und Contra ab.<br>
+                Wichtig:<br>
+                Noch keine konkrete Intention und keine konkrete Planung.
+                <div class="flow-box">↓</div>
+                </li>
+                <li><strong>Vorbereitung</strong><br>
+                Jetzt entstehen:
+                <ul>
+                    <li>starke Motivation,</li>
+                    <li>konkrete Intention,</li>
+                    <li>konkrete Planung.</li>
+                </ul>
+                Erste kleine Verhaltensschritte können bereits vorkommen.
+                <div class="flow-box">↓</div>
+                </li>
+                <li><strong>Handlung</strong><br>
+                Das Verhalten wird tatsächlich sichtbar verändert.<br>
+                Hoher Aufwand und erhöhte Rückfallgefahr.
+                <div class="flow-box">↓</div>
+                </li>
+                <li><strong>Aufrechterhaltung</strong><br>
+                Das neue Verhalten wird zunehmend zur Routine.
+                <div class="flow-box">↓</div>
+                </li>
+                <li><strong>Stabilisierung</strong><br>
+                Das Verhalten wird weitgehend automatisiert und benötigt weniger bewusste Anstrengung.</li>
+            </ol>
+            <p>Aber:<br>
+            Der Verlauf ist nicht einfach linear.</p>
+            <div class="flow-box">
+                Stabilisierung ↘ Aufrechterhaltung ↘ Handlung ↘ usw.
+            </div>
+            <p>Rückfälle auf vorherige Stufen sind möglich.</p>
+
+            <h3>Veränderungsprozesse</h3>
+            <p>Frühe Stufen → besonders kognitiv-affektive Prozesse<br>
+            z. B.:</p>
+            <ul>
+                <li>Bewusstsein erhöhen</li>
+                <li>Selbstbild neu bewerten</li>
+                <li>emotionale Relevanz erhöhen.</li>
+            </ul>
+            <p>Spätere Stufen → besonders verhaltensorientierte Prozesse<br>
+            z. B.:</p>
+            <ul>
+                <li>Stimuluskontrolle</li>
+                <li>Gegenkonditionierung</li>
+                <li>soziale Unterstützung</li>
+                <li>Verstärkung.</li>
+            </ul>
+
+            <h3>Zusätzlich wichtig</h3>
+            <p><strong>Entscheidungsbalance</strong><br>
+            Abwägen von:<br>
+            Pro vs. Contra<br>
+            Früh überwiegen häufig Nachteile einer Veränderung.<br>
+            Später werden positive Folgen wichtiger.</p>
+            <p><strong>Selbstwirksamkeit</strong><br>
+            Sie steigt tendenziell mit höheren Stufen.</p>
+
+            <h3>Kritik</h3>
+            <p>Die Stufengrenzen sind teilweise wenig empirisch begründet.<br>
+            Beispiel:<br>
+            Warum genau 6 Monate?<br>
+            Daher wird das TTM (Transtheoretical Model of Behavior Change – Transtheoretisches Modell der Verhaltensänderung) teilweise als Pseudostufenmodell kritisiert:<br>
+            → Eigentlich kontinuierliche Veränderungen werden künstlich in Stufen eingeteilt.<br>
+            Auch soziale Prozesse werden relativ wenig berücksichtigt.</p>
+
+            <div class="callout-box">
+                <p><strong>AK – unbedingt lernen</strong></p>
+                <ul>
+                    <li>Planung des Rauchstopps = Stufe 3 Vorbereitung ✅</li>
+                    <li>Rückfall auch nach Stabilisierung möglich ✅</li>
+                    <li>Intention bereits auf Stufe 2 ❌</li>
+                    <li>Übergang 1 → 2 häufig durch äußeren Reiz ✅</li>
+                    <li>kognitiv-affektive Prozesse besonders in frühen Stufen ✅</li>
+                </ul>
+                <p>AFG_AK2026SoSe.pdf</p>
+            </div>
+
+            <h2>10. PAPM (Precaution Adoption Process Model – Prozessmodell präventiven Handelns)</h2>
+            <p>Das PAPM (Precaution Adoption Process Model – Prozessmodell präventiven Handelns) nach Weinstein ist ebenfalls ein Stufenmodell und ähnelt dem TTM (Transtheoretical Model of Behavior Change – Transtheoretisches Modell der Verhaltensänderung).<br>
+            Der zentrale Unterschied:<br>
+            Das PAPM (Precaution Adoption Process Model – Prozessmodell präventiven Handelns) unterscheidet zwischen:<br>
+            „Ich weiß davon noch gar nichts.“<br>
+            und<br>
+            „Ich weiß davon, beschäftige mich aber nicht damit.“</p>
+
+            <h3>Die sieben Stufen</h3>
+            <div class="flow-box">
+                1. Unkenntnis<br>
+                ↓<br>
+                2. Kenntnis, aber keine Beschäftigung<br>
+                ↓<br>
+                3. Entscheidung wird erwogen<br>
+                Dann Verzweigung:<br>
+                Stufe 3 → 4. Entscheidung gegen Handlung<br>
+                oder<br>
+                Stufe 3 → 5. Entscheidung für Handlung<br>
+                ↓<br>
+                6. Handlung<br>
+                ↓<br>
+                7. Aufrechterhaltung
+            </div>
+            <p>Besonderheit:<br>
+            Eine Person kann sich bewusst gegen das Gesundheitsverhalten entscheiden.<br>
+            Rückfälle auf frühere Stufen sind möglich, aber:<br>
+            nicht zurück auf Stufe 1, weil bereits erworbenes Wissen nicht wieder verschwindet.<br>
+            Für den Übergang von Entscheidung zu Intention spielt unter anderem die persönliche Vulnerabilität eine Rolle. Bei der Umsetzung werden situative Hindernisse wichtiger.<br>
+            Das PAPM (Precaution Adoption Process Model – Prozessmodell präventiven Handelns) ist deutlich weniger erforscht als das TTM (Transtheoretical Model of Behavior Change – Transtheoretisches Modell der Verhaltensänderung).</p>
+
+            <h2>11. RPM (Relapse Prevention Model – Rückfallmodell)</h2>
+            <p>Das RPM (Relapse Prevention Model – Rückfallmodell) nach Marlatt und Gordon stammt besonders aus der Suchtforschung.<br>
+            Es beschäftigt sich damit:<br>
+            Warum fällt eine Person nach erfolgreicher Verhaltensänderung wieder in altes Verhalten zurück?<br>
+            Das RPM (Relapse Prevention Model – Rückfallmodell) ist weder eindeutig kontinuierliches Modell noch klassisches Stufenmodell und betont vor allem volitionale Prozesse.<br>
+            Grundannahme:</p>
+            <div class="flow-box">
+                Problem- bzw. Suchtverhalten wurde gelernt<br>
+                ↓<br>
+                es muss wieder umgelernt werden.
+            </div>
+
+            <h3>Hochrisikosituationen</h3>
+            <p>Besonders rückfallgefährlich sind:</p>
+            <ul>
+                <li>negative emotionale Zustände – besonders häufig</li>
+                <li>soziale Konflikte</li>
+                <li>sozialer Druck</li>
+                <li>positive emotionale Zustände bzw. Austesten der eigenen Willensstärke.</li>
+            </ul>
+
+            <h3>Zwei mögliche Wege</h3>
+            <div class="flow-box">
+                Hochrisikosituation<br>
+                ↓<br>
+                <strong>Erfolgreiche Bewältigung</strong><br>
+                Bewältigung gelingt → Selbstwirksamkeit steigt → zukünftige Bewältigung wahrscheinlicher → Rückfallrisiko sinkt<br><br>
+                <strong>Keine erfolgreiche Bewältigung</strong><br>
+                Bewältigung misslingt → Ausrutscher → Selbstwirksamkeit sinkt → Schuld / Scham / Angst → Abstinenz-Verletzungs-Effekt → erneute Hochrisikosituation → Risiko eines vollständigen Rückfalls steigt
+            </div>
+
+            <h3>Abstinenz-Verletzungs-Effekt</h3>
+            <p>Ein einzelner Ausrutscher führt zu negativen Gefühlen und kann dadurch selbst zum Auslöser eines weiteren Rückfalls werden.<br>
+            Auch die Attribution (Ursachenzuschreibung) ist wichtig.<br>
+            Ungünstig:<br>
+            „Ich bin einfach zu schwach.“<br>
+            Günstiger:<br>
+            „Diese konkrete Situation war besonders schwierig.“<br>
+            Für die Praxis sind deshalb besonders wichtig:</p>
+            <ul>
+                <li>Hochrisikosituationen erkennen,</li>
+                <li>Bewältigungsstrategien trainieren,</li>
+                <li>Rückfälle sinnvoll interpretieren.</li>
+            </ul>
+
+            <h2>12. HAPA (Health Action Process Approach – Sozial-kognitives Prozessmodell gesundheitlichen Handelns)</h2>
+            <p>Der HAPA (Health Action Process Approach – Sozial-kognitives Prozessmodell gesundheitlichen Handelns) nach Schwarzer verbindet Elemente verschiedener Modelle.<br>
+            Deshalb ist er ein:<br>
+            Hybrid-Modell = Kombination aus kontinuierlichem Prädiktionsmodell und Stufen-/Phasenmodell.<br>
+            AFG_AK2026SoSe.pdf<br>
+            Der HAPA (Health Action Process Approach – Sozial-kognitives Prozessmodell gesundheitlichen Handelns) soll besonders die Lücke zwischen Intention und tatsächlichem Verhalten erklären.</p>
+
+            <h3>1. Motivationale Phase</h3>
+            <p>Auch präintentionale Phase genannt.<br>
+            Drei zentrale Faktoren:</p>
+            <ul>
+                <li>Risikowahrnehmung = Wie gefährdet bin ich?</li>
+                <li>● Handlungsergebniserwartung = Welche Folgen hätte die Verhaltensänderung?</li>
+                <li>● Selbstwirksamkeit = Kann ich das schaffen?</li>
+            </ul>
+            <div class="flow-box">
+                ↓<br>
+                INTENTION
+            </div>
+            <p>Damit endet die motivationale Phase.</p>
+
+            <h3>2. Volitionale Phase</h3>
+            <p>Jetzt geht es um die Umsetzung.</p>
+            <p><strong>Präaktionale Phase</strong></p>
+            <div class="flow-box">
+                Intention<br>
+                ↓<br>
+                konkrete Planung<br>
+                z. B.: Wann? Wo? Wie?<br>
+                ↓
+            </div>
+            <p><strong>Aktionale Phase</strong></p>
+            <div class="flow-box">
+                Planung<br>
+                ↓<br>
+                Verhalten wird ausgeführt<br>
+                Dabei braucht die Person:
+                <ul>
+                    <li>hohe Aufmerksamkeit,</li>
+                    <li>Handlungskontrolle,</li>
+                    <li>Emotionsregulation,</li>
+                    <li>Selbstwirksamkeit zur Aufrechterhaltung.</li>
+                </ul>
+                ↓
+            </div>
+            <p><strong>Postaktionale Phase</strong><br>
+            Verhalten wird bewertet.</p>
+            <div class="flow-box">
+                Erfolg/Misserfolg → Attribution → Selbstwirksamkeit verändert sich → ggf. neue Planung / neuer Versuch
+            </div>
+
+            <h3>Gesamtschema</h3>
+            <div class="flow-box">
+                Risikowahrnehmung<br>
+                Handlungsergebniserwartung<br>
+                Selbstwirksamkeit → Intention<br>
+                ↓<br>
+                Planung → Verhalten<br>
+                ↓<br>
+                Aufrechterhaltung / Wiederherstellung
+            </div>
+            <p>Der HAPA (Health Action Process Approach – Sozial-kognitives Prozessmodell gesundheitlichen Handelns) berücksichtigt damit verschiedene Formen bzw. Phasen der Selbstwirksamkeit.</p>
+
+            <h3>Befunde</h3>
+            <p>Besonders wichtig für die AK:<br>
+            In der Untersuchung von Luszczynska &amp; Schwarzer war:</p>
+            <ul>
+                <li>Risikowahrnehmung eher schwach,</li>
+                <li>präaktionale Selbstwirksamkeit wichtig für die Intention,</li>
+                <li>Planung der beste Prädiktor der tatsächlichen Verhaltensänderung.</li>
+            </ul>
+
+            <div class="callout-box">
+                <p><strong>AK</strong></p>
+                <ul>
+                    <li>HAPA (Health Action Process Approach – Sozial-kognitives Prozessmodell gesundheitlichen Handelns) unterscheidet Motivation und Volition ✅</li>
+                    <li>HAPA (Health Action Process Approach – Sozial-kognitives Prozessmodell gesundheitlichen Handelns) = Hybrid-Modell ✅</li>
+                    <li>Aufrechterhaltungs-Selbstwirksamkeit primär für Intentionsbildung ❌</li>
+                    <li>aktionale Phase benötigt wenig Aufmerksamkeit ❌</li>
+                    <li>Risikowahrnehmung war wichtigster Prädiktor ❌</li>
+                </ul>
+                <p>AFG_AK2026SoSe.pdf</p>
+            </div>
+
+            <h2>13. Was haben die Modelle gemeinsam?</h2>
+            <p>Viele Modelle verwenden dieselben oder sehr ähnliche Einflussfaktoren.</p>
+
+            <h3>Selbstwirksamkeit</h3>
+            <p>Besonders bei:</p>
+            <ul>
+                <li>PMT (Protection Motivation Theory – Schutzmotivationstheorie)</li>
+                <li>SCT (Social Cognitive Theory – Sozial-kognitive Theorie)</li>
+                <li>TTM (Transtheoretical Model of Behavior Change – Transtheoretisches Modell der Verhaltensänderung)</li>
+                <li>RPM (Relapse Prevention Model – Rückfallmodell)</li>
+                <li>HAPA (Health Action Process Approach – Sozial-kognitives Prozessmodell gesundheitlichen Handelns)</li>
+            </ul>
+            <p>Bei der TPB (Theory of Planned Behavior – Theorie des geplanten Verhaltens) ist die wahrgenommene Verhaltenskontrolle ein ähnliches Konzept.</p>
+
+            <h3>Ergebniserwartung / Konsequenzen</h3>
+            <p>Relevant bei:<br>
+            HBM, PMT, TPB, SCT, PAPM, TTM und HAPA.</p>
+
+            <h3>Risikowahrnehmung / Bedrohung</h3>
+            <p>Relevant bei:<br>
+            HBM, PMT, PAPM, TTM und HAPA.</p>
+
+            <h3>Intention / Ziele</h3>
+            <p>Relevant bei:<br>
+            PMT, TPB, SCT und HAPA.<br>
+            SB1_K6-Verhaltensmodelle.pdf</p>
+            <p>Der Studienbrief betont gleichzeitig, dass die praktische Vorhersagekraft der Gesundheitsverhaltensmodelle insgesamt noch nicht zufriedenstellend ist. Emotionale und soziale Faktoren sollten zukünftig stärker berücksichtigt werden.</p>
+
+            <h2>AK-Fokus – höchste Priorität</h2>
+            <p>Die SoSe-2026-AK zeigt vier große Themenblöcke:</p>
+            <ol>
+                <li><strong>Modelltypen</strong><br>
+                Kontinuierlich → Faktoren sagen Intention/Verhalten vorher.<br>
+                Stufenmodell → verschiedene qualitative Phasen; tailored interventions.<br>
+                Volitional → erklärt Intention → Verhalten.</li>
+                <li><strong>Selbstwirksamkeit</strong><br>
+                HBM (Health Belief Model) → keine zentrale ursprüngliche Selbstwirksamkeit.<br>
+                PMT (Protection Motivation Theory) → Selbstwirksamkeit zentral.<br>
+                TPB (Theory of Planned Behavior) → wahrgenommene Verhaltenskontrolle ähnlich der Selbstwirksamkeit.<br>
+                SCT (Social Cognitive Theory) → eigene erfolgreiche Erfahrung = wichtigste Quelle.</li>
+                <li><strong>TTM (Transtheoretical Model of Behavior Change)</strong><br>
+                1 Präkontemplation → 2 Kontemplation → 3 Vorbereitung → 4 Handlung → 5 Aufrechterhaltung → 6 Stabilisierung<br>
+                Planung = Stufe 3.</li>
+                <li><strong>HAPA (Health Action Process Approach)</strong><br>
+                Motivation ↓ Intention ↓ Volition / Planung ↓ Verhalten<br>
+                Hybrid-Modell.</li>
+            </ol>
+
+            <h2>Die größten AK-Fallen</h2>
+            <ul>
+                <li>Tailored interventions → Stufenmodelle, nicht kontinuierliche Modelle.</li>
+                <li>Stufenmodelle → nicht linear.</li>
+                <li>Volition → nach der Intention.</li>
+                <li>HBM → Selbstwirksamkeit fehlt als zentrale ursprüngliche Komponente.</li>
+                <li>PMT → hohe Selbstwirksamkeit besonders wichtig.</li>
+                <li>TPB → Kontrollüberzeugung ähnlich Selbstwirksamkeit.</li>
+                <li>SCT → eigene erfolgreiche Erfahrung wichtigste Quelle.</li>
+                <li>TTM Stufe 2 → noch keine konkrete Intention/Planung.</li>
+                <li>TTM Stufe 3 → Vorbereitung und Planung.</li>
+                <li>TTM → Rückfälle auch nach späteren Stufen möglich.</li>
+                <li>HAPA → motivationale + volitionale Phase.</li>
+                <li>HAPA → Hybrid-Modell.</li>
+                <li>HAPA aktionale Phase → benötigt viel, nicht wenig Aufmerksamkeit.</li>
+                <li>HAPA → Risikowahrnehmung war empirisch nicht der wichtigste Prädiktor.</li>
+            </ul>
+
+            <h2>In ganz einfach</h2>
+            <p>Die Modelle stellen eigentlich verschiedene Fragen entlang desselben Weges:</p>
+            <ul>
+                <li>HBM (Health Belief Model) → „Bin ich bedroht und lohnt sich Schutz?“</li>
+                <li>PMT (Protection Motivation Theory) → „Bin ich bedroht, funktioniert die Lösung und schaffe ich sie?“</li>
+                <li>TPB (Theory of Planned Behavior) → „Was denke ich darüber, was erwarten andere und kann ich es kontrollieren?“</li>
+                <li>SCT (Social Cognitive Theory) → „Traue ich mir das überhaupt zu?“</li>
+                <li>IBG (Intention-Behaviour Gap) → „Warum tue ich es trotz guter Absicht nicht?“</li>
+                <li>TTM (Transtheoretical Model of Behavior Change) → „Auf welcher Veränderungsstufe bin ich gerade?“</li>
+                <li>PAPM (Precaution Adoption Process Model) → „Weiß ich davon, denke ich darüber nach und entscheide ich mich dafür oder dagegen?“</li>
+                <li>RPM (Relapse Prevention Model) → „Was passiert, wenn ich in eine Hochrisikosituation komme?“</li>
+                <li>HAPA (Health Action Process Approach) → Motivation → Intention → Planung → Verhalten.</li>
+            </ul>
+
+            <div class="conclusion-box">
+                <h3>Fazit</h3>
+                <p>Und der wichtigste rote Faden durch fast das gesamte Kapitel ist: Es reicht nicht zu wissen, was gesund wäre. Man muss motiviert sein, sich die Veränderung zutrauen, eine Intention bilden und sie schließlich durch Planung und Selbstregulation wirklich umsetzen.</p>
+            </div>
+        </div>
+
+        <footer>
+            J]L[M &bull; WiSe26
+        </footer>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const drawer = document.getElementById('drawerMenu');
+            drawer.classList.toggle('open');
+        }
+
+        // Schließt das Menü, wenn man auf den dunklen Hintergrund klickt
+        function closeMenuOnOverlay(e) {
+            if (e.target.id === 'drawerMenu') {
+                toggleMenu();
+            }
+        }
+    </script>
+</body>
+</html>
