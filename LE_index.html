@@ -2,30 +2,20 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>J]L[M</title>
-    
-    <!-- PWA Manifest & App-Icons für Mobiltelefone -->
-    <link rel="manifest" href='data:application/manifest+json,{
-        "name": "J]L[M]",
-        "short_name": "J]L[M",
-        "start_url": "LE_index.html",
-        "display": "standalone",
-        "background_color": "#fdf8f6",
-        "theme_color": "#831843",
-        "icons": [{
-            "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%23831843%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2780%27 fill=%27none%27 stroke=%27%23f5d0fe%27 stroke-width=%272%27 stroke-dasharray=%274 4%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fde68a%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E",
-            "sizes": "192x192 512x512",
-            "type": "image/svg+xml"
-        }]
-    }'>
-    
-    <!-- Meta-Tags für iOS & Android App-Feeling -->
+
+    <!-- PWA & Mobile App Meta-Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Jennys Moodle">
     <meta name="theme-color" content="#831843">
-    
+
+    <!-- Manifest & Apple Touch Icon werden dynamisch mit echten PNG-Daten befüllt -->
+    <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22J%5DL%5BM%22%2C%22short_name%22%3A%22J%5DL%5BM%22%2C%22start_url%22%3A%22LE_index.html%22%2C%22display%22%3A%22standalone%22%7D">
+    <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="">
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 200%27%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2786%27 fill=%27%23831843%27/%3E%3Ccircle cx=%27100%27 cy=%27100%27 r=%2780%27 fill=%27none%27 stroke=%27%23fde68a%27 stroke-width=%272%27/%3E%3Ctext x=%27100%27 y=%27118%27 font-family=%27Georgia, serif%27 font-size=%2752%27 font-weight=%27bold%27 fill=%27%23fde68a%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E">
 
@@ -33,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    
+
     <!-- Supabase JS SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -71,7 +61,7 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 10% 10%, rgba(244, 114, 182, 0.14) 0%, transparent 45%),
                 radial-gradient(circle at 90% 85%, rgba(251, 191, 36, 0.12) 0%, transparent 50%),
                 radial-gradient(circle at 80% 15%, rgba(190, 24, 93, 0.07) 0%, transparent 40%);
@@ -283,6 +273,51 @@
             border-color: #f9a8d4;
             color: var(--primary-berry);
             transform: translateX(4px);
+        }
+
+        .install-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: linear-gradient(135deg, #fff1f2 0%, #fce7f3 100%);
+            border: 1px solid #f9a8d4;
+            border-radius: var(--radius-md);
+            padding: 11px 14px;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .install-banner.visible {
+            display: flex;
+        }
+
+        .install-banner-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-berry);
+            line-height: 1.35;
+            text-align: left;
+        }
+
+        .install-btn {
+            padding: 8px 13px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #9d174d 0%, #be185d 100%);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 3px 10px rgba(190, 24, 93, 0.25);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .install-btn:hover {
+            background: linear-gradient(135deg, #831843 0%, #9d174d 100%);
+            transform: translateY(-1px);
         }
 
         /* --- Supabase Auth Gate Styling --- */
@@ -700,6 +735,12 @@
             </button>
         </div>
 
+        <!-- Installieren-Leiste für Chrome / Edge / Android -->
+        <div class="install-banner" id="installBanner">
+            <span class="install-banner-text">J]L[M als App auf dem Home-Bildschirm speichern?</span>
+            <button type="button" class="install-btn" id="installAppBtn">App installieren</button>
+        </div>
+
         <!-- Slide-out Burger Menü (Drawer) -->
         <div class="drawer-menu" id="drawerMenu">
             <div class="drawer-header">
@@ -772,19 +813,19 @@
                     <span class="nav-left"><span class="le-badge">✨</span> Lerneinheit 5</span>
                     <span class="nav-arrow">→</span>
                 </a>
-                 <a href="LE6_index.html" class="nav-btn">
+                <a href="LE6_index.html" class="nav-btn">
                     <span class="nav-left"><span class="le-badge">🌸</span> Lerneinheit 6</span>
                     <span class="nav-arrow">→</span>
                 </a>
-                 <a href="LE7_index.html" class="nav-btn">
+                <a href="LE7_index.html" class="nav-btn">
                     <span class="nav-left"><span class="le-badge">📖</span> Lerneinheit 7</span>
                     <span class="nav-arrow">→</span>
                 </a>
-                 <a href="LE8_index.html" class="nav-btn">
+                <a href="LE8_index.html" class="nav-btn">
                     <span class="nav-left"><span class="le-badge">🌿</span> Lerneinheit 8</span>
                     <span class="nav-arrow">→</span>
                 </a>
-                 <a href="LE9_index.html" class="nav-btn">
+                <a href="LE9_index.html" class="nav-btn">
                     <span class="nav-left"><span class="le-badge">🧠</span> Lerneinheit 9</span>
                     <span class="nav-arrow">→</span>
                 </a>
@@ -794,9 +835,9 @@
             <div class="support-card">
                 <div class="support-icon">🧋</div>
                 <div class="support-content">
-                    <div class="support-title">Unterstützung & Danke</div>
+                    <div class="support-title">Unterstützung &amp; Danke</div>
                     <div class="support-text">
-                        Diese Lernumgebung wurde mit viel Mühe und einer ordentlichen Portion Kaffee erstellt, um dir das Lernen so leicht wie möglich zu machen. Wenn es dir geholfen hat, freue ich mich riesig über einen virtuellen Kaffee! 
+                        Diese Lernumgebung wurde mit viel Mühe und einer ordentlichen Portion Kaffee erstellt, um dir das Lernen so leicht wie möglich zu machen. Wenn es dir geholfen hat, freue ich mich riesig über einen virtuellen Kaffee!
                     </div>
                     <a href="https://paypal.me/virtualCoffeee?country.x=AT&locale.x=de_DE" target="_blank" rel="noopener noreferrer" class="paypal-btn">
                         <span>☕</span> PayPal-Kaffee spendieren
@@ -812,6 +853,110 @@
     </div>
 
     <script>
+        function createBerryIconDataUrl(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            const scale = size / 200;
+
+            // Beerenfarbener Kreis-Hintergrund
+            const grad = ctx.createLinearGradient(0, 0, size, size);
+            grad.addColorStop(0, '#9d174d');
+            grad.addColorStop(1, '#500724');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(100 * scale, 100 * scale, 88 * scale, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Goldener / Rosé-Rand
+            ctx.strokeStyle = '#fde68a';
+            ctx.lineWidth = Math.max(2, 4 * scale);
+            ctx.beginPath();
+            ctx.arc(100 * scale, 100 * scale, 80 * scale, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Kursives "J" in Gold/Rosé
+            ctx.fillStyle = '#fde68a';
+            ctx.font = `italic bold ${Math.round(112 * scale)}px Georgia, serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('J', 98 * scale, 108 * scale);
+
+            // Kleiner goldener Stern oben rechts
+            ctx.fillStyle = '#fde68a';
+            ctx.beginPath();
+            ctx.arc(148 * scale, 56 * scale, Math.max(3, 7 * scale), 0, Math.PI * 2);
+            ctx.fill();
+
+            return canvas.toDataURL('image/png');
+        }
+
+        (function setupBerryPwaAssets() {
+            const icon180 = createBerryIconDataUrl(180);
+            const icon192 = createBerryIconDataUrl(192);
+            const icon512 = createBerryIconDataUrl(512);
+
+            const appleLink = document.getElementById('appleTouchIconLink');
+            if (appleLink) {
+                appleLink.href = icon180;
+            }
+
+            const manifestObj = {
+                name: 'J]L[M',
+                short_name: 'J]L[M',
+                start_url: 'LE_index.html',
+                display: 'standalone',
+                background_color: '#fdf8f6',
+                theme_color: '#831843',
+                icons: [
+                    {
+                        src: icon192,
+                        sizes: '192x192',
+                        type: 'image/png',
+                        purpose: 'any'
+                    },
+                    {
+                        src: icon512,
+                        sizes: '512x512',
+                        type: 'image/png',
+                        purpose: 'any maskable'
+                    }
+                ]
+            };
+
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            const manifestLink = document.getElementById('pwaManifestLink');
+            if (manifestLink) {
+                manifestLink.href = manifestUrl;
+            }
+        })();
+
+        let deferredInstallPrompt = null;
+        const installBanner = document.getElementById('installBanner');
+        const installAppBtn = document.getElementById('installAppBtn');
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+            installBanner.classList.add('visible');
+        });
+
+        installAppBtn.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            installBanner.classList.remove('visible');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            installBanner.classList.remove('visible');
+        });
+
         const SUPABASE_URL = 'https://hgtwycqefoexocgfalca.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_gehjt4rGX_76w4bXmyfF_A_UT0Rf7ua';
 
